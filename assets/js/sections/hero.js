@@ -1,5 +1,5 @@
 /* Hero: WebGL crowd — grey photo, lime "reach" rings that colour the crowd and pop live result chips. */
-import { $, $$, win, doc, onTick, onBreakpoint, magnetic, clamp01, reducedMotion, finePointer, whenReleased } from '../core.js?v=5';
+import { $, $$, win, doc, onTick, onBreakpoint, magnetic, clamp01, reducedMotion, finePointer, whenReleased } from '../core.js?v=6';
 
 const hero = $('.rwh');
 const bg = $('.rwh-bg', hero);
@@ -207,10 +207,12 @@ function startGL() {
   };
   img.src = $('.rwh-img', hero).currentSrc || $('.rwh-img', hero).src;
 
-  let W = 1, H = 1, dpr = 1, diag = 1;
+  let W = 1, H = 1, dpr = 1, diag = 1, copyBox = null;
   const resize = () => {
     // the scene is a soft greyscale photo; 1.25× density looks identical and halves GPU fill on retina
-    dpr = Math.min(win.devicePixelRatio || 1, FINE ? 1.25 : 1); // phones: 1x is plenty under the grey + blur look
+    /* phones and tablets: the shader runs for every pixel of a full-screen canvas every frame, which was the
+       heaviest thing on the page there. Under the grey + soft look 0.75x is hard to tell apart and fills ~45% fewer pixels */
+    dpr = FINE ? Math.min(win.devicePixelRatio || 1, 1.25) : 0.75;
     const r = hero.getBoundingClientRect();
     W = Math.max(1, r.width);
     H = Math.max(1, r.height);
@@ -218,6 +220,7 @@ function startGL() {
     canvas.height = Math.round(H * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
     diag = Math.hypot(W, H);
+    copyBox = null;
   };
   resize();
   new ResizeObserver(resize).observe(hero);
@@ -240,10 +243,14 @@ function startGL() {
     else x = ((x - 0.5) * aspect) / ra + 0.5;
     return [x * W, y * H];
   };
-  const checkChips = (t) => {
+  const checkChips = (t, hr) => {
     const fx = FOCUS[0], fy = FOCUS[1];
-    const cr = copy.getBoundingClientRect();
-    const hr = hero.getBoundingClientRect();
+    /* the copy's box relative to the hero only changes on resize; reading it every frame forced a layout */
+    if (!copyBox) {
+      const c = copy.getBoundingClientRect(), h = hero.getBoundingClientRect();
+      copyBox = { left: c.left - h.left, right: c.right - h.left, top: c.top - h.top, bottom: c.bottom - h.top };
+    }
+    const cr = { left: copyBox.left + hr.left, right: copyBox.right + hr.left, top: copyBox.top + hr.top, bottom: copyBox.bottom + hr.top };
     for (const p of pulses) {
       const age = t - p[2];
       if (age < 0) continue;
@@ -289,10 +296,17 @@ function startGL() {
   let visible = true, raf = 0, scrollK = 0, lastSy = -1;
   const firstAt = RM ? 0 : 1.6;
   const P = new Float32Array(32);
+  let lastDraw = -1;
   function frame() {
     raf = 0;
     if (!visible || doc.hidden) return;
     const t = now();
+    /* touch devices: 30 frames a second is plenty for the slow drift and rings, and halves the GPU work */
+    if (!FINE && t - lastDraw < 0.03) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+    lastDraw = t;
     const r = hero.getBoundingClientRect();
     scrollK = clamp01(-r.top / (r.height || 1));
     zoom = RM ? 1 + scrollK * 0.08 : 1 + 0.12 * (1 - clamp01(t / 2.2)) ** 3 + scrollK * 0.08;
@@ -332,7 +346,7 @@ function startGL() {
       gl.uniform1f(u.dim, 0.42);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
-    checkChips(t);
+    checkChips(t, r);
     /* background parallax: written straight onto the background layer, and only when it moves */
     if (Math.abs(scrollK - lastSy) > 1e-4) {
       lastSy = scrollK;

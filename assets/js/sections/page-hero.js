@@ -1,6 +1,6 @@
 /* Page hero (Services, Work): headline + a live object. Services shows a search that gets typed and won;
    Work shows a traffic chart that draws itself. The object tilts toward the cursor and the hero drifts away on scroll. */
-import { $, $$, win, onTick, bootSection, magnetic, nearViewport, clamp01, reducedMotion, finePointer } from '../core.js?v=5';
+import { $, $$, win, onTick, bootSection, magnetic, nearViewport, clamp01, reducedMotion, finePointer } from '../core.js?v=6';
 
 const sec = $('.rwph');
 const copy = $('.rwph-copy', sec);

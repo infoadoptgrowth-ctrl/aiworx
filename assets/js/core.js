@@ -92,6 +92,31 @@ win.addEventListener('resize', () => applyBreakpoint(false));
   $$('.rw:not(.rwhd)').forEach((el) => io.observe(el));
 }
 
+/* ------------------------------------------------- skip off-screen sections */
+/* Pausing loops isn't enough: Chrome keeps every paused animation on its own GPU layer, and each one drags the
+   sections painted after it onto layers too — on phones that ran out of GPU memory (jank, and black boxes while
+   tiles caught up). content-visibility:auto makes the browser skip painting and compositing sections that are
+   well off-screen. Each section's real height is recorded first, so the page length and scroll bar never jump.
+   The first section (usually on screen at load, and the home hero has fixed-position chips) is left alone. */
+if (CSS.supports?.('content-visibility', 'auto')) {
+  const apply = () => {
+    // the services accordion measures its own panels from JS, so it always stays rendered
+    const secs = $$('.rw-sec').filter((s, i) => i > 0 && !s.matches('.rwh, .rwsv'));
+    // contain-intrinsic-size is the content box: leave out padding and borders. Read all, then write all.
+    const hs = secs.map((s) => {
+      const c = getComputedStyle(s);
+      return s.offsetHeight - ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce((t, k) => t + (parseFloat(c[k]) || 0), 0);
+    });
+    secs.forEach((s, i) => {
+      if (hs[i] < 200) return;
+      s.style.containIntrinsicSize = `auto ${hs[i]}px`;
+      s.classList.add('rw-cv');
+    });
+  };
+  if (doc.readyState === 'complete') requestAnimationFrame(apply);
+  else win.addEventListener('load', () => requestAnimationFrame(apply), { once: true });
+}
+
 /* ----------------------------------------------------------------- reveals */
 /**
  * Calls `cb` once, the first time `el` scrolls into view.
@@ -299,7 +324,7 @@ doc.addEventListener('click', (e) => {
 });
 
 if (!reducedMotion() && finePointer()) {
-  import('../vendor/lenis.mjs?v=5')
+  import('../vendor/lenis.mjs?v=6')
     .then((m) => {
       const Lenis = m.default || m.Lenis;
       lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });

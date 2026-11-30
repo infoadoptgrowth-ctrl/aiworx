@@ -1,5 +1,5 @@
 /* Clients: radar sweep driven by scroll + time; blips light up (and report) as the beam passes. */
-import { $, $$, onTick, bootSection, scrollProgress, reducedMotion, nearViewport } from '../core.js?v=5';
+import { $, $$, onTick, bootSection, scrollProgress, reducedMotion, nearViewport } from '../core.js?v=6';
 
 const sec = $('.rwcl');
 const scope = $('.rwcl-scope', sec);

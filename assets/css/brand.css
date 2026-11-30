@@ -203,3 +203,9 @@ label,
     background: var(--rw-bone);
   }
 }
+
+/* Sections well off-screen are skipped (painting, layers, animations); core.js records each one's real height
+   in contain-intrinsic-size before adding the class, so the page keeps its exact length */
+.rw-cv {
+  content-visibility: auto;
+}

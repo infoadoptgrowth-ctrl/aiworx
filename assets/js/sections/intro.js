@@ -1,5 +1,5 @@
 /* "Everyone is a crowd": a canvas crowd that sorts itself into three buyer clusters as you scroll. */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, clamp01, reducedMotion, finePointer, fmtInt } from '../core.js?v=5';
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, clamp01, reducedMotion, finePointer, fmtInt } from '../core.js?v=6';
 
 const sec = $('.rwin');
 const panel = $('.rwin-panel', sec);
@@ -88,7 +88,8 @@ function build(v) {
 
   let W = 1, H = 1, dpr = 1, dirty = true;
   const resize = () => {
-    dpr = Math.min(2, win.devicePixelRatio || 1);
+    // touch screens: 1.5x keeps the dots crisp and fills ~45% fewer pixels than 2x on every frame
+    dpr = Math.min(finePointer() ? 2 : 1.5, win.devicePixelRatio || 1);
     const b = canvas.getBoundingClientRect();
     W = Math.max(1, b.width);
     H = Math.max(1, b.height);
