@@ -7,7 +7,8 @@
  *   SMTP_PORT    465 (SSL, default) or 587 (STARTTLS)
  *   SMTP_USER    full mailbox address, e.g. info@aiworxllc.com
  *   SMTP_PASS    that mailbox's password
- *   MAIL_TO      where submissions go (optional, defaults to SMTP_USER; comma-separate several)
+ *   MAIL_TO      where submissions go (optional, defaults to SMTP_USER): as many addresses as you like,
+ *                separated by commas, e.g. info@aiworxllc.com, owner@gmail.com, sales@aiworxllc.com
  *   MAIL_FROM    sender address (optional, defaults to SMTP_USER; most servers require it to match)
  */
 const nodemailer = require('nodemailer');
@@ -85,6 +86,11 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ ok: false, error: 'Email is not configured yet.' });
   }
   const port = Number(SMTP_PORT) || 465;
+  /* MAIL_TO takes any number of addresses: "a@x.com, b@y.com; c@z.com" (commas or semicolons, spaces ignored) */
+  const recipients = String(MAIL_TO || '')
+    .split(/[,;]/)
+    .map((a) => a.trim())
+    .filter((a) => EMAIL_RE.test(a));
 
   const rows = [
     ['Form', isAudit ? 'Free audit request' : 'Contact page'],
@@ -116,7 +122,7 @@ module.exports = async function handler(req, res) {
     });
     await transport.sendMail({
       from: { name: 'AiWorx website', address: MAIL_FROM || SMTP_USER },
-      to: MAIL_TO || SMTP_USER,
+      to: recipients.length ? recipients : SMTP_USER,
       replyTo: { name: oneLine(f.name || f.email), address: f.email },
       subject,
       text,
