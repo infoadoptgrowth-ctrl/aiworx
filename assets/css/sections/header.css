@@ -427,9 +427,8 @@
   flex: none;
   font-size: 12px;
   letter-spacing: 0.1em;
+  color: var(--rw-cloud);
   color: color-mix(in srgb, var(--rw-cloud) 78%, transparent);
-  opacity: 0;
-  transition: opacity 0.5s ease calc(0.3s + var(--i) * 0.06s);
 }
 .rwhd-dl-m {
   display: block;
@@ -453,11 +452,20 @@
 .rwhd.is-open .rwhd-dl-t {
   translate: 0 0;
 }
+/* numbers fade in with a keyframe animation: an opacity transition inside the drawer (which switches from
+   visibility:hidden as it opens) was sometimes never painted on iOS Safari, leaving the numbers invisible */
 .rwhd.is-open .rwhd-dl-n {
-  opacity: 1;
+  animation: rwhd-nin 0.5s ease calc(0.3s + var(--i, 0) * 0.06s) both;
 }
-.rwhd:not(.is-open) .rwhd-dl-t,
-.rwhd:not(.is-open) .rwhd-dl-n {
+@keyframes rwhd-nin {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.rwhd:not(.is-open) .rwhd-dl-t {
   transition-delay: 0s;
   transition-duration: 0.3s;
 }
@@ -697,4 +705,141 @@
   .rwhd.is-open .rwhd-drw {
     opacity: 1;
   }
+}
+
+/* hovering the current page's link: it gets the white hover pill, so its text must turn dark too
+   (the aria-current colour came later in the file and left white text on a white pill) */
+@media (hover: hover) {
+  .rwhd-lk a[aria-current="page"]:hover {
+    color: var(--rw-ink);
+  }
+}
+
+/* ---- Services mega menu (desktop bar only; phones and tablets use the drawer) ---- */
+.rwhd-has {
+  position: relative;
+}
+.rwhd-mm {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 5;
+  width: min(680px, calc(100vw - 48px));
+  padding-top: 14px; /* hover bridge between the link and the panel */
+  translate: -26% 6px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0.25s;
+}
+.rwhd-has:focus-within .rwhd-mm {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  translate: -26% 0;
+  transition-delay: 0s;
+}
+@media (hover: hover) {
+  .rwhd-has:hover .rwhd-mm {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    translate: -26% 0;
+    transition-delay: 0s;
+  }
+}
+.rwhd-mm-in {
+  padding: 10px;
+  border-radius: 24px;
+  background: var(--rw-night);
+  color: var(--rw-cloud);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--rw-cloud) 12%, transparent),
+    0 30px 60px -24px rgba(0, 0, 0, 0.6);
+}
+.rwhd-mm-g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rwhd-top .rwhd-lk .rwhd-mm-g a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: baseline;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: none;
+  color: var(--rw-cloud);
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.rwhd-top .rwhd-lk .rwhd-mm-g a::after {
+  display: none;
+}
+.rwhd-mm-n {
+  grid-row: span 2;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--rw-brass);
+}
+.rwhd-mm-t {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.rwhd-mm-d {
+  font-size: 13px;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--rw-cloud) 62%, transparent);
+}
+.rwhd-top .rwhd-lk .rwhd-mm-g a[aria-current="page"] {
+  background: color-mix(in srgb, var(--rw-cloud) 8%, transparent);
+  color: var(--rw-cloud);
+}
+.rwhd-top .rwhd-lk .rwhd-mm-g a:focus-visible {
+  background: color-mix(in srgb, var(--rw-cloud) 10%, transparent);
+}
+@media (hover: hover) {
+  .rwhd-top .rwhd-lk .rwhd-mm-g a:hover {
+    background: color-mix(in srgb, var(--rw-cloud) 10%, transparent);
+    color: var(--rw-cloud);
+  }
+  .rwhd-top .rwhd-lk .rwhd-mm-g a:hover .rwhd-mm-t {
+    color: var(--rw-brass);
+  }
+}
+.rwhd-top .rwhd-lk a.rwhd-mm-all {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--rw-brass);
+  color: var(--rw-ink);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.rwhd-top .rwhd-lk a.rwhd-mm-all::after {
+  display: none;
+}
+@media (hover: hover) {
+  .rwhd-top .rwhd-lk a.rwhd-mm-all:hover {
+    background: var(--rw-cloud);
+    color: var(--rw-ink);
+  }
+}
+.rwhd.is-cmp .rwhd-mm {
+  display: none;
 }

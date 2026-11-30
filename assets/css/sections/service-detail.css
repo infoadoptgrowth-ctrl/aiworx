@@ -1892,7 +1892,7 @@
   overflow: hidden;
 }
 .rwsd-s small {
-  font-size: min(12px, calc((100cqw - 14px) / 4.7));
+  font-size: min(12px, calc(100cqw / 4.6));
   white-space: nowrap;
 }
 

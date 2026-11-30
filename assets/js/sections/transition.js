@@ -59,7 +59,7 @@ if (el) {
   const pageName = (url, a) => {
     const file = url.pathname.split('/').pop().replace(/\.html?$/, '');
     if (!file || file === 'index') return HOME;
-    const own = String(a.getAttribute('aria-label') || String(a.innerText || '').split('\n').map((s) => s.trim()).filter(Boolean)[0] || '')
+    const own = String(a.getAttribute('aria-label') || String(a.innerText || '').split('\n').map((s) => s.trim()).filter((s) => s && !/^\d+$/.test(s))[0] || '')
       .replace(/\s+/g, ' ')
       .trim();
     if (own && own.length <= 28 && !/^(read|learn more|open|more|view|see|→)/i.test(own) && !/\d{2}:\d{2}/.test(own)) return own;

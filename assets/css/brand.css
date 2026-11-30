@@ -154,3 +154,32 @@ label,
     min-height: 40px;
   }
 }
+
+/* Touch screens: the header's glass pill had a blur and a see-through fill. iOS Safari sometimes skipped
+   painting the blurred layer while it faded in, so the hero text showed straight through the header. A nearly
+   solid fill with no blur always paints and keeps the logo and buttons readable over any section. */
+@media (hover: none) {
+  .rwhd-bar::before {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: color-mix(in srgb, var(--rw-night) 94%, transparent);
+  }
+  .rwhd-top.is-lt .rwhd-bar::before {
+    background: color-mix(in srgb, var(--rw-bone) 96%, transparent);
+  }
+}
+
+/* Full-width buttons (hero, services, menu on phones): label on the left, icon pinned to the right edge
+   instead of both huddled on the left with an empty half-button beside them. Auto-width buttons are unchanged. */
+.rw-face {
+  justify-content: space-between;
+}
+
+/* iOS paints a section that scrolls into view a moment late and shows the page's root colour until it does —
+   with a black root that read as a black box below the hero. Most sections are light, so on touch screens the
+   root (what shows through for that moment) is the light ground; the body and every section keep their colours. */
+@media (hover: none) {
+  html {
+    background: var(--rw-bone);
+  }
+}

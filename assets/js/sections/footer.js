@@ -1,5 +1,5 @@
 /* Footer: revealed from under the page (curtain), giant wordmark sized to the width, lime spotlight follows the cursor. */
-import { $, win, doc, onTick, bootSection, magnetic, clamp01, reducedMotion, finePointer, clock, SITE } from '../core.js';
+import { $, win, doc, onTick, bootSection, magnetic, clamp01, reducedMotion, finePointer, clock, SITE } from '../core.js?v=3';
 
 const rev = $('.rw-rev');
 const revIn = $('.rw-rev-in', rev);

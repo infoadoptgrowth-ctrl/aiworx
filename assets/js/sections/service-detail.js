@@ -1,7 +1,7 @@
 /* Service page: the "what's included" steps tick off as you read down, the live preview replays for each step
    and a toast confirms it; the proof band counts up the results. */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, whenInView, nearViewport, clamp01, reducedMotion, numberText } from '../core.js';
-import { playStory } from '../stories.js';
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, whenInView, nearViewport, clamp01, reducedMotion, numberText } from '../core.js?v=3';
+import { playStory } from '../stories.js?v=3';
 
 const sec = $('.rwsd');
 const copy = $('.rwsd-copy', sec);

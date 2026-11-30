@@ -1,7 +1,7 @@
 /* Services: six-channel accordion. Scroll switches channels; hover / click / arrow keys pick one.
    The open channel's mock UI plays its little story (SERP climb, likes, ad gauges, article typing). */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, clamp01, reducedMotion, finePointer, nearViewport, invalidate } from '../core.js';
-import { playStory } from '../stories.js';
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, clamp01, reducedMotion, finePointer, nearViewport, invalidate } from '../core.js?v=3';
+import { playStory } from '../stories.js?v=3';
 
 const sec = $('.rwsv');
 const acc = $('.rwsv-acc', sec);
