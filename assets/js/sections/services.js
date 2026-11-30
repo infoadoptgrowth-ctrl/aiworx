@@ -17,6 +17,9 @@ const names = panels.map((p) => $('.rwsv-vt', p).textContent);
 bootSection(sec);
 magnetic(sec);
 
+/* side-by-side panels need room: below this the open panel's mock UI gets squeezed and its text spills out,
+   so laptops narrower than this get the stacked layout */
+const WIDE = 1360;
 let wide = true;
 let active = panels.findIndex((p) => p.classList.contains('is-open'));
 if (active < 0) active = 0;
@@ -51,13 +54,13 @@ const ro = new ResizeObserver(measure);
 ro.observe(acc);
 $$('.rwsv-pin', acc).forEach((p) => ro.observe(p));
 onBreakpoint((v) => {
-  wide = v.w >= 1240;
+  wide = v.w >= WIDE;
   sec.classList.toggle('is-h', wide);
   sec.classList.toggle('is-v', !wide);
   measure();
 });
 win.addEventListener('resize', () => {
-  const w = win.innerWidth >= 1240;
+  const w = win.innerWidth >= WIDE;
   if (w !== wide) {
     wide = w;
     sec.classList.toggle('is-h', wide);
@@ -86,23 +89,18 @@ function select(i) {
 function pick(i, hold = 4000) {
   holdUntil = keyboard ? Infinity : performance.now() + hold;
   if (wide || i === active) return select(i);
-  // stacked layout: the panel above collapses while this one opens, which would pull the tapped row up the
-  // screen — scroll along with the animation so the row stays exactly under the finger
+  // stacked layout: the panel that closes collapses at once (CSS), so the tapped row would jump up the screen —
+  // correct that with one scroll in the same frame, before anything is painted. (Following the row frame by
+  // frame while two panels animated their heights forced a layout every frame and made phones stutter.)
   const row = buttons[i];
   const y0 = row.getBoundingClientRect().top;
   select(i);
-  if (RM) return void win.scrollBy(0, row.getBoundingClientRect().top - y0);
-  const t0 = performance.now();
-  const follow = () => {
-    const d = row.getBoundingClientRect().top - y0;
-    if (Math.abs(d) >= 1) {
-      const l = win.__aiLenis;
-      if (l) l.scrollTo(l.scroll + d, { immediate: true });
-      else win.scrollBy(0, d);
-    }
-    if (performance.now() - t0 < 950) requestAnimationFrame(follow);
-  };
-  requestAnimationFrame(follow);
+  const d = row.getBoundingClientRect().top - y0;
+  if (Math.abs(d) >= 1) {
+    const l = win.__aiLenis;
+    if (l) l.scrollTo(l.scroll + d, { immediate: true, force: true });
+    else win.scrollTo({ top: win.scrollY + d, behavior: 'instant' });
+  }
 }
 
 buttons.forEach((b, i) => {

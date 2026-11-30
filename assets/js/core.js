@@ -311,9 +311,28 @@ if (!reducedMotion() && finePointer()) {
 }
 
 /** Pause / resume page scrolling (used by the mobile menu). */
+/* iOS Safari ignores overflow:hidden on <html>, so the page under the menu kept scrolling (and could end up
+   stuck mid-way once the menu closed). Pinning <body> with position:fixed at the current offset stops that on
+   every browser; unlocking puts the page back exactly where it was. */
+let lockedY = -1;
 export function lockScroll(lock) {
-  root.style.overflow = lock ? 'hidden' : '';
+  const body = doc.body;
+  if (lock && lockedY < 0) {
+    lockedY = win.scrollY;
+    root.style.overflow = 'hidden';
+    Object.assign(body.style, { position: 'fixed', top: `-${lockedY}px`, left: '0', right: '0', width: '100%' });
+  } else if (!lock && lockedY >= 0) {
+    const y = lockedY;
+    lockedY = -1;
+    root.style.overflow = '';
+    Object.assign(body.style, { position: '', top: '', left: '', right: '', width: '' });
+    const html = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    win.scrollTo(0, y);
+    root.style.scrollBehavior = html;
+  }
   if (lenis) lock ? lenis.stop() : lenis.start();
+  invalidate();
 }
 
 /* ------------------------------------------------------------------ misc */

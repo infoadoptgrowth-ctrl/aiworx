@@ -213,8 +213,10 @@
   transition: opacity 0.35s;
   pointer-events: none;
 }
-.rwfq-row:hover::before {
-  opacity: 1;
+@media (hover: hover) {
+  .rwfq-row:hover::before {
+    opacity: 1;
+  }
 }
 .rwfq-dot {
   position: absolute;
@@ -267,8 +269,10 @@
   letter-spacing: -0.03em;
   transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.rwfq-row:hover .rwfq-qt {
-  translate: 6px 0;
+@media (hover: hover) {
+  .rwfq-row:hover .rwfq-qt {
+    translate: 6px 0;
+  }
 }
 .rwfq-g {
   padding: 5px 10px;
@@ -302,8 +306,10 @@
 .rwfq-pl i + i {
   rotate: 90deg;
 }
-.rwfq-row:hover .rwfq-pl {
-  box-shadow: inset 0 0 0 1px var(--rw-ink);
+@media (hover: hover) {
+  .rwfq-row:hover .rwfq-pl {
+    box-shadow: inset 0 0 0 1px var(--rw-ink);
+  }
 }
 .rwfq-row.is-open .rwfq-pl {
   rotate: 135deg;

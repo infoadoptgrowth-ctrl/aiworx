@@ -149,8 +149,10 @@
   transition: opacity 0.4s;
   z-index: -1;
 }
-.rwca-ra:hover::before {
-  opacity: 1;
+@media (hover: hover) {
+  .rwca-ra:hover::before {
+    opacity: 1;
+  }
 }
 .rwca-node {
   position: relative;
@@ -265,16 +267,22 @@
   background: var(--rw-ink);
   color: var(--rw-brass);
 }
-.rwca-ra:hover .rwca-aa {
-  rotate: 0deg;
+@media (hover: hover) {
+  .rwca-ra:hover .rwca-aa {
+    rotate: 0deg;
+  }
 }
-.rwca-ra:hover .rwca-apply {
-  background: var(--rw-ink);
-  color: var(--rw-bone);
+@media (hover: hover) {
+  .rwca-ra:hover .rwca-apply {
+    background: var(--rw-ink);
+    color: var(--rw-bone);
+  }
 }
-.rwca-ra:hover .rwca-apply .rwca-aa {
-  background: var(--rw-brass);
-  color: var(--rw-ink);
+@media (hover: hover) {
+  .rwca-ra:hover .rwca-apply .rwca-aa {
+    background: var(--rw-brass);
+    color: var(--rw-ink);
+  }
 }
 .rwca-wire {
   position: absolute;
@@ -333,16 +341,20 @@
   flex: none;
   transition: translate 0.45s cubic-bezier(0.7, 0, 0.2, 1);
 }
-.rwca-open:hover svg {
-  translate: 5px 0;
+@media (hover: hover) {
+  .rwca-open:hover svg {
+    translate: 5px 0;
+  }
 }
 .rwca-open {
   background: linear-gradient(var(--rw-ink), var(--rw-ink)) 0 calc(100% - 8px) /
     0% 1.5px no-repeat;
   transition: background-size 0.6s cubic-bezier(0.7, 0, 0.2, 1);
 }
-.rwca-open:hover {
-  background-size: 100% 1.5px;
+@media (hover: hover) {
+  .rwca-open:hover {
+    background-size: 100% 1.5px;
+  }
 }
 .rwca-open-d {
   width: 8px;
@@ -388,11 +400,13 @@
   transform: none;
   opacity: 1;
 }
-.rwca-perk:hover {
-  translate: 0 -6px;
-  box-shadow:
+@media (hover: hover) {
+  .rwca-perk:hover {
+    translate: 0 -6px;
+    box-shadow:
     inset 0 0 0 1px var(--rw-fog),
     0 26px 50px -30px rgba(0, 0, 0, 0.35);
+  }
 }
 .rwca-pk-top {
   display: flex;
@@ -422,8 +436,10 @@
   box-shadow: 0 0 0 2px var(--rw-brass);
   opacity: 0;
 }
-.rwca-perk:hover .rwca-ico i {
-  animation: rw-pingr 1.2s cubic-bezier(0.2, 0.6, 0.3, 1) 2;
+@media (hover: hover) {
+  .rwca-perk:hover .rwca-ico i {
+    animation: rw-pingr 1.2s cubic-bezier(0.2, 0.6, 0.3, 1) 2;
+  }
 }
 .rwca-pn {
   font-size: 12px;
@@ -516,8 +532,10 @@
 .rwca.is-set .rwca-step::before {
   transform: scaleX(1);
 }
-.rwca-step:hover::after {
-  background: var(--rw-brass);
+@media (hover: hover) {
+  .rwca-step:hover::after {
+    background: var(--rw-brass);
+  }
 }
 .rwca-step:last-child::after {
   background: var(--rw-brass);

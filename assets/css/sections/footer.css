@@ -109,12 +109,16 @@
     scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
     margin 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.rwft-col a:hover {
-  color: var(--rw-cloud);
+@media (hover: hover) {
+  .rwft-col a:hover {
+    color: var(--rw-cloud);
+  }
 }
-.rwft-col a:hover::before {
-  scale: 1;
-  margin-right: 0;
+@media (hover: hover) {
+  .rwft-col a:hover::before {
+    scale: 1;
+    margin-right: 0;
+  }
 }
 .rwft-city {
   font-size: 15.5px;
@@ -141,10 +145,12 @@
 .rwft-soc a::before {
   display: none;
 }
-.rwft-soc a:hover {
-  background: var(--rw-brass);
-  color: var(--rw-ink);
-  box-shadow: none;
+@media (hover: hover) {
+  .rwft-soc a:hover {
+    background: var(--rw-brass);
+    color: var(--rw-ink);
+    box-shadow: none;
+  }
 }
 .rwft-wmw {
   border-top: 1px solid color-mix(in srgb, var(--rw-cloud) 12%, transparent);
@@ -253,8 +259,10 @@
   text-decoration: none;
   transition: color 0.3s;
 }
-.rwft-legal a:hover {
-  color: var(--rw-brass);
+@media (hover: hover) {
+  .rwft-legal a:hover {
+    color: var(--rw-brass);
+  }
 }
 .rwft-made {
   margin-left: auto;

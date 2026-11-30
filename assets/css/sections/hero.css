@@ -126,9 +126,11 @@
     background 0.3s,
     color 0.3s;
 }
-.rwh-links a:hover {
-  background: var(--rw-cloud);
-  color: var(--rw-ink);
+@media (hover: hover) {
+  .rwh-links a:hover {
+    background: var(--rw-cloud);
+    color: var(--rw-ink);
+  }
 }
 .rwh-navcta {
   --ring: var(--rw-night);

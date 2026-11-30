@@ -133,8 +133,10 @@
   transition: scale 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
   user-select: none;
 }
-.rwjr-card:hover .rwjr-cov img {
-  scale: 1.06;
+@media (hover: hover) {
+  .rwjr-card:hover .rwjr-cov img {
+    scale: 1.06;
+  }
 }
 .rwjr-note {
   position: absolute;
@@ -204,10 +206,12 @@
     box-shadow 0.35s,
     color 0.35s;
 }
-.rwjr-card:hover .rwjr-read {
-  background: var(--rw-brass);
-  box-shadow: none;
-  color: var(--rw-ink);
+@media (hover: hover) {
+  .rwjr-card:hover .rwjr-read {
+    background: var(--rw-brass);
+    box-shadow: none;
+    color: var(--rw-ink);
+  }
 }
 .rwjr-t {
   margin: 0;
@@ -227,8 +231,10 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.rwjr-card:hover .rwjr-t span {
-  background-size: 100% 2px;
+@media (hover: hover) {
+  .rwjr-card:hover .rwjr-t span {
+    background-size: 100% 2px;
+  }
 }
 .rwjr-ex {
   margin: 0;
@@ -253,10 +259,12 @@
     box-shadow 0.35s;
   rotate: -45deg;
 }
-.rwjr-card:hover .rwjr-go {
-  background: var(--rw-brass);
-  box-shadow: none;
-  rotate: 0deg;
+@media (hover: hover) {
+  .rwjr-card:hover .rwjr-go {
+    background: var(--rw-brass);
+    box-shadow: none;
+    rotate: 0deg;
+  }
 }
 .rwjr.is-tab .rwjr-grid {
   grid-template-columns: 1fr 1fr;

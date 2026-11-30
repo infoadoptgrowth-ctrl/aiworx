@@ -400,7 +400,6 @@
     box-shadow: 0 0 0 12px transparent;
   }
 }
-.rwrv-note:hover,
 .rwrv-note:focus-visible {
   z-index: 40 !important;
   background: var(--rw-cloud);
@@ -408,9 +407,22 @@
     0 30px 60px -20px rgba(0, 0, 0, 0.8),
     0 0 0 2px var(--rw-brass);
 }
-.rwrv-note:hover .rwrv-q,
+@media (hover: hover) {
+  .rwrv-note:hover {
+    z-index: 40 !important;
+    background: var(--rw-cloud);
+    box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 0 2px var(--rw-brass);
+  }
+}
 .rwrv-note:focus-visible .rwrv-q {
   -webkit-line-clamp: 12;
+}
+@media (hover: hover) {
+  .rwrv-note:hover .rwrv-q {
+    -webkit-line-clamp: 12;
+  }
 }
 .rwrv-foot {
   display: flex;

@@ -230,11 +230,13 @@
   background: var(--rw-ink);
   color: var(--rw-brass);
 }
-.rwsv-p:not(.is-open) .rwsv-sp:hover .rwsv-plus {
-  rotate: 90deg;
-  background: var(--pfg);
-  color: var(--pbg);
-  box-shadow: none;
+@media (hover: hover) {
+  .rwsv-p:not(.is-open) .rwsv-sp:hover .rwsv-plus {
+    rotate: 90deg;
+    background: var(--pfg);
+    color: var(--pbg);
+    box-shadow: none;
+  }
 }
 .rwsv-stage {
   position: relative;
@@ -415,8 +417,10 @@
   opacity: 0;
   translate: 0 20px;
 }
-.rwsv.is-h .rwsv-p:not(.is-open):hover {
-  background: color-mix(in srgb, var(--pbg) 90%, var(--pfg));
+@media (hover: hover) {
+  .rwsv.is-h .rwsv-p:not(.is-open):hover {
+    background: color-mix(in srgb, var(--pbg) 90%, var(--pfg));
+  }
 }
 .rwsv.is-h .rwsv-pc {
   position: absolute;
@@ -531,6 +535,18 @@
 }
 .rwsv.is-v .rwsv-p.is-open .rwsv-pc {
   height: var(--oh, 640px);
+}
+/* stacked: only the opening panel animates; the one closing collapses at once (services.js keeps the tapped
+   row under the finger with a single scroll). Two panels animating height together re-laid out the page every
+   frame and stuttered on phones. Containment keeps the opening panel's per-frame layout inside itself. */
+.rwsv.is-v .rwsv-p:not(.is-open) .rwsv-pc {
+  transition: none;
+}
+.rwsv.is-v .rwsv-pc {
+  contain: layout paint;
+}
+.rwsv.is-ph .rwsv-pc {
+  transition-duration: 0.55s;
 }
 .rwsv.is-v .rwsv-pin {
   display: grid;
@@ -1604,4 +1620,27 @@
   .rwsv-float i {
     animation: none !important;
   }
+}
+
+/* swatch labels ("#FF8A3D") shrink with their swatch, so on narrow screens they stay inside it instead of
+   running over the edge into the next one */
+.rwsv-s i {
+  container-type: inline-size;
+  overflow: hidden;
+}
+.rwsv-s small {
+  font-size: min(12px, calc((100cqw - 14px) / 4.7));
+  white-space: nowrap;
+}
+.rwsv.is-ph .rwsv-s i {
+  padding: 7px;
+}
+.rwsv.is-ph .rwsv-s small {
+  letter-spacing: 0.02em;
+}
+
+/* the mock search result's title ends in "…" when its row is too narrow (side-by-side panels on laptops)
+   instead of being chopped mid-word */
+.rwsv-rt strong {
+  text-overflow: ellipsis;
 }

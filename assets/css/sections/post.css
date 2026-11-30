@@ -186,14 +186,18 @@
   rotate: 180deg;
   transition: translate 0.45s cubic-bezier(0.7, 0, 0.2, 1);
 }
-.rwpo-back:hover {
-  background: var(--rw-ink);
-  color: var(--rw-bone);
+@media (hover: hover) {
+  .rwpo-back:hover {
+    background: var(--rw-ink);
+    color: var(--rw-bone);
+  }
 }
-.rwpo-back:hover span {
-  background: var(--rw-brass);
-  color: var(--rw-ink);
-  translate: -3px 0;
+@media (hover: hover) {
+  .rwpo-back:hover span {
+    background: var(--rw-brass);
+    color: var(--rw-ink);
+    translate: -3px 0;
+  }
 }
 .rwpo-rl {
   margin: 0;
@@ -234,11 +238,13 @@
   width: 16px;
   height: 16px;
 }
-.rwpo-si:hover {
-  background: var(--rw-ink);
-  color: var(--rw-brass);
-  box-shadow: none;
-  translate: 3px 0;
+@media (hover: hover) {
+  .rwpo-si:hover {
+    background: var(--rw-ink);
+    color: var(--rw-brass);
+    box-shadow: none;
+    translate: 3px 0;
+  }
 }
 .rwpo-copy {
   padding: 0 16px 0 0;
@@ -493,8 +499,10 @@
   object-fit: cover;
   transition: scale 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.rwpo-card:hover .rwpo-mc img {
-  scale: 1.06;
+@media (hover: hover) {
+  .rwpo-card:hover .rwpo-mc img {
+    scale: 1.06;
+  }
 }
 .rwpo-mm {
   display: flex;
@@ -520,10 +528,12 @@
     color 0.35s,
     box-shadow 0.35s;
 }
-.rwpo-card:hover .rwpo-mr {
-  background: var(--rw-brass);
-  color: var(--rw-ink);
-  box-shadow: none;
+@media (hover: hover) {
+  .rwpo-card:hover .rwpo-mr {
+    background: var(--rw-brass);
+    color: var(--rw-ink);
+    box-shadow: none;
+  }
 }
 .rwpo-mt {
   margin: 0;
@@ -538,8 +548,10 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.rwpo-card:hover .rwpo-mt span {
-  background-size: 100% 2px;
+@media (hover: hover) {
+  .rwpo-card:hover .rwpo-mt span {
+    background-size: 100% 2px;
+  }
 }
 .rwpo-ring {
   position: fixed;
@@ -615,15 +627,25 @@
     opacity 0.3s,
     translate 0.35s;
 }
-.rwpo-ring:hover .rwpo-rn,
 .rwpo-ring:focus-visible .rwpo-rn {
   opacity: 0;
   translate: 0 -8px;
 }
-.rwpo-ring:hover .rwpo-ru,
+@media (hover: hover) {
+  .rwpo-ring:hover .rwpo-rn {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
 .rwpo-ring:focus-visible .rwpo-ru {
   opacity: 1;
   translate: 0 0;
+}
+@media (hover: hover) {
+  .rwpo-ring:hover .rwpo-ru {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 .rwpo-ring:focus-visible {
   outline: 3px solid var(--rw-brass) !important;

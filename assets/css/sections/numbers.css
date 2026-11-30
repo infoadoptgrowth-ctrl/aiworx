@@ -162,8 +162,10 @@
 .rwnm-tile:first-child {
   border-left: 0;
 }
-.rwnm-tile:hover {
-  background: color-mix(in srgb, var(--rw-cloud) 4%, transparent);
+@media (hover: hover) {
+  .rwnm-tile:hover {
+    background: color-mix(in srgb, var(--rw-cloud) 4%, transparent);
+  }
 }
 .rwnm-lab {
   display: flex;
@@ -336,8 +338,10 @@
   width: max-content;
   animation: rwnm-mq 48s linear infinite;
 }
-.rwnm-tick:hover .rwnm-tick-in {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .rwnm-tick:hover .rwnm-tick-in {
+    animation-play-state: paused;
+  }
 }
 .rwnm-tick ul {
   display: flex;

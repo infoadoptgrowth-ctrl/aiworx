@@ -106,16 +106,22 @@ if (el) {
         sessionStorage.setItem(KEY, JSON.stringify({ n, p: label(url.pathname), x: x / innerWidth, y: y / innerHeight, t: Date.now() }));
       } catch {}
       timers.push(setTimeout(() => (location.href = url.href), DURATION + 200));
+      /* safety net: if the navigation never happens (cancelled, offline, a slow server that the browser gave up
+         on), don't leave a full-screen cover that swallows every tap — clear it and give the page back */
+      timers.push(setTimeout(reset, 7000));
     },
     true,
   );
-
-  /* back/forward from the page cache: the page comes back mid-leave, so clear it */
-  addEventListener('pageshow', (e) => {
-    if (!e.persisted) return;
+  function reset() {
     timers.forEach(clearTimeout);
+    timers.length = 0;
     release();
     setMode('idle');
     busy = false;
+  }
+
+  /* back/forward from the page cache: the page comes back mid-leave, so clear it */
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) reset();
   });
 }

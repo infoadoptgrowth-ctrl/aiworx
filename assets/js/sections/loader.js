@@ -3,8 +3,10 @@
 const doc = document;
 const root = doc.documentElement;
 const el = doc.querySelector('.rwld');
-const DURATION = 2400;
-const EXIT = 680;
+/* phones get a shorter intro: the page can't be scrolled while it plays, and on a phone that reads as a freeze */
+const TOUCH = !matchMedia('(hover:hover) and (pointer:fine)').matches;
+const DURATION = TOUCH ? 1500 : 2400;
+const EXIT = TOUCH ? 520 : 680;
 const COUNT = 1284300;
 
 const release = () => root.classList.remove('rw-hold-ld');

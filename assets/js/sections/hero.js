@@ -32,9 +32,22 @@ onBreakpoint((v) => {
   hero.style.setProperty('--hh', v.ph ? 'auto' : `${Math.round(Math.min(Math.max(v.h, 720), 1080))}px`);
   hero.classList.toggle('has-cur', FINE && !v.ph);
 });
+/* Mobile browsers fire resize whenever the URL bar slides in or out while scrolling; re-sizing the hero then
+   shoves the whole page up and down under the finger. Only follow real resizes (width, or a big height change). */
+let lastW = win.innerWidth, lastH = win.innerHeight;
 win.addEventListener('resize', () => {
-  if (!isPhone) hero.style.setProperty('--hh', `${Math.round(Math.min(Math.max(win.innerHeight, 720), 1080))}px`);
+  const w = win.innerWidth, h = win.innerHeight;
+  if (w === lastW && Math.abs(h - lastH) < 160) return;
+  lastW = w;
+  lastH = h;
+  if (!isPhone) hero.style.setProperty('--hh', `${Math.round(Math.min(Math.max(h, 720), 1080))}px`);
 });
+/* the hint speaks mouse; on touch screens there is no "move", only tap */
+if (!FINE) {
+  const hint = $('.rwh-hint', hero);
+  const txt = hint && Array.from(hint.childNodes).find((n) => n.nodeType === 3 && /move/i.test(n.nodeValue));
+  if (txt) txt.nodeValue = 'Tap to launch a campaign';
+}
 
 /* ---------------------------------------------------------------- entrance */
 const enter = () => {

@@ -113,8 +113,10 @@
   background-repeat: no-repeat;
   transition: background-size 0.4s;
 }
-.rwsd-crumb a:hover {
-  background-size: 100% 1px;
+@media (hover: hover) {
+  .rwsd-crumb a:hover {
+    background-size: 100% 1px;
+  }
 }
 .rwsd-crumb i {
   font-style: normal;
@@ -472,8 +474,10 @@
 .rwsd-step.is-on .rwsd-st {
   color: var(--rw-ink);
 }
-.rwsd-step:hover .rwsd-st {
-  translate: 8px 0;
+@media (hover: hover) {
+  .rwsd-step:hover .rwsd-st {
+    translate: 8px 0;
+  }
 }
 .rwsd-tk {
   grid-column: 2;
@@ -560,11 +564,13 @@
     transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
     box-shadow 0.5s;
 }
-.rwsd-case:hover {
-  transform: translateY(-6px);
-  box-shadow:
+@media (hover: hover) {
+  .rwsd-case:hover {
+    transform: translateY(-6px);
+    box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--rw-brass) 60%, transparent),
     0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  }
 }
 .rwsd-cimg {
   position: relative;
@@ -584,10 +590,15 @@
     filter 0.8s,
     scale 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.rwsd-case:hover .rwsd-cimg img,
 .rwsd-case:focus-visible .rwsd-cimg img {
   filter: none;
   scale: 1.05;
+}
+@media (hover: hover) {
+  .rwsd-case:hover .rwsd-cimg img {
+    filter: none;
+    scale: 1.05;
+  }
 }
 .rwsd-cimg em {
   position: absolute;
@@ -683,10 +694,12 @@
     color 0.35s,
     rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.rwsd-case:hover .rwsd-go i {
-  background: var(--rw-brass);
-  color: var(--rw-ink);
-  rotate: -45deg;
+@media (hover: hover) {
+  .rwsd-case:hover .rwsd-go i {
+    background: var(--rw-brass);
+    color: var(--rw-ink);
+    rotate: -45deg;
+  }
 }
 .rwsd-oth {
   margin-top: clamp(56px, 6vw, 96px);
@@ -746,18 +759,24 @@
     color 0.35s,
     rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.rwsd-oth a:hover {
-  background: var(--rw-brass);
-  color: var(--rw-ink);
-  box-shadow: none;
+@media (hover: hover) {
+  .rwsd-oth a:hover {
+    background: var(--rw-brass);
+    color: var(--rw-ink);
+    box-shadow: none;
+  }
 }
-.rwsd-oth a:hover span {
-  color: var(--rw-ink);
+@media (hover: hover) {
+  .rwsd-oth a:hover span {
+    color: var(--rw-ink);
+  }
 }
-.rwsd-oth a:hover i {
-  background: var(--rw-ink);
-  color: var(--rw-brass);
-  rotate: -45deg;
+@media (hover: hover) {
+  .rwsd-oth a:hover i {
+    background: var(--rw-ink);
+    color: var(--rw-brass);
+    rotate: -45deg;
+  }
 }
 .rwsd-proof.n-1 .rwsd-case {
   flex-direction: row;
@@ -1865,4 +1884,20 @@
   .rwsd-float i {
     animation: none !important;
   }
+}
+
+/* swatch labels shrink with their swatch so they never run over its edge on narrow screens */
+.rwsd-s i {
+  container-type: inline-size;
+  overflow: hidden;
+}
+.rwsd-s small {
+  font-size: min(12px, calc((100cqw - 14px) / 4.7));
+  white-space: nowrap;
+}
+
+/* the mock search result's title ends in "…" when its row is too narrow (side-by-side panels on laptops)
+   instead of being chopped mid-word */
+.rwsd-rt strong {
+  text-overflow: ellipsis;
 }

@@ -223,8 +223,10 @@
   overflow: hidden;
   transition: background 0.5s;
 }
-.rwfn-band:hover .rwfn-shape {
-  background: color-mix(in srgb, var(--rw-ink) 10%, transparent);
+@media (hover: hover) {
+  .rwfn-band:hover .rwfn-shape {
+    background: color-mix(in srgb, var(--rw-ink) 10%, transparent);
+  }
 }
 .rwfn-fill {
   position: absolute;
@@ -319,10 +321,15 @@
   border-radius: 50%;
   background: var(--rw-pop);
 }
-.rwfn-band:hover .rwfn-tip,
 .rwfn-band:focus-visible .rwfn-tip {
   opacity: 1;
   translate: 0 -50%;
+}
+@media (hover: hover) {
+  .rwfn-band:hover .rwfn-tip {
+    opacity: 1;
+    translate: 0 -50%;
+  }
 }
 .rwfn-foot {
   display: flex;

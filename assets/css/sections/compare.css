@@ -219,12 +219,16 @@ tr.is-lit .rwcm-rl i {
   background: var(--rw-brass);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--rw-brass) 18%, transparent);
 }
-.rwcm-t tbody tr:not(.rwcm-fr):hover th,
-.rwcm-t tbody tr:not(.rwcm-fr):hover td {
-  background: color-mix(in srgb, var(--rw-cloud) 5%, transparent);
+@media (hover: hover) {
+  .rwcm-t tbody tr:not(.rwcm-fr):hover th,
+  .rwcm-t tbody tr:not(.rwcm-fr):hover td {
+    background: color-mix(in srgb, var(--rw-cloud) 5%, transparent);
+  }
 }
-.rwcm-t tbody tr:hover .rwcm-rl {
-  translate: 8px 0;
+@media (hover: hover) {
+  .rwcm-t tbody tr:hover .rwcm-rl {
+    translate: 8px 0;
+  }
 }
 /* values: ✓ circles pop and tick, text rises, — stays muted */
 .rwcm-yes {

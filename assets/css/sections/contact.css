@@ -188,10 +188,12 @@
 .rwco-f textarea::placeholder {
   color: color-mix(in srgb, var(--rw-ink) 78%, transparent);
 }
-.rwco-f input:hover,
-.rwco-f textarea:hover,
-.rwco-f select:hover {
-  border-color: color-mix(in srgb, var(--rw-ink) 32%, transparent);
+@media (hover: hover) {
+  .rwco-f input:hover,
+  .rwco-f textarea:hover,
+  .rwco-f select:hover {
+    border-color: color-mix(in srgb, var(--rw-ink) 32%, transparent);
+  }
 }
 .rwco.rwco
   .rwco-f.rwco-f
@@ -294,8 +296,10 @@
     box-shadow 0.3s,
     transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.rwco-chk:hover {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rw-ink) 40%, transparent);
+@media (hover: hover) {
+  .rwco-chk:hover {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rw-ink) 40%, transparent);
+  }
 }
 .rwco-chk:active {
   transform: scale(0.96);
@@ -555,9 +559,11 @@
     background 0.3s,
     color 0.3s;
 }
-.rwco-again:hover {
-  background: var(--rw-ink);
-  color: var(--rw-bone);
+@media (hover: hover) {
+  .rwco-again:hover {
+    background: var(--rw-ink);
+    color: var(--rw-bone);
+  }
 }
 .rwco-again:focus-visible {
   outline: 3px solid var(--rw-ink);
@@ -620,10 +626,12 @@
   will-change: transform;
   transition: box-shadow 0.4s;
 }
-.rwco-card:hover {
-  box-shadow:
+@media (hover: hover) {
+  .rwco-card:hover {
+    box-shadow:
     0 0 0 1px color-mix(in srgb, var(--rw-ink) 12%, transparent),
     0 34px 60px -30px rgba(13, 14, 16, 0.55);
+  }
 }
 .rwco-card::after {
   content: "";
@@ -636,8 +644,10 @@
   background: var(--rw-pop);
   box-shadow: 0 0 0 0 color-mix(in srgb, var(--rw-pop) 60%, transparent);
 }
-.rwco-card:hover::after {
-  animation: rwco-dot 1s cubic-bezier(0.2, 0.6, 0.3, 1);
+@media (hover: hover) {
+  .rwco-card:hover::after {
+    animation: rwco-dot 1s cubic-bezier(0.2, 0.6, 0.3, 1);
+  }
 }
 @keyframes rwco-dot {
   0% {
@@ -761,8 +771,10 @@
   background-repeat: no-repeat;
   transition: background-size 0.5s cubic-bezier(0.7, 0, 0.2, 1);
 }
-.rwco-big:hover {
-  background-size: 100% 100%;
+@media (hover: hover) {
+  .rwco-big:hover {
+    background-size: 100% 100%;
+  }
 }
 .rwco-resp,
 .rwco-open {
@@ -824,8 +836,10 @@
   border-bottom: 1px solid color-mix(in srgb, var(--rw-ink) 30%, transparent);
   transition: border-color 0.3s;
 }
-.rwco-tel:hover {
-  border-color: var(--rw-ink);
+@media (hover: hover) {
+  .rwco-tel:hover {
+    border-color: var(--rw-ink);
+  }
 }
 .rwco-soc {
   list-style: none;
@@ -851,9 +865,11 @@
     color 0.3s,
     box-shadow 0.3s;
 }
-.rwco-soc a:hover {
-  background: var(--rw-brass);
-  box-shadow: inset 0 0 0 1px var(--rw-ink);
+@media (hover: hover) {
+  .rwco-soc a:hover {
+    background: var(--rw-brass);
+    box-shadow: inset 0 0 0 1px var(--rw-ink);
+  }
 }
 .rwco.is-fin .rwco-rings i {
   animation: none;

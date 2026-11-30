@@ -746,9 +746,11 @@
     background 0.3s,
     color 0.3s;
 }
-.rwlg-pages a:hover {
-  color: var(--rw-ink);
-  background: color-mix(in srgb, var(--rw-ink) 7%, transparent);
+@media (hover: hover) {
+  .rwlg-pages a:hover {
+    color: var(--rw-ink);
+    background: color-mix(in srgb, var(--rw-ink) 7%, transparent);
+  }
 }
 .rwlg-pages a[aria-current="page"] {
   background: var(--rw-ink);
@@ -833,10 +835,12 @@
     background 0.3s,
     translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.rwlg-toc a:hover {
-  color: var(--rw-ink);
-  background: color-mix(in srgb, var(--rw-ink) 5%, transparent);
-  translate: 4px 0;
+@media (hover: hover) {
+  .rwlg-toc a:hover {
+    color: var(--rw-ink);
+    background: color-mix(in srgb, var(--rw-ink) 5%, transparent);
+    translate: 4px 0;
+  }
 }
 .rwlg-tn {
   font-size: 12px;
@@ -981,9 +985,11 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.rwlg-ce:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .rwlg-ce:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 .rwlg-card .rw-btn {
   --ring: var(--rw-ink);

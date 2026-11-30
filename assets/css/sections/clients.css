@@ -391,31 +391,57 @@
     translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   pointer-events: none;
 }
-.rwcl-blip:hover,
 .rwcl-blip.is-hit {
   z-index: 4;
 }
-.rwcl-blip:hover .rwcl-nm,
+@media (hover: hover) {
+  .rwcl-blip:hover {
+    z-index: 4;
+  }
+}
 .rwcl-blip.is-hit .rwcl-nm {
   color: var(--rw-ink);
   transition-duration: 0.25s;
 }
-.rwcl-blip:hover .rwcl-dot,
+@media (hover: hover) {
+  .rwcl-blip:hover .rwcl-nm {
+    color: var(--rw-ink);
+    transition-duration: 0.25s;
+  }
+}
 .rwcl-blip.is-hit .rwcl-dot {
   background: var(--rw-ink);
   scale: 1.25;
   transition-duration: 0.2s;
 }
-.rwcl-blip:hover .rwcl-dot::after,
+@media (hover: hover) {
+  .rwcl-blip:hover .rwcl-dot {
+    background: var(--rw-ink);
+    scale: 1.25;
+    transition-duration: 0.2s;
+  }
+}
 .rwcl-blip.is-hit .rwcl-dot::after {
   animation: rwcl-ping 1.5s cubic-bezier(0.2, 0.6, 0.3, 1) both;
 }
-.rwcl-blip:hover .rwcl-bdg,
+@media (hover: hover) {
+  .rwcl-blip:hover .rwcl-dot::after {
+    animation: rwcl-ping 1.5s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+}
 .rwcl-blip.is-hit .rwcl-bdg {
   scale: 1;
   opacity: 1;
   translate: -50% calc(-100% - 4px);
   transition-duration: 0.5s, 0.2s, 0.5s;
+}
+@media (hover: hover) {
+  .rwcl-blip:hover .rwcl-bdg {
+    scale: 1;
+    opacity: 1;
+    translate: -50% calc(-100% - 4px);
+    transition-duration: 0.5s, 0.2s, 0.5s;
+  }
 }
 .rwcl.is-park .rwcl-blip.is-hit .rwcl-dot::after {
   animation: none;

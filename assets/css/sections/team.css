@@ -401,9 +401,11 @@
   width: 13px;
   height: 13px;
 }
-.rwtm-in:hover {
-  background: var(--rw-brass);
-  color: var(--rw-ink);
+@media (hover: hover) {
+  .rwtm-in:hover {
+    background: var(--rw-brass);
+    color: var(--rw-ink);
+  }
 }
 .rwtm-card:focus-within .rwtm-in {
   translate: 0 0;

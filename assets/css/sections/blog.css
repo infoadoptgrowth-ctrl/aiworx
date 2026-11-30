@@ -151,8 +151,10 @@
   vertical-align: super;
   margin-left: -2px;
 }
-.rwbl-chip:hover {
-  background: color-mix(in srgb, var(--rw-ink) 6%, transparent);
+@media (hover: hover) {
+  .rwbl-chip:hover {
+    background: color-mix(in srgb, var(--rw-ink) 6%, transparent);
+  }
 }
 .rwbl-chip.is-act {
   background: var(--rw-ink);
@@ -234,8 +236,10 @@
   transition: scale 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
   user-select: none;
 }
-.rwbl-card:hover .rwbl-img img {
-  scale: 1.06;
+@media (hover: hover) {
+  .rwbl-card:hover .rwbl-img img {
+    scale: 1.06;
+  }
 }
 .rwbl-ring {
   position: absolute;
@@ -321,10 +325,12 @@
     box-shadow 0.35s,
     color 0.35s;
 }
-.rwbl-card:hover .rwbl-read {
-  background: var(--rw-brass);
-  box-shadow: none;
-  color: var(--rw-ink);
+@media (hover: hover) {
+  .rwbl-card:hover .rwbl-read {
+    background: var(--rw-brass);
+    box-shadow: none;
+    color: var(--rw-ink);
+  }
 }
 .rwbl-t {
   margin: 0;
@@ -344,8 +350,10 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.rwbl-card:hover .rwbl-t span {
-  background-size: 100% 2px;
+@media (hover: hover) {
+  .rwbl-card:hover .rwbl-t span {
+    background-size: 100% 2px;
+  }
 }
 .rwbl-ex {
   margin: 0;
@@ -373,10 +381,12 @@
     rotate 0.5s cubic-bezier(0.7, 0, 0.2, 1),
     box-shadow 0.35s;
 }
-.rwbl-card:hover .rwbl-go {
-  background: var(--rw-brass);
-  box-shadow: none;
-  rotate: 0deg;
+@media (hover: hover) {
+  .rwbl-card:hover .rwbl-go {
+    background: var(--rw-brass);
+    box-shadow: none;
+    rotate: 0deg;
+  }
 }
 .rwbl-grid {
   display: grid;

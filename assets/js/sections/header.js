@@ -77,12 +77,16 @@ onTick(
   },
   (t) => {
     const y = scrollY;
+    const open = hd.classList.contains('is-open');
+    /* while the menu is open the page is pinned (scrollY reads 0), so don't count that jump as scrolling —
+       otherwise the bar would hide itself the moment the menu closes */
+    if (open) lastY = -1;
+    else if (lastY < 0) lastY = y;
     if (Math.abs(y - lastY) > 6) {
       if (y > lastY && y > 140) want.hid = true;
       else if (y < lastY) want.hid = false;
       lastY = y;
     }
-    const open = hd.classList.contains('is-open');
     if (open || top.matches(':focus-within')) want.hid = false;
     want.glass = y > 40;
     if (t - lastProbeT > 400 || Math.abs(y - lastProbeY) > 160) {
