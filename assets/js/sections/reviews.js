@@ -1,5 +1,5 @@
 /* Client reviews: a lock-screen where review notifications stack in as you scroll. */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, nearViewport, clamp01, reducedMotion } from '../core.js?v=3';
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, nearViewport, clamp01, reducedMotion } from '../core.js?v=4';
 
 const sec = $('.rwrv');
 const lock = $('.rwrv-lock', sec);

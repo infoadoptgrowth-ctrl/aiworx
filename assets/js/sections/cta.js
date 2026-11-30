@@ -1,5 +1,5 @@
 /* Free audit CTA: radar rings centred on the launch button, live New York clock, audit request form (emails via /api/contact). */
-import { $, $$, bootSection, magnetic, scrollProgress, viewport, clamp01, reducedMotion, clock, SITE } from '../core.js?v=3';
+import { $, $$, bootSection, magnetic, scrollProgress, viewport, clamp01, reducedMotion, clock, SITE } from '../core.js?v=4';
 
 const sec = $('.rwct');
 const launch = $('.rwct-launch', sec);

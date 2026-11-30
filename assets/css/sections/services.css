@@ -506,6 +506,10 @@
   flex-direction: column;
   gap: 6px;
 }
+/* never squeeze a panel to fit the pinned accordion height */
+.rwsv.is-v .rwsv-p {
+  flex-shrink: 0;
+}
 .rwsv.is-v .rwsv-sp {
   position: relative;
   display: grid;
@@ -538,12 +542,10 @@
 }
 /* stacked: only the opening panel animates; the one closing collapses at once (services.js keeps the tapped
    row under the finger with a single scroll). Two panels animating height together re-laid out the page every
-   frame and stuttered on phones. Containment keeps the opening panel's per-frame layout inside itself. */
+   frame and stuttered on phones. (No CSS containment here: on iOS Safari it left the open slot too short and
+   cut off the panel's button.) */
 .rwsv.is-v .rwsv-p:not(.is-open) .rwsv-pc {
   transition: none;
-}
-.rwsv.is-v .rwsv-pc {
-  contain: layout paint;
 }
 .rwsv.is-ph .rwsv-pc {
   transition-duration: 0.55s;

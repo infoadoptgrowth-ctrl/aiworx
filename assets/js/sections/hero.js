@@ -1,5 +1,5 @@
 /* Hero: WebGL crowd — grey photo, lime "reach" rings that colour the crowd and pop live result chips. */
-import { $, $$, win, doc, onTick, onBreakpoint, magnetic, clamp01, reducedMotion, finePointer, whenReleased } from '../core.js?v=3';
+import { $, $$, win, doc, onTick, onBreakpoint, magnetic, clamp01, reducedMotion, finePointer, whenReleased } from '../core.js?v=4';
 
 const hero = $('.rwh');
 const bg = $('.rwh-bg', hero);

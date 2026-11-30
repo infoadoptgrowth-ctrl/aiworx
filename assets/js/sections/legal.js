@@ -1,6 +1,6 @@
 /* Privacy / Terms / Cookies: a sticky contents rail (desktop) or a fold-out contents box (tablet/phone) that
    tracks the section you are reading, a reading-progress bar, and smooth jumps to each heading. */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, clamp01, reducedMotion, scrollToTarget } from '../core.js?v=3';
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, clamp01, reducedMotion, scrollToTarget } from '../core.js?v=4';
 
 const sec = $('.rwlg', document);
 const side = $('.rwlg-side', sec);

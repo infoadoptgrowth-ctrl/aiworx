@@ -1,7 +1,7 @@
 /* Services: six-channel accordion. Scroll switches channels; hover / click / arrow keys pick one.
    The open channel's mock UI plays its little story (SERP climb, likes, ad gauges, article typing). */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, clamp01, reducedMotion, finePointer, nearViewport, invalidate } from '../core.js?v=3';
-import { playStory } from '../stories.js?v=3';
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, clamp01, reducedMotion, finePointer, nearViewport, invalidate } from '../core.js?v=4';
+import { playStory } from '../stories.js?v=4';
 
 const sec = $('.rwsv');
 const acc = $('.rwsv-acc', sec);
@@ -34,7 +34,15 @@ let stopRun = () => {};
 function lockHeight() {
   acc.classList.remove('is-locked');
   acc.style.height = '';
-  const h = acc.offsetHeight;
+  let h = acc.offsetHeight;
+  if (!wide) {
+    /* stacked: add the height up from its parts instead of reading it — read while a panel is still opening
+       (fonts landing, a resize mid-animation) it came out short, the panels were squeezed to fit and the open
+       one lost its bottom, button included */
+    const gap = parseFloat(getComputedStyle(acc).rowGap) || 0;
+    const oh = parseFloat(acc.style.getPropertyValue('--oh')) || 0;
+    h = buttons.reduce((s, b) => s + b.offsetHeight, 0) + gap * (N - 1) + oh;
+  }
   acc.style.height = `${h}px`;
   acc.classList.add('is-locked');
   invalidate();
@@ -45,11 +53,21 @@ function measure() {
     acc.style.setProperty('--ow', `${Math.max(320, acc.clientWidth - (N - 1) * (cw + 8) - cw)}px`);
   } else {
     let h = 0;
-    $$('.rwsv-pin', acc).forEach((p) => (h = Math.max(h, p.scrollHeight)));
+    $$('.rwsv-pin', acc).forEach((p) => (h = Math.max(h, p.scrollHeight, p.getBoundingClientRect().height)));
     if (h > 0) acc.style.setProperty('--oh', `${Math.ceil(h)}px`);
   }
   lockHeight();
 }
+/* safety net for late font swaps and engines that skip a resize notification: once a panel has opened, check
+   that its content really fits the slot, and re-measure if it doesn't */
+function verify() {
+  if (wide) return;
+  const pin = $('.rwsv-pin', contents[active]);
+  if (pin && pin.getBoundingClientRect().height > contents[active].clientHeight + 1) measure();
+}
+contents.forEach((c) => c.addEventListener('transitionend', (e) => e.target === c && verify()));
+win.addEventListener('load', measure);
+document.fonts?.ready.then(measure);
 const ro = new ResizeObserver(measure);
 ro.observe(acc);
 $$('.rwsv-pin', acc).forEach((p) => ro.observe(p));

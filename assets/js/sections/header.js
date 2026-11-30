@@ -1,5 +1,5 @@
 /* Header: entrance, glass bar on scroll, hide-on-scroll-down, light/dark ground probe, mobile drawer. */
-import { $, $$, win, doc, onTick, onBreakpoint, magnetic, lockScroll, clock, SITE, whenReleased } from '../core.js?v=3';
+import { $, $$, win, doc, onTick, onBreakpoint, magnetic, lockScroll, clock, SITE, whenReleased } from '../core.js?v=4';
 
 const hd = $('.rwhd');
 const top = $('.rwhd-top', hd);

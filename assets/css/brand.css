@@ -158,14 +158,34 @@ label,
 /* Touch screens: the header's glass pill had a blur and a see-through fill. iOS Safari sometimes skipped
    painting the blurred layer while it faded in, so the hero text showed straight through the header. A nearly
    solid fill with no blur always paints and keeps the logo and buttons readable over any section. */
+/* The pill also faded in with opacity, and iOS can leave a fading pseudo-element on a moving bar unpainted, so on
+   touch it is always fully opaque and only its colour changes (transparent at the top of the page, solid once
+   scrolled) — a plain colour change always repaints. Plain rgb fallbacks for Safari without color-mix(). */
 @media (hover: none) {
   .rwhd-bar::before {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-    background: color-mix(in srgb, var(--rw-night) 94%, transparent);
+    opacity: 1 !important;
+    scale: 1 !important;
+    background: transparent;
+    box-shadow: none;
+    transition: background-color 0.3s ease;
   }
-  .rwhd-top.is-lt .rwhd-bar::before {
-    background: color-mix(in srgb, var(--rw-bone) 96%, transparent);
+  .rwhd .rwhd-top:not(.is-glass) .rwhd-bar::before {
+    background: transparent;
+    box-shadow: none;
+  }
+  .rwhd .rwhd-top.is-glass .rwhd-bar::before {
+    background: rgb(13, 14, 16);
+    background: color-mix(in srgb, var(--rw-night) 96%, transparent);
+    box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.6);
+  }
+  .rwhd .rwhd-top.is-glass.is-lt .rwhd-bar::before {
+    background: rgb(238, 238, 232);
+    background: color-mix(in srgb, var(--rw-bone) 97%, transparent);
+    box-shadow:
+      inset 0 0 0 1px rgba(13, 14, 16, 0.09),
+      0 10px 28px -20px rgba(0, 0, 0, 0.35);
   }
 }
 

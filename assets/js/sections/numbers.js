@@ -1,6 +1,6 @@
 /* The numbers: lime panel with a dark client report. Odometer digits roll in, sparklines draw,
    hovering a sparkline shows the month value. */
-import { $, $$, bootSection, whenInView, scrollProgress, reducedMotion } from '../core.js?v=3';
+import { $, $$, bootSection, whenInView, scrollProgress, reducedMotion } from '../core.js?v=4';
 
 const sec = $('.rwnm');
 const dash = $('.rwnm-dash', sec);
