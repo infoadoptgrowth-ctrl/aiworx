@@ -5,7 +5,7 @@
  * Environment variables (Vercel → Project → Settings → Environment Variables):
  *   SMTP_HOST    mail server, e.g. the cPanel server's hostname
  *   SMTP_PORT    465 (SSL, default) or 587 (STARTTLS)
- *   SMTP_USER    full mailbox address, e.g. hello@aiworxllc.com
+ *   SMTP_USER    full mailbox address, e.g. info@aiworxllc.com
  *   SMTP_PASS    that mailbox's password
  *   MAIL_TO      where submissions go (optional, defaults to SMTP_USER; comma-separate several)
  *   MAIL_FROM    sender address (optional, defaults to SMTP_USER; most servers require it to match)

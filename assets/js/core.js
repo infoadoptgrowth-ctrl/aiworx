@@ -353,7 +353,7 @@ export function clock(tz = 'America/New_York', seconds = false) {
 
 export const SITE = {
   name: 'AiWorx',
-  email: 'hello@aiworxllc.com',
+  email: 'info@aiworxllc.com',
   tz: 'America/New_York',
 };
 

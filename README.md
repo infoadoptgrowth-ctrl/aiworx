@@ -52,10 +52,10 @@ Environment Variables, then redeploy:
 | --- | --- | --- |
 | `SMTP_HOST` | `mail.example-host.com` | The mail server hostname from cPanel → Email Accounts → Connect Devices |
 | `SMTP_PORT` | `465` | `465` (SSL) or `587` (STARTTLS) |
-| `SMTP_USER` | `hello@aiworxllc.com` | Full mailbox address |
+| `SMTP_USER` | `info@aiworxllc.com` | Full mailbox address |
 | `SMTP_PASS` | (mailbox password) | Mark as Sensitive |
-| `MAIL_TO` | `hello@aiworxllc.com` | Optional; where submissions go (comma-separate several). Defaults to `SMTP_USER` |
-| `MAIL_FROM` | `hello@aiworxllc.com` | Optional; defaults to `SMTP_USER` |
+| `MAIL_TO` | `info@aiworxllc.com` | Optional; where submissions go (comma-separate several). Defaults to `SMTP_USER` |
+| `MAIL_FROM` | `info@aiworxllc.com` | Optional; defaults to `SMTP_USER` |
 
 Replies go straight to the visitor (the email's Reply-To is their address). If sending fails, the
 contact form shows the visitor a direct email link and the audit form opens the contact page.
@@ -101,7 +101,7 @@ Logo files are in `assets/img/`: `aiworx-logo.png` (for light backgrounds), `aiw
 The copy, client names, team, reviews and figures are the reference template's sample content, with the
 name changed to AiWorx. Replace these with real details:
 
-- Contact details: `hello@aiworxllc.com`, `+1 (212) 555-0186` and "New York" (header menu, FAQ card, footer),
+- Contact details: `info@aiworxllc.com`, `+1 (212) 555-0186` and "New York" (header menu, FAQ card, footer),
   plus `SITE` in `assets/js/core.js`.
 - Social links in the footer and the mobile menu (they point to the network home pages).
 - The free-audit form sends visitors to `contact.html` with their email and budget filled in. The contact form opens
