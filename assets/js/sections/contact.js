@@ -155,10 +155,13 @@ form.addEventListener('submit', async (e) => {
       showError(out.field, out.error);
       return field(out.field).focus();
     }
-    throw new Error(out.error || 'send failed');
-  } catch {
+    throw new Error(out.error || '');
+  } catch (err) {
     const subject = encodeURIComponent(`New enquiry — ${data.name}`);
-    formError(`We couldn't send that just now. Please try again, or email us at <a href="mailto:${SITE.email}?subject=${subject}">${SITE.email}</a>.`);
+    /* show the server's own reason ("Email is not configured yet." / "We could not send your message right now.")
+       so a setup problem can be told apart from a mail-server one */
+    const why = (!(err instanceof TypeError) && String(err?.message || '').replace(/[<>&]/g, '')) || "We couldn't send that just now.";
+    formError(`${why} Please try again, or email us at <a href="mailto:${SITE.email}?subject=${subject}">${SITE.email}</a>.`);
   } finally {
     sending = false;
     btn.setAttribute('aria-busy', 'false');
