@@ -1,6 +1,6 @@
 /* 404 "Signal lost": a radar whose search light drifts on its own (or follows the cursor), a live bearing
    readout, and the two buttons light the matching blip when hovered or focused. */
-import { $, $$, onTick, bootSection, magnetic, reducedMotion, finePointer, nearViewport } from '../core.js?v=4';
+import { $, $$, onTick, bootSection, magnetic, reducedMotion, finePointer, nearViewport } from '../core.js?v=5';
 
 const sec = $('.rw4');
 const src = $('.rw4-src', sec);

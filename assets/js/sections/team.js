@@ -1,5 +1,5 @@
 /* Team: a lime ring sweeps across the row as you scroll, lighting each specialist it reaches. */
-import { $, $$, bootSection, magnetic, scrollProgress, onBreakpoint, clamp01, reducedMotion } from '../core.js?v=4';
+import { $, $$, bootSection, magnetic, scrollProgress, onBreakpoint, clamp01, reducedMotion } from '../core.js?v=5';
 
 const sec = $('.rwtm');
 const ring = $('.rwtm-ring', sec);

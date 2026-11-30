@@ -1646,3 +1646,32 @@
 .rwsv-rt strong {
   text-overflow: ellipsis;
 }
+
+/* Phones: the search-results mock was squeezed into a 300px stage, so each result row was ~29px tall while its
+   text needs ~36px — the domain was cut at the top and the grey lines spilled into the next row, and the
+   "Position 1" toast sat on top of the last row. Taller stage, room kept for the toast, one grey line per row. */
+.rwsv.is-ph .rwsv-stage {
+  height: 360px;
+}
+.rwsv.is-ph .rwsv-seo {
+  padding-bottom: 62px;
+}
+.rwsv.is-ph .rwsv-rt {
+  gap: 4px;
+}
+.rwsv.is-ph .rwsv-rt em.rwsv-rt2 {
+  display: none;
+}
+.rwsv.is-ph .rwsv-rt b {
+  line-height: 1.2;
+}
+/* the mock UIs are pictures, not text to copy: a tap shouldn't select them */
+.rwsv-ui {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* paid-ads mock: centre it in the taller phone stage instead of leaving a gap at the bottom */
+.rwsv.is-ph .rwsv-ads {
+  justify-content: center;
+}

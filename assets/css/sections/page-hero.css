@@ -950,3 +950,9 @@
     opacity: 1 !important;
   }
 }
+
+/* Phones: the "+318 clicks" pop has no free spot in the narrow search card: anywhere it goes it covers the
+   results line or a result. The #1 badge already tells the story, so the pop is left out on phones. */
+.rwph.is-ph .rwph-serp .rwph-pop {
+  display: none;
+}

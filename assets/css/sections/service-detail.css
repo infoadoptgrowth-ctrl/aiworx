@@ -1901,3 +1901,17 @@
 .rwsd-rt strong {
   text-overflow: ellipsis;
 }
+
+/* Phones: the search-results mock rows were shorter than their text (domain cut at the top, grey lines spilling into
+   the next row). One grey line per row on phones so each result fits its row. */
+.rwsd.is-ph .rwsd-rt {
+  gap: 4px;
+}
+.rwsd.is-ph .rwsd-rt em.rwsd-rt2 {
+  display: none;
+}
+.rwsd-ui {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}

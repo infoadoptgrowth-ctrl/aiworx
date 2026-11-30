@@ -1,6 +1,6 @@
 /* Case study page: before/after viewer (scroll wipes, drag compares, number counts), results strip that draws
    its chart and counts up, and a reading rail that tracks Challenge → What we did → Result. */
-import { $, $$, win, onTick, bootSection, magnetic, nearViewport, clamp01, reducedMotion, finePointer } from '../core.js?v=4';
+import { $, $$, win, onTick, bootSection, magnetic, nearViewport, clamp01, reducedMotion, finePointer } from '../core.js?v=5';
 
 const START = 0.85;
 const RM = reducedMotion();

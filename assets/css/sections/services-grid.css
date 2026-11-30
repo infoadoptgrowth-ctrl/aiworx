@@ -1553,3 +1553,27 @@
 .rwsg-rt strong {
   text-overflow: ellipsis;
 }
+
+/* Phones and tablets: the search-results mock rows were shorter than their text (domain cut at the top, grey lines spilling into
+   the next row) and the toast covered the last row. Taller stage, room for the toast, one grey line per row. */
+.rwsg.is-ph .rwsg-stage,
+.rwsg.is-tab .rwsg-stage {
+  height: 400px;
+}
+.rwsg.is-ph .rwsg-seo,
+.rwsg.is-tab .rwsg-seo {
+  padding-bottom: 62px;
+}
+.rwsg.is-ph .rwsg-rt,
+.rwsg.is-tab .rwsg-rt {
+  gap: 4px;
+}
+.rwsg.is-ph .rwsg-rt em.rwsg-rt2,
+.rwsg.is-tab .rwsg-rt em.rwsg-rt2 {
+  display: none;
+}
+.rwsg-ui {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
