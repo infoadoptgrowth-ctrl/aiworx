@@ -1,6 +1,6 @@
 /* How we work: a pinned funnel that fills band by band as you scroll, with particles falling through it.
    Tablet / phone get the stacked-rows version with per-row count-ups. */
-import { $, $$, win, onTick, onBreakpoint, bootSection, scrollProgress, whenInView, clamp01, reducedMotion } from '../core.js?v=9';
+import { $, $$, win, onTick, onBreakpoint, bootSection, scrollProgress, whenInView, clamp01, reducedMotion } from '../core.js?v=10';
 
 const sec = $('.rwfn');
 const pin = $('.rwfn-pin', sec);

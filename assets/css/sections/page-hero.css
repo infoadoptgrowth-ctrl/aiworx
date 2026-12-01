@@ -935,6 +935,13 @@
 .rwph.is-ph .rwph-meta {
   padding-bottom: 18px;
 }
+/* phones: the channel list wraps to three rows; the scroll cue beside it got pushed off the right edge (iOS) */
+.rwph-meta ul {
+  min-width: 0;
+}
+.rwph.is-ph .rwph-cue {
+  display: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .rwph-orbit,
   .rwph-oa .rwph-chip,

@@ -1,6 +1,6 @@
 /* Case studies: before/after viewer. Scrolling wipes from "before" to "after" while the number counts up;
    drag (or arrow keys) to compare; tabs autoplay through the six clients. */
-import { $, $$, win, onTick, bootSection, magnetic, clamp01, reducedMotion, finePointer, srcsetFor } from '../core.js?v=9';
+import { $, $$, win, onTick, bootSection, magnetic, clamp01, reducedMotion, finePointer, srcsetFor } from '../core.js?v=10';
 
 const CASES = [
   { slug: 'northside-dental', name: 'Northside Dental', title: 'From page 4 to the top 3 for “dentist near me”', kind: 'Dental clinic', services: 'SEO;Content', metric: 'Organic visits a month', from: '4,200', to: '38,900', unit: '', year: '2025', sum: 'A local SEO rebuild: 60 location pages, 180 reviews and a content plan for every treatment.', img: '/assets/img/iQ0lX69C3YgeRjqffxWadnnAmnc.webp' },

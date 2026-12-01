@@ -137,22 +137,16 @@ html.rwtr-arrive .rwtr-ssr {
   position: relative;
   display: inline-block;
   max-width: 100%;
-  padding: 0 0.1em 0.04em;
+  padding: 0.1em 0.1em 0.04em;
+  margin-top: -0.1em;
   color: var(--rw-ink);
-  isolation: isolate;
   overflow-wrap: anywhere;
-}
-.rwtr-name span::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 0;
-  right: 0;
-  top: 0.1em;
-  bottom: 0;
+  /* the lime block is the span's own background, not a z-index:-1 pseudo-element: iOS Safari painted that
+     pseudo over the text while the span was being clipped, so the page name never showed */
+  background: linear-gradient(var(--rw-brass), var(--rw-brass)) left bottom / 100% calc(100% - 0.1em) no-repeat;
   border-radius: 0.14em;
-  background: var(--rw-brass);
-  transform-origin: left;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .rwtr-leave .rwtr-k {
   animation: rwtr-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--d) * 0.5)
@@ -160,10 +154,6 @@ html.rwtr-arrive .rwtr-ssr {
 }
 .rwtr-leave .rwtr-name span {
   animation: rwtr-clip 0.5s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--d) * 0.66)
-    both;
-}
-.rwtr-leave .rwtr-name span::before {
-  animation: rwtr-wipe 0.5s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--d) * 0.66)
     both;
 }
 @keyframes rwtr-in {
@@ -178,11 +168,6 @@ html.rwtr-arrive .rwtr-ssr {
   }
   to {
     clip-path: inset(0 0 0 0);
-  }
-}
-@keyframes rwtr-wipe {
-  from {
-    transform: scaleX(0);
   }
 }
 /* arriving: the signal contracts back to where it started — night first, the lime rim after it — and ends in a dot that pings */

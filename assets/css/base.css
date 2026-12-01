@@ -587,6 +587,7 @@ html {
   --rv: 0;
   --t: min(var(--h), 100vh);
   --t: min(var(--h), 100svh);
+  --t: min(var(--h), 100dvh);
   z-index: var(--layer, 9);
   margin-top: calc(var(--t) * -1);
 }
@@ -594,6 +595,9 @@ html {
   position: sticky;
   top: calc(100vh - var(--t));
   top: calc(100svh - var(--t));
+  /* the real visible height: with svh, iOS left a strip of the dark page showing under the footer whenever its
+     toolbar slid away during a scroll */
+  top: calc(100dvh - var(--t));
 }
 .rw-rev.is-act > .rw-rev-sp {
   height: var(--t);

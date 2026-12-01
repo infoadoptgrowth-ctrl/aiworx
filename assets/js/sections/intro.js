@@ -1,5 +1,5 @@
 /* "Everyone is a crowd": a canvas crowd that sorts itself into three buyer clusters as you scroll. */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, clamp01, reducedMotion, finePointer, fmtInt } from '../core.js?v=9';
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, clamp01, reducedMotion, finePointer, fmtInt } from '../core.js?v=10';
 
 const sec = $('.rwin');
 const panel = $('.rwin-panel', sec);

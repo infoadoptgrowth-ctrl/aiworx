@@ -98,7 +98,10 @@ win.addEventListener('resize', () => applyBreakpoint(false));
    tiles caught up). content-visibility:auto makes the browser skip painting and compositing sections that are
    well off-screen. Each section's real height is recorded first, so the page length and scroll bar never jump.
    The first section (usually on screen at load, and the home hero has fixed-position chips) is left alone. */
-if (CSS.supports?.('content-visibility', 'auto')) {
+/* Not in Safari / iOS (every iOS browser is WebKit): there a section scrolled into view showed for a frame
+   before it was painted, so the dark page behind it blinked through as a black box at the bottom of the screen. */
+const webkitOnly = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Chromium|Android/.test(navigator.userAgent);
+if (CSS.supports?.('content-visibility', 'auto') && !webkitOnly) {
   const apply = () => {
     // the services accordion measures its own panels from JS, so it always stays rendered
     const secs = $$('.rw-sec').filter((s, i) => i > 0 && !s.matches('.rwh, .rwsv'));
@@ -325,7 +328,7 @@ doc.addEventListener('click', (e) => {
 });
 
 if (!reducedMotion() && finePointer()) {
-  import('../vendor/lenis.mjs?v=9')
+  import('../vendor/lenis.mjs?v=10')
     .then((m) => {
       const Lenis = m.default || m.Lenis;
       lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
