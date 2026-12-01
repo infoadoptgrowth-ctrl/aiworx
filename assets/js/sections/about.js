@@ -1,6 +1,6 @@
 /* About page: hero with photos that unmask and drift; "our story" timeline — a pinned horizontal heartbeat line on
    desktop/tablet, a vertical line on phones — with milestones lighting up as the signal passes; values + hiring. */
-import { $, $$, win, onTick, onBreakpoint, magnetic, whenInView, switchOn, scrollProgress, nearViewport, clamp01, reducedMotion } from '../core.js?v=7';
+import { $, $$, win, onTick, onBreakpoint, magnetic, whenInView, switchOn, scrollProgress, nearViewport, clamp01, reducedMotion } from '../core.js?v=8';
 
 const sec = $('.rwab');
 const hero = $('.rwab-hero', sec);

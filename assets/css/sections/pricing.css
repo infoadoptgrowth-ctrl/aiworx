@@ -437,6 +437,16 @@
 .rwpr.is-tab .rwpr-price {
   font-size: 52px;
 }
+/* quarterly totals (1,887.30) are twice as long as the monthly prices */
+.rwpr.is-q .rwpr-price {
+  font-size: clamp(40px, 3.6vw, 60px);
+}
+.rwpr.is-q.is-tab .rwpr-price {
+  font-size: 34px;
+}
+.rwpr.is-q.is-ph .rwpr-price {
+  font-size: clamp(36px, 12vw, 52px);
+}
 .rwpr.is-tab .rwpr-top {
   flex-direction: column;
   align-items: flex-start;

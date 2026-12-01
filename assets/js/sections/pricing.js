@@ -1,10 +1,11 @@
 /* Pricing: three cards stacked as a deck that fan out as you scroll; monthly / quarterly toggle rolls the prices. */
-import { $, $$, bootSection, magnetic, scrollProgress, onBreakpoint, clamp01, reducedMotion, rollTo } from '../core.js?v=7';
+import { $, $$, bootSection, magnetic, scrollProgress, onBreakpoint, clamp01, reducedMotion, rollTo } from '../core.js?v=8';
 
 const PLANS = [
-  { monthly: '1900', quarterly: '1700' },
-  { monthly: '3900', quarterly: '3500' },
-  { monthly: '7500', quarterly: '6750' },
+  // quarterly = three months less 10%, shown as the amount billed each quarter
+  { monthly: '249', quarterly: '672.30' },
+  { monthly: '499', quarterly: '1347.30' },
+  { monthly: '699', quarterly: '1887.30' },
 ];
 const RM = reducedMotion();
 
@@ -61,7 +62,11 @@ if (!RM)
   }
 
 /* ---------------------------------------------------------- billing toggle */
-const fmt = (s) => Math.round(parseFloat(s)).toLocaleString('en-US');
+const fmt = (s) => {
+  const v = parseFloat(s);
+  const d = Number.isInteger(v) ? 0 : 2;
+  return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+};
 function setQuarterly(q) {
   toggles.forEach((b, i) => {
     const on = (i === 1) === q;
@@ -69,11 +74,13 @@ function setQuarterly(q) {
     b.setAttribute('aria-pressed', String(on));
   });
   knob.style.translate = q ? '100% 0' : '0 0';
+  sec.classList.toggle('is-q', q); // quarterly totals are longer (1,887.30): set smaller so they fit the card
   cards.forEach((c, i) => {
     rollTo($('.rwpr-roll', c), fmt(q ? PLANS[i].quarterly : PLANS[i].monthly), 'rwpr');
     const bill = $('.rwpr-bill', c);
     bill.firstElementChild.className = q ? 'is-q' : '';
-    bill.lastChild.nodeValue = q ? 'Billed every 3 months' : 'Billed monthly · cancel anytime';
+    bill.lastChild.nodeValue = q ? 'Billed every 3 months · save 10%' : 'Billed monthly · cancel anytime';
+    $('.rwpr-per', c).textContent = q ? '/qtr' : '/mo';
   });
 }
 toggles[0].addEventListener('click', () => setQuarterly(false));

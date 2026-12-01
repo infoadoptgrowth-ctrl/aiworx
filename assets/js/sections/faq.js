@@ -1,5 +1,5 @@
 /* FAQ: accordion (first answer open) with a lime timeline that fills as you read down the list. */
-import { $, $$, win, onTick, bootSection, magnetic, nearViewport, clamp01, reducedMotion } from '../core.js?v=7';
+import { $, $$, win, onTick, bootSection, magnetic, nearViewport, clamp01, reducedMotion } from '../core.js?v=8';
 
 const sec = $('.rwfq');
 const list = $('.rwfq-list', sec);
