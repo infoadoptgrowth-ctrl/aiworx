@@ -101,7 +101,7 @@ Logo files are in `assets/img/`: `aiworx-logo.png` (for light backgrounds), `aiw
 The copy, client names, team, reviews and figures are the reference template's sample content, with the
 name changed to AiWorx. Replace these with real details:
 
-- Contact details: `info@aiworxllc.com`, `+1 (212) 555-0186` and "New York" (header menu, FAQ card, footer),
+- Contact details: `info@aiworxllc.com`, `+1 (346) 681-4133` and "New York" (header menu, FAQ card, footer),
   plus `SITE` in `assets/js/core.js`.
 - Social links in the footer and the mobile menu (they point to the network home pages).
 - The free-audit form sends visitors to `contact.html` with their email and budget filled in. The contact form opens

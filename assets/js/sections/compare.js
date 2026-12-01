@@ -1,6 +1,6 @@
 /* Pricing page — compare plans. Rows light up one by one as you scroll; the header sticks under the nav.
    On phones the three-column table becomes plan tabs + a one-column table, built from the desktop table. */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, nearViewport, reducedMotion } from '../core.js?v=6';
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, nearViewport, reducedMotion } from '../core.js?v=7';
 
 const STICKY_TOP = 84;
 const sec = $('.rwcm');

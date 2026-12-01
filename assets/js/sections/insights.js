@@ -1,5 +1,5 @@
 /* Insights: article images unmask (inset clip) one after another as the section scrolls in. */
-import { $, bootSection, magnetic, scrollProgress, viewport, clamp01, reducedMotion } from '../core.js?v=6';
+import { $, bootSection, magnetic, scrollProgress, viewport, clamp01, reducedMotion } from '../core.js?v=7';
 
 const sec = $('.rwjr');
 const RM = reducedMotion();

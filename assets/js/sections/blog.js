@@ -1,6 +1,6 @@
 /* Blog index: topic chips filter the articles (the first match becomes the featured card), cards unmask as they
    scroll in, a "your turn" card fills the last grid row, and the newsletter form validates and confirms. */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, nearViewport, clamp01, reducedMotion } from '../core.js?v=6';
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, nearViewport, clamp01, reducedMotion } from '../core.js?v=7';
 
 const sec = $('.rwbl');
 const chips = $$('.rwbl-chip', sec);

@@ -209,3 +209,129 @@ label,
 .rw-cv {
   content-visibility: auto;
 }
+
+/* ==========================================================================
+   Floating contact buttons: WhatsApp + call, bottom-right on every page
+   ========================================================================== */
+.rwfab {
+  position: fixed;
+  z-index: 950; /* under the header (1000) so the open menu covers them */
+  right: max(clamp(14px, 2vw, 28px), env(safe-area-inset-right));
+  bottom: calc(clamp(14px, 2vw, 28px) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  animation: rwfab-in 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) 1.2s both;
+  transition: opacity 0.3s, translate 0.3s, bottom 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes rwfab-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+.rwfab-b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow:
+    0 14px 30px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.rwfab-b svg {
+  width: 26px;
+  height: 26px;
+}
+.rwfab-wa {
+  background: #25d366;
+  color: #fff;
+}
+.rwfab-wa svg {
+  width: 30px;
+  height: 30px;
+}
+.rwfab-call {
+  background: var(--rw-brass);
+  color: var(--rw-ink);
+  box-shadow:
+    0 14px 30px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(13, 14, 16, 0.12);
+}
+.rwfab-call svg {
+  width: 23px;
+  height: 23px;
+}
+/* label: slides out beside the button on desktop hover / keyboard focus */
+.rwfab-t {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--rw-ink);
+  color: var(--rw-cloud, #fff);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: 8px -50%;
+  transition:
+    opacity 0.2s,
+    translate 0.25s;
+}
+@media (hover: hover) {
+  .rwfab-b:hover {
+    scale: 1.08;
+  }
+  .rwfab-b:hover .rwfab-t {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+}
+.rwfab-b:focus-visible {
+  outline: 2px solid var(--rw-brass);
+  outline-offset: 3px;
+}
+.rwfab-b:focus-visible .rwfab-t {
+  opacity: 1;
+  translate: 0 -50%;
+}
+.rwfab-b:active {
+  scale: 0.94;
+}
+/* phones: a touch smaller so they don't crowd the content */
+@media (max-width: 809px) {
+  .rwfab {
+    gap: 10px;
+  }
+  .rwfab-b {
+    width: 52px;
+    height: 52px;
+  }
+}
+/* hidden while the menu is open, and lifted above the reading ring on blog posts */
+body:has(.rwhd.is-open) .rwfab {
+  opacity: 0;
+  translate: 0 12px;
+  pointer-events: none;
+}
+body:has(.rwpo-ring[data-on="1"]) .rwfab {
+  bottom: calc(clamp(14px, 2vw, 28px) + env(safe-area-inset-bottom) + 76px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rwfab {
+    animation: none;
+  }
+}
+@media print {
+  .rwfab {
+    display: none;
+  }
+}
