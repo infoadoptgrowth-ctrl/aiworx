@@ -1,6 +1,6 @@
 /* Blog article: share links (X, LinkedIn, copy link with a "Copied" confirmation) and a floating reading-progress
    ring that shows how far through the article you are and scrolls back to the top when tapped. */
-import { $, win, onTick, bootSection, magnetic, clamp01, reducedMotion, scrollToTarget, whenInView, scrollProgress, onBreakpoint } from '../core.js?v=8';
+import { $, win, onTick, bootSection, magnetic, clamp01, reducedMotion, scrollToTarget, whenInView, scrollProgress, onBreakpoint } from '../core.js?v=9';
 
 const sec = $('.rwpo');
 const art = $('.rwpo-art', sec);

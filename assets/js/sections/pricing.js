@@ -1,5 +1,5 @@
 /* Pricing: three cards stacked as a deck that fan out as you scroll; monthly / quarterly toggle rolls the prices. */
-import { $, $$, bootSection, magnetic, scrollProgress, onBreakpoint, clamp01, reducedMotion, rollTo } from '../core.js?v=8';
+import { $, $$, bootSection, magnetic, scrollProgress, onBreakpoint, clamp01, reducedMotion, rollTo } from '../core.js?v=9';
 
 const PLANS = [
   // quarterly = three months less 10%, shown as the amount billed each quarter

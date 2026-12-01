@@ -1,6 +1,6 @@
 /* Careers: open roles light up along a signal wire as they scroll in (--u, data-lit); the perks and the hiring
    process blocks reveal on their own as they arrive. */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, whenInView, switchOn, nearViewport, clamp01, reducedMotion } from '../core.js?v=8';
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, whenInView, switchOn, nearViewport, clamp01, reducedMotion } from '../core.js?v=9';
 
 const sec = $('.rwca');
 const roles = $$('.rwca-role', sec);

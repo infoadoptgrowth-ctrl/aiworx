@@ -1,5 +1,5 @@
 /* Hero: WebGL crowd — grey photo, lime "reach" rings that colour the crowd and pop live result chips. */
-import { $, $$, win, doc, onTick, onBreakpoint, magnetic, clamp01, reducedMotion, finePointer, whenReleased } from '../core.js?v=8';
+import { $, $$, win, doc, onTick, onBreakpoint, magnetic, clamp01, reducedMotion, finePointer, whenReleased } from '../core.js?v=9';
 
 const hero = $('.rwh');
 const bg = $('.rwh-bg', hero);
@@ -67,6 +67,7 @@ function renderCount(n) {
   const off = prevDigits.length - chars.length;
   const roll = doc.createElement('span');
   roll.className = 'rwh-roll';
+  roll.setAttribute('role', 'img');
   roll.setAttribute('aria-label', text);
   const existing = $$(':scope > span', $('.rwh-roll', countEl) || doc.createElement('span'));
   chars.forEach((c, i) => {

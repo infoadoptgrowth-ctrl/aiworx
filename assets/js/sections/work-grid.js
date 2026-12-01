@@ -1,6 +1,6 @@
 /* Work page grid: case cards in a two-column staggered layout. Each cover wipes from grey "before" to colour "after"
    as it scrolls up, and the result counts up. Channel chips filter the grid with a FLIP animation. */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, nearViewport, clamp01, reducedMotion } from '../core.js?v=8';
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, nearViewport, clamp01, reducedMotion } from '../core.js?v=9';
 
 const sec = $('.rwwg');
 const grid = $('.rwwg-grid', sec);
