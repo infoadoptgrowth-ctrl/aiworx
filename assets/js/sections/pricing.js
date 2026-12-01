@@ -11,7 +11,7 @@ const RM = reducedMotion();
 
 const sec = $('.rwpr');
 const rowEl = $('.rwpr-row', sec);
-const cards = $$('.rwpr-card', sec); // original order: Starter, Growth (featured), Scale
+const cards = $$('.rwpr-card', sec); // original order: Basic, Silver (featured), Gold
 const toggles = $$('.rwpr-tb', sec);
 const knob = $('.rwpr-tk', sec);
 

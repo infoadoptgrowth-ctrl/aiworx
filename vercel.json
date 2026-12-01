@@ -5,6 +5,7 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [{ "source": "/team-:name", "destination": "/about", "permanent": true }],
   "headers": [
     {
       "source": "/assets/(img|vendor)/(.*)",

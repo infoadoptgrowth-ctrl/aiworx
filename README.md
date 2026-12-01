@@ -7,8 +7,8 @@ hover effects and intro loader, rebranded to the AiWorx logo palette.
 
 | File | Page |
 | --- | --- |
-| `index.html` | Home: hero, clients radar, services, case studies, process, numbers, content, team, reviews, pricing, FAQ, insights, free audit |
-| `about.html` | About: story timeline, values, hiring, team, reviews |
+| `index.html` | Home: hero, clients radar, services, case studies, process, numbers, content, reviews, pricing, FAQ, insights, free audit |
+| `about.html` | About: story timeline, values, hiring, reviews |
 | `services.html` | Services overview: all six channels, process, FAQ |
 | `service-seo.html`, `service-social-media.html`, `service-paid-ads.html`, `service-content.html`, `service-web-design.html`, `service-branding.html` | One page per service |
 | `work.html` | Portfolio grid with channel filter |
@@ -18,7 +18,6 @@ hover effects and intro loader, rebranded to the AiWorx logo palette.
 | `blog.html` | Articles with topic filter, newsletter sign-up |
 | `blog-local-seo-2026.html`, `blog-reels-that-sell.html`, `blog-roas-is-not-profit.html`, `blog-content-calendar.html`, `blog-landing-pages.html`, `blog-agency-or-in-house.html` | One page per article (share links, reading-progress ring) |
 | `careers.html` | Open roles, perks, hiring steps |
-| `team-maya-chen.html`, `team-jordan-reyes.html`, `team-amara-okafor.html`, `team-liam-novak.html`, `team-sofia-marin.html`, `team-theo-park.html` | One page per team member |
 | `privacy.html`, `terms.html`, `cookies.html` | Legal pages with a contents rail |
 | `404.html` | "Signal lost" page (most static hosts serve `404.html` for unknown URLs automatically) |
 
@@ -98,7 +97,7 @@ Logo files are in `assets/img/`: `aiworx-logo.png` (for light backgrounds), `aiw
 
 ## Content to replace before launch
 
-The copy, client names, team, reviews and figures are the reference template's sample content, with the
+The copy, client names, reviews and figures are the reference template's sample content, with the
 name changed to AiWorx. Replace these with real details:
 
 - Contact details: `info@aiworxllc.com`, `+1 (346) 681-4133` and "New York" (header menu, FAQ card, footer),
