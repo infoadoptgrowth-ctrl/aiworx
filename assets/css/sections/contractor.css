@@ -405,6 +405,7 @@
 .mk-web-hero {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
+  padding-right: 12px;
   background: var(--rw-night);
   color: #fff;
 }
@@ -438,8 +439,10 @@
   margin-top: 4px;
 }
 .mk-web-hero img {
+  min-width: 0;
   height: auto;
   min-height: 0;
+  margin-bottom: 12px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center;
