@@ -322,10 +322,10 @@ def page_main(c, idx):
         f'<a class="rwcs-next rw-dark" href="{url(nxt)}"><span class="rwcs-next-t"><small class="f-m">Next contractor demo{ARROW}</small>'
         f'<b class="f-d">{e(nxt["title"])}</b><span class="f-m">{e(nxt["chip"])} · Demonstration project</span>'
         f'<em class="f-d">View the strategy</em></span>'
-        f'<span class="rwcs-next-i"><img alt="" decoding="async" loading="lazy" src="{img(c)}" width="1000" height="1500" /></span></a></div>'
+        f'<span class="rwcs-next-i"><img alt="" decoding="async" loading="lazy" src="{img(nxt)}" width="1000" height="1500" /></span></a></div>'
     )
     rel = "".join(
-        f'<a class="rwcc-rc" href="{url(r)}"><span class="rwcc-rc-i"><img alt="" decoding="async" loading="lazy" src="{img(c)}" width="1000" height="1500" /></span>'
+        f'<a class="rwcc-rc" href="{url(r)}"><span class="rwcc-rc-i"><img alt="" decoding="async" loading="lazy" src="{img(r)}" width="1000" height="1500" /></span>'
         f'<span class="rwcc-rc-t"><small class="f-m">{e(r["chip"])} · Demo</small><b class="f-d">{e(r["title"])}</b>'
         f'<em class="f-m">View case study{ARROW}</em></span></a>'
         for r in (BY_SLUG[s] for s in c["related"])
