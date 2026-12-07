@@ -328,7 +328,7 @@ doc.addEventListener('click', (e) => {
 });
 
 if (!reducedMotion() && finePointer()) {
-  import('../vendor/lenis.mjs?v=10')
+  import('../vendor/lenis.mjs?v=11')
     .then((m) => {
       const Lenis = m.default || m.Lenis;
       lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });

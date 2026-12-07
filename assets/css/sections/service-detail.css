@@ -1915,3 +1915,14 @@
   user-select: none;
   -webkit-touch-callout: none;
 }
+/* links to the contractor demonstration case studies */
+.rwsd-oth.rwsd-ctr {
+  margin-top: clamp(40px, 4vw, 64px);
+}
+.rwsd-ctr a b {
+  font-size: 17px;
+}
+.rwsd-ctr a i {
+  width: 30px;
+  height: 30px;
+}
