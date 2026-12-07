@@ -45,6 +45,21 @@ CHANNEL_LINKS = {
     "Branding": ("/service-branding", "A clear look and message for trucks, yard signs, uniforms and the web."),
 }
 
+CONTRACTOR_PHOTOS = {
+    "concrete": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Concrete%20Contractors-DBqAZI7rxpQHye41nzo6fHKlAHvCh6.jpg",
+    "electrical": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Electrical%20Contractors-eDI36dGZTa1Vo9Hvbi6F8flg8HyRvd.jpg",
+    "fencing": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Fencing%20Contractors-dCTv0QmvbRzsrzEy6pp12DlxJzRLY1.jpg",
+    "garage-door": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Garage%20Door%20Companies-FeLp5zf8qBjBjNsrdelvWmevIquiub.jpg",
+    "home-remodeling": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Home%20Remodeling-7Ry0r15PXpFEshcCR6nsMJv4e6MpeU.jpg",
+    "hvac": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/HVAC%20Contractors-zlyi1SFSb401eeZTZHxX1EYriEiNzA.jpg",
+    "landscaping": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Landscaping%20Companies-wFB22g98CtSMbDWj3lB2nj0WMHRjUU.jpg",
+    "painting": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Painting%20Contractors-ZltO4h4oRoEMNdjpbTWj7NCMN2Ie3l.jpg",
+    "plumbing": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Plumbing%20Companies-UeiLWZtwt3T7XrnnOCfDxwsGTHCBzI.jpg",
+    "roofing": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Roofing%20Contract-3sXhOcZljcjMA7MsinlOHkNjfWfIo3.jpg",
+    "water-damage-restoration": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Water%20Damage%20Restoration-ntpXKBpxeO2PFDRCy93JMds0DFQR1i.jpg",
+    "window-door": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Window%20and%20Door%20Companies-lU3kNOpDuYghZvWSzwxyEe9BNKDIZN.jpg",
+}
+
 CONTRACTORS = [
     # ------------------------------------------------------------------ 01 Roofing
     {

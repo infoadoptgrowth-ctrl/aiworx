@@ -98,7 +98,17 @@
   text-transform: uppercase;
 }
 .rwcl-stars {
-  letter-spacing: 0.12em;
+  color: var(--rw-brass);
+  display: inline-flex;
+  flex: none;
+  height: 1em;
+  vertical-align: middle;
+  width: 5em;
+}
+.rwcl-stars svg {
+  fill: currentColor;
+  height: 100%;
+  width: 100%;
 }
 .rwcl-read {
   color: var(--rw-mut);
