@@ -463,7 +463,15 @@
 }
 .rwh-stars {
   color: var(--rw-brass);
-  letter-spacing: 0.14em;
+  display: inline-flex;
+  height: 1em;
+  vertical-align: middle;
+  width: 5em;
+}
+.rwh-stars svg {
+  fill: currentColor;
+  height: 100%;
+  width: 100%;
 }
 .rwh-proof b {
   font-weight: 600;
