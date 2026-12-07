@@ -14,7 +14,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from contractor_data import CONTRACTORS, BY_SLUG, STEP_LINKS, STEP_KICKER, CHANNEL_LINKS  # noqa: E402
+from contractor_data import CONTRACTORS, BY_SLUG, STEP_LINKS, STEP_KICKER, CHANNEL_LINKS, CONTRACTOR_PHOTOS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://aiworxllc.com"
@@ -51,11 +51,11 @@ def brand(c):
 
 
 def img(c):
-    return f"/assets/img/contractors/{c['slug']}.svg"
+    return CONTRACTOR_PHOTOS[c["slug"]]
 
 
 def og(c):
-    return f"/assets/img/contractors/og/{c['slug']}.jpg"
+    return CONTRACTOR_PHOTOS[c["slug"]]
 
 
 def url(c):
@@ -132,7 +132,7 @@ def mk_web(c):
         f'<div class="mk-web-nav"><b class="f-d">{e(brand(c))}</b><span class="f-m">Services · Projects · Reviews · Contact</span><em class="f-m">(555) 010-2030</em></div>'
         f'<div class="mk-web-hero"><div><small class="f-m">Free estimates · Local crew</small><strong class="f-d">{e(head)}</strong>'
         f'<p>{e(c["ad"]["d"])}</p><span class="mk-cta f-m">{e(c["lp"]["btn"])}</span><span class="mk-cta is-o f-m">Call now</span></div>'
-        f'<img alt="" loading="lazy" decoding="async" src="{img(c)}" width="1600" height="1200" /></div>'
+        f'<img alt="" loading="lazy" decoding="async" src="{img(c)}" width="1000" height="1500" /></div>'
         f'<div class="mk-web-tr f-m"><span>Upfront pricing</span><span>Photo-documented work</span><span>Fast scheduling</span></div>',
         wide=True,
     )
@@ -157,7 +157,7 @@ def mk_fb(c):
         "mk-fb",
         "Facebook / Instagram ad mockup",
         f'<div class="mk-fb-h"><i class="f-d">{e(c["chip"][0])}</i><span><b>{e(brand(c))}</b><small>Sponsored</small></span></div>'
-        f'<p>{e(s["text"])}</p><img alt="" loading="lazy" decoding="async" src="{img(c)}" width="1600" height="1200" />'
+        f'<p>{e(s["text"])}</p><img alt="" loading="lazy" decoding="async" src="{img(c)}" width="1000" height="1500" />'
         f'<div class="mk-fb-f"><span><small class="f-m">EXAMPLE.COM</small><b>{e(s["head"])}</b></span><em class="f-m">{e(s["btn"])}</em></div>',
     )
 
@@ -183,7 +183,7 @@ def mk_lp(c):
         "mk-lp",
         "Landing page preview (mobile)",
         f'<div class="mk-ph"><div class="mk-ph-n"><b class="f-d">{e(brand(c))}</b><i>{PHONE_ICO}</i></div>'
-        f'<img alt="" loading="lazy" decoding="async" src="{img(c)}" width="1600" height="1200" />'
+        f'<img alt="" loading="lazy" decoding="async" src="{img(c)}" width="1000" height="1500" />'
         f'<strong class="f-d">{e(lp["h"])}</strong>{fields}<span class="mk-cta f-m">{e(lp["btn"])}</span>'
         f'<small class="f-m">Takes under a minute · No obligation</small></div>',
     )
@@ -249,12 +249,12 @@ def page_main(c, idx):
         f'<div><dt class="f-m">Status</dt><dd>Proposed growth strategy</dd></div>'
         f'<div class="rwcs-meta-s"><dt class="f-m">Services</dt><dd class="rwcs-svs f-m">{chips}</dd></div></dl></div>'
         f'<figure class="rwcc-hero rv" style="--rvd: 460ms; --rvy: 30px">'
-        f'<img alt="Illustration of a {e(c["industry"].lower())} at work, created for this demonstration project" decoding="async" fetchpriority="high" '
-        f'src="{img(c)}" width="1600" height="1200" />'
-        f'<span class="rwcc-tag f-m"><i aria-hidden="true"></i>Illustration · not client work</span></figure>'
+        f'<img alt="Supplied photo of a {e(c["industry"].lower())} at work, used for this demonstration project" decoding="async" fetchpriority="high" '
+        f'src="{img(c)}" width="1000" height="1500" />'
+        f'<span class="rwcc-tag f-m"><i aria-hidden="true"></i>Trade photo · demo project</span></figure>'
         f'<p class="rwcc-note rv" style="--rvd: 520ms; --rvy: 10px"><b class="f-m">Sample · Demonstration project</b>'
         f"This page shows how AI WORX would approach marketing for a {e(c['industry'].lower())}. It is not a past client, and it does not "
-        f"report real results, rankings, leads or revenue. Business names, ad copy and dashboards shown are illustrative.</p>"
+        f"report real results, rankings, leads or revenue. Business names, ad copy and dashboards shown are examples for this demo.</p>"
         f"</div></div>"
     )
     # ---- body blocks
@@ -292,7 +292,7 @@ def page_main(c, idx):
     b7 = block(
         7,
         "Marketing visuals",
-        f'<p class="rwcs-p rwcc-mb">Every visual below is an <b>illustrative mockup</b> created for this demonstration. None of them are screenshots of a real client\'s website, ads or data.</p>'
+        f'<p class="rwcs-p rwcc-mb">These are sample marketing mockups for this demonstration project, not screenshots of a real client\'s website, ads or data.</p>'
         f'<div class="rwcc-mks">{vis}</div>',
     )
     kp = "".join(f"<li>{e(k)}</li>" for k in c["kpis"])
@@ -322,10 +322,10 @@ def page_main(c, idx):
         f'<a class="rwcs-next rw-dark" href="{url(nxt)}"><span class="rwcs-next-t"><small class="f-m">Next contractor demo{ARROW}</small>'
         f'<b class="f-d">{e(nxt["title"])}</b><span class="f-m">{e(nxt["chip"])} · Demonstration project</span>'
         f'<em class="f-d">View the strategy</em></span>'
-        f'<span class="rwcs-next-i"><img alt="" decoding="async" loading="lazy" src="{img(nxt)}" width="1600" height="1200" /></span></a></div>'
+        f'<span class="rwcs-next-i"><img alt="" decoding="async" loading="lazy" src="{img(c)}" width="1000" height="1500" /></span></a></div>'
     )
     rel = "".join(
-        f'<a class="rwcc-rc" href="{url(r)}"><span class="rwcc-rc-i"><img alt="{e(r["chip"])} illustration" decoding="async" loading="lazy" src="{img(r)}" width="1600" height="1200" /></span>'
+        f'<a class="rwcc-rc" href="{url(r)}"><span class="rwcc-rc-i"><img alt="" decoding="async" loading="lazy" src="{img(c)}" width="1000" height="1500" /></span>'
         f'<span class="rwcc-rc-t"><small class="f-m">{e(r["chip"])} · Demo</small><b class="f-d">{e(r["title"])}</b>'
         f'<em class="f-m">View case study{ARROW}</em></span></a>'
         for r in (BY_SLUG[s] for s in c["related"])
@@ -355,7 +355,7 @@ def head_meta(c):
                 "inLanguage": "en",
                 "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "AiWorx LLC"},
                 "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "AiWorx LLC"},
-                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + og(c), "width": 1200, "height": 630},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": og(c), "width": 1000, "height": 1500},
                 "breadcrumb": {"@id": u + "#breadcrumb"},
                 "about": {
                     "@type": "Service",
@@ -406,18 +406,30 @@ def build_pages():
             f'    <meta property="og:url" content="{u}" />\n'
             f'    <meta property="og:title" content="{e(title)}" />\n'
             f'    <meta property="og:description" content="{e(desc)}" />\n'
-            f'    <meta property="og:image" content="{SITE}{og(c)}" />\n'
-            f'    <meta property="og:image:width" content="1200" />\n'
-            f'    <meta property="og:image:height" content="630" />\n'
-            f'    <meta property="og:image:alt" content="{e(c["chip"])} marketing illustration" />\n'
+            f'    <meta property="og:image" content="{og(c)}" />\n'
+            f'    <meta property="og:image:width" content="1000" />\n'
+            f'    <meta property="og:image:height" content="1500" />\n'
+            f'    <meta property="og:image:alt" content="{e(c["chip"])} contractor photo used for a demonstration project" />\n'
             f'    <meta name="twitter:card" content="summary_large_image" />\n'
             f'    <meta name="twitter:title" content="{e(title)}" />\n'
             f'    <meta name="twitter:description" content="{e(desc)}" />\n'
-            f'    <meta name="twitter:image" content="{SITE}{og(c)}" />\n'
+            f'    <meta name="twitter:image" content="{og(c)}" />\n'
             f'    <script type="application/ld+json" data-seo>\n{ld}\n    </script>\n'
         )
         h = head.replace('<meta name="viewport" content="width=device-width, initial-scale=1" />', '<meta name="viewport" content="width=device-width, initial-scale=1" />\n' + meta, 1)
         out = h + "  " + mid + "<main id=\"main\" tabindex=\"-1\">\n      <!-- ===== Contractor demo case study (generated by scripts/build-contractors.py) ===== -->\n      " + page_main(c, i) + "\n      " + tail
+
+        def replace_shell_photo(match):
+            tag = match.group(0)
+            if 'src="/assets/img/' not in tag or ".webp" not in tag:
+                return tag
+            tag = re.sub(r' src="/assets/img/[^\"]+"', f' src="{img(c)}"', tag)
+            tag = re.sub(r' srcset="[^"]*"', "", tag)
+            tag = re.sub(r' width="[^"]*"', ' width="1000"', tag)
+            tag = re.sub(r' height="[^"]*"', ' height="1500"', tag)
+            return tag
+
+        out = re.sub(r"<img\b[^>]*>", replace_shell_photo, out)
         write(f"work/{c['url']}.html", out)
     print(f"pages: {TOTAL}")
 
@@ -425,13 +437,13 @@ def build_pages():
 # ---------------------------------------------------------------- work.html
 def card(c, i):
     svs = "".join(f'<li class="">{e(s)}</li>' for s in c["channels"])
-    pic = f'<img alt="{e(c["chip"])} illustration for a demonstration project" class="rwwg-col" decoding="async" draggable="false" loading="lazy" src="{img(c)}" width="1600" height="1200" />'
-    gry = f'<div aria-hidden="true" class="rwwg-gry"><img alt="" decoding="async" draggable="false" loading="lazy" src="{img(c)}" width="1600" height="1200" /></div>'
+    pic = f'<img alt="{e(c["chip"])} contractor photo for a demonstration project" class="rwwg-col" decoding="async" draggable="false" loading="lazy" src="{img(c)}" width="1000" height="1500" />'
+    gry = f'<div aria-hidden="true" class="rwwg-gry"><img alt="" decoding="async" draggable="false" loading="lazy" src="{img(c)}" width="1000" height="1500" /></div>'
     return (
         f'<article class="rwwg-card rwwg-demo rv" data-i="{i}" data-k="{c["slug"]}" data-ind="{e(c["chip"])}" style="--rvd: 120ms; --rvy: 36px">'
         f'<div class="rwwg-cov"><div class="rwwg-zoom">{pic}{gry}</div><i aria-hidden="true" class="rwwg-scan"></i>'
         f'<span class="rwwg-tag f-m"><i aria-hidden="true" class="rw-port"></i>Demo project · {e(c["chip"])}</span>'
-        f'<span aria-hidden="true" class="rwwg-lab rwwg-ill f-m"><span>Illustration</span></span>'
+        f'<span aria-hidden="true" class="rwwg-lab rwwg-ill f-m"><span>Trade photo</span></span>'
         f'<span aria-hidden="true" class="rwwg-view"><b class="f-m">View case{ARROW}</b></span></div>'
         f'<div class="rwwg-body"><p class="rwwg-ind f-m">{e(c["industry"])}</p>'
         f'<h2 class="rwwg-title f-d"><a href="{url(c)}">{e(c["title"])}</a></h2>'
