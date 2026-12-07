@@ -1,7 +1,7 @@
 /* Services page grid: each channel card "picks up a signal" as it scrolls into view, then plays its mock-UI story.
    Hovering a card replays the story at double speed. */
-import { $, $$, win, onTick, bootSection, magnetic, nearViewport, reducedMotion } from '../core.js?v=10';
-import { playStory } from '../stories.js?v=10';
+import { $, $$, win, onTick, bootSection, magnetic, nearViewport, reducedMotion } from '../core.js?v=11';
+import { playStory } from '../stories.js?v=11';
 
 const sec = $('.rwsg');
 const grid = $('.rwsg-grid', sec);

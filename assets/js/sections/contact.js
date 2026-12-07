@@ -1,6 +1,6 @@
 /* Contact page: project form (validation, service chips, sends through /api/contact), success panel,
    live studio clock + opening hours, and a deck of contact cards that fans out as you scroll. */
-import { $, $$, win, onTick, bootSection, magnetic, nearViewport, clamp01, reducedMotion, SITE } from '../core.js?v=10';
+import { $, $$, win, onTick, bootSection, magnetic, nearViewport, clamp01, reducedMotion, SITE } from '../core.js?v=11';
 
 const sec = $('.rwco');
 const box = $('.rwco-box', sec);

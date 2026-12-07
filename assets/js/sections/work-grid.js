@@ -1,10 +1,12 @@
 /* Work page grid: case cards in a two-column staggered layout. Each cover wipes from grey "before" to colour "after"
-   as it scrolls up, and the result counts up. Channel chips filter the grid with a FLIP animation. */
-import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, nearViewport, clamp01, reducedMotion } from '../core.js?v=10';
+   as it scrolls up, and the result counts up. Industry and channel chips filter the grid together (AND) with a FLIP
+   animation. Demonstration cards (.rwwg-demo) have no result numbers, so the count-up skips them. */
+import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, nearViewport, clamp01, reducedMotion } from '../core.js?v=11';
 
 const sec = $('.rwwg');
 const grid = $('.rwwg-grid', sec);
-const chips = $$('.rwwg-chip', sec);
+const chips = $$('.rwwg-chip:not(.rwwg-ichip)', sec);
+const ichips = $$('.rwwg-ichip', sec);
 const countEl = $('.rwwg-count b', sec);
 const cards = $$('.rwwg-card', sec).sort((a, b) => Number(a.dataset.i) - Number(b.dataset.i));
 const RM = reducedMotion();
@@ -21,21 +23,32 @@ function parse(s) {
 const fmt = (v, p) => `${p.pre}${v.toLocaleString('en-US', { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec, useGrouping: p.grp || Math.abs(v) >= 1e4 })}${p.suf}`;
 const data = cards.map((card) => {
   const after = $('.rwwg-after', card);
-  const to = parse(after.textContent), from = parse($('.rwwg-ba s', card).textContent);
+  const to = after ? parse(after.textContent) : null, from = after ? parse($('.rwwg-ba s', card)?.textContent) : null;
   const services = $$('.rwwg-svs li', card).map((li) => li.textContent.trim());
-  return { card, after, final: after.textContent, to, from: from ? from.n : 0, services, k: -1, t0: 0, done: RM };
+  return { card, after, final: after ? after.textContent : '', to, from: from ? from.n : 0, services, ind: card.dataset.ind || '', k: -1, t0: 0, done: RM || !after };
 });
 const valueAt = (d, k) => (d.to ? fmt(d.from + (d.to.n - d.from) * k, d.to) : d.final);
 
 /* ---------------------------------------------------------- layout */
 let filter = '';
+let ind = '';
+const chipLabel = (c) => $('span', c).textContent.trim();
+const empty = document.createElement('p');
+empty.className = 'rwwg-empty f-m';
+empty.setAttribute('role', 'status');
+const matches = (d, f) => (!f || d.services.includes(f)) && (!ind || d.ind === ind);
 let phone = false;
 const shape = (i) => (phone ? 'ph' : i % 2 === 0 ? (Math.floor(i / 2) % 2 === 0 ? 'wide' : 'sq') : Math.floor(i / 2) % 2 === 0 ? 'tall' : 'land');
 
 function layout(animate) {
   const before = new Map();
   if (animate && !RM) data.forEach((d) => d.card.isConnected && before.set(d.card, d.card.getBoundingClientRect()));
-  const shown = data.filter((d) => !filter || d.services.includes(filter));
+  const shown = data.filter((d) => matches(d, filter));
+  /* live counts on the channel chips for the selected industry */
+  chips.forEach((c) => {
+    const b = $('b', c), lab = chipLabel(c);
+    if (b) b.textContent = String(data.filter((d) => matches(d, lab === 'All' ? '' : lab)).length);
+  });
   const cols = phone ? [document.createElement('div')] : [document.createElement('div'), document.createElement('div')];
   cols.forEach((c) => (c.className = 'rwwg-colm'));
   shown.forEach((d, i) => {
@@ -44,7 +57,8 @@ function layout(animate) {
     $$('.rwwg-svs li', d.card).forEach((li) => li.classList.toggle('is-on', li.textContent.trim() === filter));
     (phone ? cols[0] : cols[i % 2]).appendChild(d.card);
   });
-  grid.replaceChildren(...cols);
+  empty.textContent = shown.length ? '' : 'No projects match both filters yet. Try another channel or industry.';
+  grid.replaceChildren(...cols, ...(shown.length ? [] : [empty]));
   countEl.textContent = String(shown.length).padStart(2, '0');
   if (!animate || RM) return;
   shown.forEach((d, n) => {
@@ -67,7 +81,7 @@ onBreakpoint((v) => {
 
 chips.forEach((chip) =>
   chip.addEventListener('click', () => {
-    const label = $('span', chip).textContent.trim();
+    const label = chipLabel(chip);
     const next = label === 'All' ? '' : label;
     if (next === filter) return;
     filter = next;
@@ -79,8 +93,21 @@ chips.forEach((chip) =>
     layout(true);
   }),
 );
-/* keep a focused chip visible in the scrolling chip row */
-$('.rwwg-chips', sec)?.addEventListener('focusin', (e) => e.target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
+ichips.forEach((chip) =>
+  chip.addEventListener('click', () => {
+    const next = chip.dataset.ind || '';
+    if (next === ind) return;
+    ind = next;
+    ichips.forEach((c) => {
+      const on = c === chip;
+      c.classList.toggle('is-sel', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
+    layout(true);
+  }),
+);
+/* keep a focused chip visible in the scrolling chip rows */
+$$('.rwwg-chips', sec).forEach((row) => row.addEventListener('focusin', (e) => e.target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })));
 
 /* ---------------------------------------------------------- pointer spotlight */
 data.forEach(({ card }) => {
@@ -97,7 +124,7 @@ data.forEach(({ card }) => {
 if (RM) {
   data.forEach((d) => d.card.style.setProperty('--k', '1'));
 } else {
-  data.forEach((d) => (d.after.textContent = valueAt(d, 0)));
+  data.forEach((d) => d.after && (d.after.textContent = valueAt(d, 0)));
   const near = nearViewport(grid, '20% 0px 20% 0px');
   let ks = [];
   onTick(

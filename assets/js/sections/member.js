@@ -1,6 +1,6 @@
 /* Team member page: portrait + bio, "what I work on" ticks off as it scrolls in, and the cases they worked on
    reveal on their own and count their result up from the "before" number. */
-import { $, $$, bootSection, magnetic, whenInView, switchOn, reducedMotion, clamp01 } from '../core.js?v=10';
+import { $, $$, bootSection, magnetic, whenInView, switchOn, reducedMotion, clamp01 } from '../core.js?v=11';
 
 const sec = $('.rwmb');
 const list = $('.rwmb-list', sec);
