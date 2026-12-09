@@ -322,22 +322,19 @@ def page_main(c, idx):
         f'<div class="rwcs-top rw-dark"><div class="rw-wrap">'
         f'<nav aria-label="Breadcrumb" class="rwcs-crumb f-m rv" style="--rvd: 40ms; --rvy: 10px">'
         f'<a href="/work"><span aria-hidden="true" class="rwcs-crumb-a">{ARROW}</span>All case studies</a>'
-        f'<span>Contractor demo {n:02d} / {TOTAL:02d}</span></nav>'
+        f'<span>Contractor plan {n:02d} / {TOTAL:02d}</span></nav>'
         f'<ol class="rwcc-bc f-m rv" style="--rvd: 60ms; --rvy: 10px"><li><a href="/">Home</a></li><li><a href="/work">Work</a></li>'
         f'<li aria-current="page">{e(c["chip"])} marketing</li></ol>'
         f'<div class="rwcs-head"><div class="rwcs-hl">'
-        f'<p class="rw-eb f-m" style="transition-delay: 80ms"><i aria-hidden="true"></i>Demonstration project · {e(c["chip"])}</p>'
+        f'<p class="rw-eb f-m" style="transition-delay: 80ms"><i aria-hidden="true"></i>Sample growth plan · {e(c["chip"])}</p>'
         f'{h1(c["title"])}<p class="rwcc-sub rv" style="--rvd: 300ms; --rvy: 14px">{e(c["lead"])}</p></div>'
         f'<dl class="rwcs-meta rv" style="--rvd: 380ms; --rvy: 14px">'
-        f'<div><dt class="f-m">Project type</dt><dd>Demonstration project</dd></div>'
+        f'<div><dt class="f-m">Project type</dt><dd>Sample growth plan</dd></div>'
         f'<div><dt class="f-m">Industry</dt><dd>{e(c["industry"])}</dd></div>'
         f'<div><dt class="f-m">Market</dt><dd>US local service area</dd></div>'
         f'<div><dt class="f-m">Status</dt><dd>Proposed growth strategy</dd></div>'
         f'<div class="rwcs-meta-s"><dt class="f-m">Services</dt><dd class="rwcs-svs f-m">{chips}</dd></div></dl></div>'
         f'{viewer(c)}'
-        f'<p class="rwcc-note rv" style="--rvd: 520ms; --rvy: 10px"><b class="f-m">Sample · Demonstration project</b>'
-        f"This page shows how AI WORX would approach marketing for a {e(c['industry'].lower())}. It is not a past client, and it does not "
-        f"report real results, rankings, leads or revenue. The numbers shown are monthly targets for this plan, not achieved results. Business names, ad copy and dashboards shown are examples for this demo.</p>"
         f"</div></div>"
     )
     # ---- body blocks
@@ -375,7 +372,7 @@ def page_main(c, idx):
     b7 = block(
         7,
         "Marketing visuals",
-        f'<p class="rwcs-p rwcc-mb">These are sample marketing mockups for this demonstration project, not screenshots of a real client\'s website, ads or data.</p>'
+        f'<p class="rwcs-p rwcc-mb">These are sample marketing mockups for this sample plan, not screenshots of a real client\'s website, ads or data.</p>'
         f'<div class="rwcc-mks">{vis}</div>',
     )
     kp = "".join(f"<li>{e(k)}</li>" for k in c["kpis"])
@@ -402,14 +399,14 @@ def page_main(c, idx):
         f"<p>Want a plan like this for your {e(c['chip'].lower() if c['chip'] != 'HVAC' else 'HVAC')} business? Book a free 30-minute strategy call. "
         f"We review your website, Google Business Profile and ads, and show you the fastest wins.</p>"
         f"{btn(primary[0], primary[1])}{alt_links()}</div>"
-        f'<a class="rwcs-next rw-dark" href="{url(nxt)}"><span class="rwcs-next-t"><small class="f-m">Next contractor demo{ARROW}</small>'
-        f'<b class="f-d">{e(nxt["title"])}</b><span class="f-m">{e(nxt["chip"])} · Demonstration project</span>'
+        f'<a class="rwcs-next rw-dark" href="{url(nxt)}"><span class="rwcs-next-t"><small class="f-m">Next contractor plan{ARROW}</small>'
+        f'<b class="f-d">{e(nxt["title"])}</b><span class="f-m">{e(nxt["chip"])} · Sample growth plan</span>'
         f'<em class="f-d">View the strategy</em></span>'
         f'<span class="rwcs-next-i"><img alt="" decoding="async" loading="lazy" src="{img(nxt)}" width="1000" height="1500" /></span></a></div>'
     )
     rel = "".join(
         f'<a class="rwcc-rc" href="{url(r)}"><span class="rwcc-rc-i"><img alt="" decoding="async" loading="lazy" src="{img(r)}" width="1000" height="1500" /></span>'
-        f'<span class="rwcc-rc-t"><small class="f-m">{e(r["chip"])} · Demo</small><b class="f-d">{e(r["title"])}</b>'
+        f'<span class="rwcc-rc-t"><small class="f-m">{e(r["chip"])} · Sample plan</small><b class="f-d">{e(r["title"])}</b>'
         f'<em class="f-m">View case study{ARROW}</em></span></a>'
         for r in (BY_SLUG[s] for s in c["related"])
     )
@@ -491,7 +488,7 @@ def build_pages():
             f'    <meta property="og:image" content="{og(c)}" />\n'
             f'    <meta property="og:image:width" content="1000" />\n'
             f'    <meta property="og:image:height" content="1500" />\n'
-            f'    <meta property="og:image:alt" content="{e(c["chip"])} contractor photo used for a demonstration project" />\n'
+            f'    <meta property="og:image:alt" content="{e(c["chip"])} contractor photo for a sample growth plan" />\n'
             f'    <meta name="twitter:card" content="summary_large_image" />\n'
             f'    <meta name="twitter:title" content="{e(title)}" />\n'
             f'    <meta name="twitter:description" content="{e(desc)}" />\n'
@@ -499,7 +496,7 @@ def build_pages():
             f'    <script type="application/ld+json" data-seo>\n{ld}\n    </script>\n'
         )
         h = head.replace('<meta name="viewport" content="width=device-width, initial-scale=1" />', '<meta name="viewport" content="width=device-width, initial-scale=1" />\n' + meta, 1)
-        out = h + "  " + mid + "<main id=\"main\" tabindex=\"-1\">\n      <!-- ===== Contractor demo case study (generated by scripts/build-contractors.py) ===== -->\n      " + page_main(c, i) + "\n      " + tail
+        out = h + "  " + mid + "<main id=\"main\" tabindex=\"-1\">\n      <!-- ===== Contractor case study (generated by scripts/build-contractors.py) ===== -->\n      " + page_main(c, i) + "\n      " + tail
 
         def replace_shell_photo(match):
             tag = match.group(0)
@@ -519,12 +516,12 @@ def build_pages():
 # ---------------------------------------------------------------- work.html
 def card(c, i):
     svs = "".join(f'<li class="">{e(s)}</li>' for s in c["channels"])
-    pic = f'<img alt="{e(c["chip"])} contractor photo for a demonstration project" class="rwwg-col" decoding="async" draggable="false" loading="lazy" src="{img(c)}" width="1000" height="1500" />'
+    pic = f'<img alt="{e(c["chip"])} contractor photo for a sample growth plan" class="rwwg-col" decoding="async" draggable="false" loading="lazy" src="{img(c)}" width="1000" height="1500" />'
     gry = f'<div aria-hidden="true" class="rwwg-gry"><img alt="" decoding="async" draggable="false" loading="lazy" src="{img(c)}" width="1000" height="1500" /></div>'
     return (
         f'<article class="rwwg-card rwwg-demo rv" data-i="{i}" data-k="{c["slug"]}" data-ind="{e(c["chip"])}" style="--rvd: 120ms; --rvy: 36px">'
         f'<div class="rwwg-cov"><div class="rwwg-zoom">{pic}{gry}</div><i aria-hidden="true" class="rwwg-scan"></i>'
-        f'<span class="rwwg-tag f-m"><i aria-hidden="true" class="rw-port"></i>Demo project · {e(c["chip"])}</span>'
+        f'<span class="rwwg-tag f-m"><i aria-hidden="true" class="rw-port"></i>Sample plan · {e(c["chip"])}</span>'
         f'<span aria-hidden="true" class="rwwg-lab f-m"><span class="rwwg-lb">Before</span><span class="rwwg-la">After</span></span>'
         f'<span aria-hidden="true" class="rwwg-view"><b class="f-m">View case{ARROW}</b></span></div>'
         f'<div class="rwwg-body"><p class="rwwg-ind f-m">{e(c["industry"])}</p>'
@@ -673,7 +670,7 @@ def build_service_links():
         s = read(f)
         items = [c for c in CONTRACTORS if ch in c["channels"]]
         lis = "".join(
-            f'<li><a href="{url(c)}"><span class="f-m">Demo</span><b class="f-d">{e(c["chip"])} marketing</b><i aria-hidden="true">{arrow}</i></a></li>'
+            f'<li><a href="{url(c)}"><span class="f-m">Sample</span><b class="f-d">{e(c["chip"])} marketing</b><i aria-hidden="true">{arrow}</i></a></li>'
             for c in items
         )
         block = (

@@ -76,7 +76,7 @@ CONTRACTORS = [
         "lead": "How we would help a residential roofer turn storm season and everyday repair searches into booked inspections, without relying on door knocking or shared leads.",
         "intro": [
             "Roofing is a high-ticket, high-trust purchase. A homeowner usually searches after a storm, a leak or an insurance letter, compares two or three roofers within an hour, and calls the one who looks most credible and easiest to reach.",
-            "This demonstration project shows the plan AI WORX would put in place for a residential roofing company: a website that earns the call, local visibility in the map pack, Google Search Ads that switch on when weather hits, and before-and-after content that proves the work.",
+            "This sample plan shows the plan AI WORX would put in place for a residential roofing company: a website that earns the call, local visibility in the map pack, Google Search Ads that switch on when weather hits, and before-and-after content that proves the work.",
         ],
         "services": ["Roof inspections", "Storm and hail damage repair", "Full roof replacement", "Leak repair", "Gutters and ventilation", "Insurance claim support"],
         "customers": ["Homeowners after a hail or wind event", "Owners of 15 to 25-year-old roofs", "Home sellers who need a roof certification", "Property managers with small portfolios"],
@@ -234,7 +234,7 @@ CONTRACTORS = [
         "lead": "How we would help a design-build remodeler attract homeowners planning kitchens, bathrooms and additions, and guide them from first idea to signed contract.",
         "intro": [
             "Remodeling projects are planned for months. Homeowners save ideas, compare portfolios, read reviews and set a budget long before they ask for a consultation, and the remodeler who stays visible through that research usually gets the call.",
-            "This demonstration project outlines how AI WORX would market a residential remodeling company: a portfolio-first website, project-specific landing pages, Meta and Google Ads aimed at homeowners in the planning stage, and email follow-up that keeps leads warm.",
+            "This sample plan outlines how AI WORX would market a residential remodeling company: a portfolio-first website, project-specific landing pages, Meta and Google Ads aimed at homeowners in the planning stage, and email follow-up that keeps leads warm.",
         ],
         "services": ["Kitchen remodeling", "Bathroom remodeling", "Basement finishing", "Home additions", "Whole-home renovations", "Design consultations"],
         "customers": ["Homeowners aged 35 to 65 in established neighborhoods", "Families who have outgrown their space", "Owners preparing a home for sale", "Buyers of older homes who plan to renovate"],
@@ -392,7 +392,7 @@ CONTRACTORS = [
         "lead": "How we would help a local plumbing company answer emergency searches first, book more high-value jobs and rely less on lead marketplaces.",
         "intro": [
             "Most plumbing calls are urgent. A burst pipe, a backed-up drain or no hot water sends a homeowner to their phone, and they usually call one of the first three companies they see.",
-            "This demonstration project shows how AI WORX would market a residential plumbing company: emergency Google Ads with call extensions, Local SEO across the service area, a mobile site where the phone number is always one tap away, and call tracking that ties ad spend to booked jobs.",
+            "This sample plan shows how AI WORX would market a residential plumbing company: emergency Google Ads with call extensions, Local SEO across the service area, a mobile site where the phone number is always one tap away, and call tracking that ties ad spend to booked jobs.",
         ],
         "services": ["Emergency plumbing", "Drain cleaning", "Water heater repair and replacement", "Leak detection", "Repiping", "Sewer line repair"],
         "customers": ["Homeowners with an urgent leak or clog", "Owners of older homes with failing pipes", "Landlords and property managers", "Homeowners replacing a water heater"],
@@ -549,7 +549,7 @@ CONTRACTORS = [
         "lead": "How we would help a residential electrician build trust online and win more upgrade work such as panels, EV chargers and generators.",
         "intro": [
             "Homeowners do not choose an electrician lightly. Safety, licensing and clear pricing matter, and many searches come from people who are unsure what they need, whether that is a tripping breaker, an old panel or a new EV charger.",
-            "This demonstration project shows how AI WORX would market a residential electrical contractor: a trust-focused website, Local SEO, Google Search Ads for repair and upgrade terms, and helpful content that answers common electrical questions.",
+            "This sample plan shows how AI WORX would market a residential electrical contractor: a trust-focused website, Local SEO, Google Search Ads for repair and upgrade terms, and helpful content that answers common electrical questions.",
         ],
         "services": ["Electrical repairs and troubleshooting", "Panel upgrades", "EV charger installation", "Lighting and ceiling fans", "Whole-home generators", "Rewiring older homes"],
         "customers": ["Homeowners with flickering lights or tripping breakers", "New EV owners", "Owners of homes built before 1990", "Homeowners adding generators after outages"],
@@ -705,7 +705,7 @@ CONTRACTORS = [
         "lead": "How we would help a residential painting company stand out from low-price competitors and book more interior and exterior projects.",
         "intro": [
             "Painting is easy to compare on price but hard to judge on quality. Homeowners want a crew that is careful, tidy and on time, and they decide mostly from photos, reviews and how professional the company looks.",
-            "This demonstration project shows how AI WORX would market a residential painting contractor: a consistent brand, before-and-after content, Meta ads aimed at homeowners, Local SEO and a website that makes requesting a quote simple.",
+            "This sample plan shows how AI WORX would market a residential painting contractor: a consistent brand, before-and-after content, Meta ads aimed at homeowners, Local SEO and a website that makes requesting a quote simple.",
         ],
         "services": ["Interior painting", "Exterior painting", "Cabinet refinishing", "Deck and fence staining", "Drywall repair", "Color consultations"],
         "customers": ["Homeowners refreshing rooms or exteriors", "Owners preparing a home for sale", "Realtors and property managers", "HOAs needing exterior repaints"],
@@ -862,7 +862,7 @@ CONTRACTORS = [
         "lead": "How we would help a window and door replacement company book more in-home consultations with homeowners who are ready to invest.",
         "intro": [
             "Replacement windows and doors are a considered purchase. Homeowners care about energy bills, comfort, noise, curb appeal and financing, and they often get several quotes before deciding.",
-            "This demonstration project shows how AI WORX would market a window and door replacement company: Meta and Google Ads aimed at the right homeowners, consultation landing pages, Local SEO, and content that explains styles, materials, energy efficiency and financing.",
+            "This sample plan shows how AI WORX would market a window and door replacement company: Meta and Google Ads aimed at the right homeowners, consultation landing pages, Local SEO, and content that explains styles, materials, energy efficiency and financing.",
         ],
         "services": ["Replacement windows", "Entry doors", "Patio and sliding doors", "Storm doors", "Energy-efficient glass", "Financing options"],
         "customers": ["Owners of homes 20 or more years old", "Homeowners with high energy bills", "Owners improving curb appeal", "Homeowners in noisy urban areas"],
