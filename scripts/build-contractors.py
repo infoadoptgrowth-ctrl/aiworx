@@ -23,7 +23,29 @@ PHONE_TEL = "+13466814133"
 PHONE_TXT = "+1 (346) 681-4133"
 WA = "https://wa.me/13466814133?text=Hi%20AiWorx%2C%20I%27d%20like%20to%20talk%20about%20marketing%20for%20my%20contracting%20business."
 TOTAL = len(CONTRACTORS)
-METRIC = "Growth plan mapped"  # every sample plan is fully written out: 0% -> 100%, not a client result
+# Monthly targets each sample plan is built to reach. Always shown labelled "Target", never as an achieved result.
+TARGETS = {
+    "roofing": ("Website visits a month", "3,000+"),
+    "hvac": ("Calls a month", "500+"),
+    "home-remodeling": ("Website visits a month", "2,500+"),
+    "landscaping": ("Quote requests a month", "300+"),
+    "plumbing": ("Calls a month", "600+"),
+    "concrete": ("Website visits a month", "1,500+"),
+    "electrical": ("Calls a month", "400+"),
+    "garage-door": ("Calls a month", "450+"),
+    "painting": ("Estimate requests a month", "250+"),
+    "water-damage-restoration": ("Emergency calls a month", "350+"),
+    "window-door": ("Consultation requests a month", "200+"),
+    "fencing": ("Quote requests a month", "300+"),
+}
+
+
+def metric(c):
+    return f"Target · {TARGETS[c['slug']][0]}"
+
+
+def target(c):
+    return TARGETS[c["slug"]][1]
 ORIGINALS = ["northside-dental", "kettlebrook-coffee", "fitloop", "haven-realty", "lumen-skin", "orbit-legal"]
 
 BRAND = {
@@ -99,17 +121,17 @@ def viewer(c):
         f'<linearGradient id="rwcs-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--rw-brass)" stop-opacity=".42"></stop>'
         f'<stop offset="1" stop-color="var(--rw-brass)" stop-opacity="0"></stop></linearGradient></defs>'
         f'<path d="{a} L1000,300 L0,300 Z" fill="url(#rwcs-g)"></path><path class="rwcs-ln" d="{a}" vector-effect="non-scaling-stroke"></path></svg>'
-        f'<div class="rwcs-num rwcs-num-a"><span class="rwcs-pill is-a f-m"><i></i>After</span><span class="rwcs-big f-d"><span>100%</span></span></div></div>'
+        f'<div class="rwcs-num rwcs-num-a"><span class="rwcs-pill is-a f-m"><i></i>After</span><span class="rwcs-big f-d"><span>{target(c)}</span></span></div></div>'
         f'<div class="rwcs-lay rwcs-before">{pic("")}<i class="rwcs-scrim"></i>'
         f'<svg aria-hidden="true" class="rwcs-ch" preserveAspectRatio="none" viewBox="0 0 1000 300"><path class="rwcs-fl" d="{before_path(c["slug"])}" vector-effect="non-scaling-stroke"></path></svg>'
-        f'<div class="rwcs-num rwcs-num-b"><span class="rwcs-pill f-m">Before</span><span class="rwcs-ghost f-d">0%</span></div></div>'
-        f'<div class="rwcs-vt f-m"><span class="rwcs-cl"><i class="rw-port"></i>{e(c["chip"])} · Sample plan</span><span class="rwcs-ml">{METRIC}</span></div>'
+        f'<div class="rwcs-num rwcs-num-b"><span class="rwcs-pill f-m">Before</span><span class="rwcs-ghost f-d">0</span></div></div>'
+        f'<div class="rwcs-vt f-m"><span class="rwcs-cl"><i class="rw-port"></i>{e(c["chip"])} · Sample plan</span><span class="rwcs-ml">{e(metric(c))}</span></div>'
         f'<div aria-hidden="true" class="rwcs-div"><i></i></div>'
         f'<div aria-label="Compare before and after" aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" class="rwcs-handle" role="slider" tabindex="0">'
         f'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div>'
         f'<div aria-hidden="true" class="rwcs-cur"><b class="f-m">Drag</b></div></div>'
-        f'<div class="rwcs-strip"><div class="rwcs-sc"><p class="rwcs-lab f-m"><i></i>{METRIC}</p>'
-        f'<p class="rwcs-ba f-d"><s>0%</s><span aria-hidden="true">→</span><b>100%</b></p></div>'
+        f'<div class="rwcs-strip"><div class="rwcs-sc"><p class="rwcs-lab f-m"><i></i>{e(metric(c))}</p>'
+        f'<p class="rwcs-ba f-d"><s>0</s><span aria-hidden="true">→</span><b>{target(c)}</b></p></div>'
         f'<div class="rwcs-sc rwcs-chart"><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 300">'
         f'<path class="rwcs-base" d="M0,299 H1000" vector-effect="non-scaling-stroke"></path>'
         f'<path class="rwcs-draw" d="{a}" pathLength="1" vector-effect="non-scaling-stroke"></path></svg>'
@@ -315,7 +337,7 @@ def page_main(c, idx):
         f'{viewer(c)}'
         f'<p class="rwcc-note rv" style="--rvd: 520ms; --rvy: 10px"><b class="f-m">Sample · Demonstration project</b>'
         f"This page shows how AI WORX would approach marketing for a {e(c['industry'].lower())}. It is not a past client, and it does not "
-        f"report real results, rankings, leads or revenue. Business names, ad copy and dashboards shown are examples for this demo.</p>"
+        f"report real results, rankings, leads or revenue. The numbers shown are monthly targets for this plan, not achieved results. Business names, ad copy and dashboards shown are examples for this demo.</p>"
         f"</div></div>"
     )
     # ---- body blocks
@@ -507,8 +529,8 @@ def card(c, i):
         f'<span aria-hidden="true" class="rwwg-view"><b class="f-m">View case{ARROW}</b></span></div>'
         f'<div class="rwwg-body"><p class="rwwg-ind f-m">{e(c["industry"])}</p>'
         f'<h2 class="rwwg-title f-d"><a href="{url(c)}">{e(c["title"])}</a></h2>'
-        f'<p class="rwwg-res"><span class="rwwg-ml f-m">{METRIC}</span>'
-        f'<span class="rwwg-ba f-d"><s>0%</s><i aria-hidden="true">→</i><b class="rwwg-after">100%</b></span></p>'
+        f'<p class="rwwg-res"><span class="rwwg-ml f-m">{e(metric(c))}</span>'
+        f'<span class="rwwg-ba f-d"><s>0</s><i aria-hidden="true">→</i><b class="rwwg-after">{target(c)}</b></span></p>'
         f'<p class="rwwg-desc">{e(c["card"])}</p>'
         f'<ul class="rwwg-svs f-m">{svs}</ul>'
         f'<span class="rwwg-cs f-m">View Case Study{ARROW}</span></div></article>'
@@ -557,7 +579,7 @@ def build_work():
 def home_case(c):
     return {
         "slug": c["slug"], "href": url(c), "name": c["chip"], "title": c["title"], "kind": c["industry"],
-        "services": ";".join(c["channels"]), "metric": METRIC, "from": "0%", "to": "100%",
+        "services": ";".join(c["channels"]), "metric": metric(c), "from": "0", "to": target(c),
         "unit": "", "year": "Sample plan", "sum": c["card"], "img": img(c),
     }
 
