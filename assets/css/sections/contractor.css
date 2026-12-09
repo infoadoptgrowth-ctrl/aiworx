@@ -290,21 +290,24 @@
   }
 }
 /* visuals */
+/* masonry: cards stack in two columns so short cards leave no holes; wide ones span both */
 .rwcc-mks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  align-items: start;
+  columns: 2;
+  column-gap: 18px;
 }
 .rwcc-mk {
-  margin: 0;
+  margin: 0 0 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-width: 0;
+  break-inside: avoid;
+}
+.rwcc-mk:last-child {
+  margin-bottom: 0;
 }
 .rwcc-mk.is-wide {
-  grid-column: 1/-1;
+  column-span: all;
 }
 .rwcc-mk-in {
   position: relative;
@@ -1031,6 +1034,9 @@
 .rwcc.is-ph .rwcc-mks,
 .rwcc.is-ph .rwcc-rels {
   grid-template-columns: 1fr;
+}
+.rwcc.is-ph .rwcc-mks {
+  columns: 1;
 }
 .rwcc.is-ph .mk-web-hero {
   grid-template-columns: 1fr;
