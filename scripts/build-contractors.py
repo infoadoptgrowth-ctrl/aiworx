@@ -644,17 +644,6 @@ def build_home():
     print("index.html updated")
 
 
-def build_content_wall():
-    """Feed the contractor photos to the home page's content wall (assets/js/sections/content.js)."""
-    js = read("assets/js/sections/content.js")
-    photos = "const PHOTOS = " + json.dumps({c["slug"]: img(c) for c in CONTRACTORS}, indent=2) + ";"
-    js, n = re.subn(r"/\* contractor-photos:start \*/.*?/\* contractor-photos:end \*/",
-                    lambda m: "/* contractor-photos:start */\n" + photos + "\n/* contractor-photos:end */", js, count=1, flags=re.S)
-    assert n == 1
-    write("assets/js/sections/content.js", js)
-    print("content wall photos updated")
-
-
 def build_sitemap():
     s = read("sitemap.xml")
     s = re.sub(r"\s*<!-- contractor-pages:start -->.*?<!-- contractor-pages:end -->", "", s, flags=re.S)
@@ -704,6 +693,5 @@ if __name__ == "__main__":
     build_pages()
     build_work()
     build_home()
-    build_content_wall()
     build_sitemap()
     build_service_links()
