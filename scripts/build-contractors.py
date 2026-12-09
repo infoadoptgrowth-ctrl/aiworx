@@ -23,6 +23,7 @@ PHONE_TEL = "+13466814133"
 PHONE_TXT = "+1 (346) 681-4133"
 WA = "https://wa.me/13466814133?text=Hi%20AiWorx%2C%20I%27d%20like%20to%20talk%20about%20marketing%20for%20my%20contracting%20business."
 TOTAL = len(CONTRACTORS)
+ORIGINALS = ["northside-dental", "kettlebrook-coffee", "fitloop", "haven-realty", "lumen-skin", "orbit-legal"]
 
 BRAND = {
     "Restoration": "Your Restoration Co.",
@@ -52,6 +53,61 @@ def brand(c):
 
 def img(c):
     return CONTRACTOR_PHOTOS[c["slug"]]
+
+
+# ---------------------------------------------------------------- before/after viewer (same as the original case pages)
+def _hash(t):
+    h = 7
+    for ch in t:
+        h = (h * 31 + ord(ch)) & 0xFFFFFFFF
+    return h
+
+
+def after_path(slug):
+    t, pts = _hash(slug), []
+    for i in range(13):
+        r = i / 12
+        y = 276 - r ** 1.7 * 236
+        j = 0 if i in (0, 12) else (((t >> ((i % 10) * 3)) & 7) - 3.5) * 7
+        pts.append((r * 1000, max(22, min(290, y + j))))
+    d = f"M{pts[0][0]:g},{pts[0][1]:g}"
+    for i in range(1, 13):
+        (x0, y0), (x1, y1) = pts[i - 1], pts[i]
+        m = (x0 + x1) / 2
+        d += f" C{m:g},{y0:g} {m:g},{y1:g} {x1:g},{y1:g}"
+    return d
+
+
+def before_path(slug):
+    t = _hash(slug + "b")
+    d = "M0,262"
+    for i in range(1, 13):
+        d += f" L{i / 12 * 1000:g},{262 + (((t >> ((i % 10) * 3)) & 7) - 3.5) * 2.2:.1f}"
+    return d
+
+
+def viewer(c):
+    """Drag/scroll before-after viewer. The number is the count of steps in this sample plan, not a client result."""
+    a, n = after_path(c["slug"]), len(c["steps"])
+    pic = lambda alt: f'<img alt="{alt}" decoding="async" draggable="false" fetchpriority="high" src="{img(c)}" width="1000" height="1500" />'
+    alt = f'{e(c["chip"])} contractor photo for this sample growth plan'
+    return (
+        f'<div class="rwcs-view rwcc-view rv" style="--rvd: 460ms; --rvy: 30px; --dv: 0.5; --dt: 1">'
+        f'<div class="rwcs-lay rwcs-after">{pic(alt)}<i class="rwcs-scrim"></i>'
+        f'<svg aria-hidden="true" class="rwcs-ch rwcs-ch-a" preserveAspectRatio="none" viewBox="0 0 1000 300"><defs>'
+        f'<linearGradient id="rwcs-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--rw-brass)" stop-opacity=".42"></stop>'
+        f'<stop offset="1" stop-color="var(--rw-brass)" stop-opacity="0"></stop></linearGradient></defs>'
+        f'<path d="{a} L1000,300 L0,300 Z" fill="url(#rwcs-g)"></path><path class="rwcs-ln" d="{a}" vector-effect="non-scaling-stroke"></path></svg>'
+        f'<div class="rwcs-num rwcs-num-a"><span class="rwcs-pill is-a f-m"><i></i>After</span><span class="rwcs-big f-d"><span>{n}</span></span></div></div>'
+        f'<div class="rwcs-lay rwcs-before">{pic("")}<i class="rwcs-scrim"></i>'
+        f'<svg aria-hidden="true" class="rwcs-ch" preserveAspectRatio="none" viewBox="0 0 1000 300"><path class="rwcs-fl" d="{before_path(c["slug"])}" vector-effect="non-scaling-stroke"></path></svg>'
+        f'<div class="rwcs-num rwcs-num-b"><span class="rwcs-pill f-m">Before</span><span class="rwcs-ghost f-d">0</span></div></div>'
+        f'<div class="rwcs-vt f-m"><span class="rwcs-cl"><i class="rw-port"></i>{e(c["chip"])} · Sample plan</span><span class="rwcs-ml">Steps in the growth plan</span></div>'
+        f'<div aria-hidden="true" class="rwcs-div"><i></i></div>'
+        f'<div aria-label="Compare before and after" aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" class="rwcs-handle" role="slider" tabindex="0">'
+        f'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div>'
+        f'<div aria-hidden="true" class="rwcs-cur"><b class="f-m">Drag</b></div></div>'
+    )
 
 
 def og(c):
@@ -248,10 +304,7 @@ def page_main(c, idx):
         f'<div><dt class="f-m">Market</dt><dd>US local service area</dd></div>'
         f'<div><dt class="f-m">Status</dt><dd>Proposed growth strategy</dd></div>'
         f'<div class="rwcs-meta-s"><dt class="f-m">Services</dt><dd class="rwcs-svs f-m">{chips}</dd></div></dl></div>'
-        f'<figure class="rwcc-hero rv" style="--rvd: 460ms; --rvy: 30px">'
-        f'<img alt="Supplied photo of a {e(c["industry"].lower())} at work, used for this demonstration project" decoding="async" fetchpriority="high" '
-        f'src="{img(c)}" width="1000" height="1500" />'
-        f'<span class="rwcc-tag f-m"><i aria-hidden="true"></i>Trade photo · demo project</span></figure>'
+        f'{viewer(c)}'
         f'<p class="rwcc-note rv" style="--rvd: 520ms; --rvy: 10px"><b class="f-m">Sample · Demonstration project</b>'
         f"This page shows how AI WORX would approach marketing for a {e(c['industry'].lower())}. It is not a past client, and it does not "
         f"report real results, rankings, leads or revenue. Business names, ad copy and dashboards shown are examples for this demo.</p>"
@@ -393,8 +446,7 @@ def build_pages():
         f'<link rel="stylesheet" href="/assets/css/sections/case-study.css?v={V}" />',
         f'<link rel="stylesheet" href="/assets/css/sections/case-study.css?v={V}" />\n    <link rel="stylesheet" href="/assets/css/sections/contractor.css?v={V}" />',
     )
-    tail = tail.replace(f'/assets/js/sections/case-study.js?v={V}', f'/assets/js/sections/contractor-case.js?v={V}')
-    assert "contractor.css" in head and "contractor-case.js" in tail
+    assert "contractor.css" in head and "case-study.js" in tail
     for i, c in enumerate(CONTRACTORS):
         title, desc, u, ld = head_meta(c)
         meta = (
@@ -474,7 +526,7 @@ def build_work():
         anchor = '><div class="rwwg-bar rv"'
         assert anchor in s
         s = s.replace(anchor, ">" + ind + '<div class="rwwg-bar rv"', 1)
-    cards = "<!-- contractor-cards:start -->" + "".join(card(c, 6 + i) for i, c in enumerate(CONTRACTORS)) + "<!-- contractor-cards:end -->"
+    cards = "<!-- contractor-cards:start -->" + "".join(card(c, i) for i, c in enumerate(CONTRACTORS)) + "<!-- contractor-cards:end -->"
     if "<!-- contractor-cards:start -->" in s:
         s = re.sub(r"<!-- contractor-cards:start -->.*?<!-- contractor-cards:end -->", lambda m: cards, s, flags=re.S)
     else:
@@ -485,8 +537,84 @@ def build_work():
         last = s.rindex("</article", g, close)
         endtag = s.index(">", last) + 1
         s = s[:endtag] + cards + s[endtag:]
+    # the original six case studies sit after the contractor cards (work-grid.js orders cards by data-i)
+    for j, k in enumerate(ORIGINALS):
+        s, n = re.subn(rf'data-i="\d+" data-k="{k}"', f'data-i="{TOTAL + j}" data-k="{k}"', s)
+        assert n == 1, k
     write("work.html", s)
     print("work.html updated")
+
+
+# ---------------------------------------------------------------- home page case-study slider
+def home_case(c):
+    return {
+        "slug": c["slug"], "href": url(c), "name": c["chip"], "title": c["title"], "kind": c["industry"],
+        "services": ";".join(c["channels"]), "metric": "Steps in the growth plan", "from": "0", "to": str(len(c["steps"])),
+        "unit": "", "year": "Sample plan", "sum": c["card"], "img": img(c),
+    }
+
+
+def build_home():
+    cases = [home_case(c) for c in CONTRACTORS]
+    # 1) the data work.js animates through
+    js = read("assets/js/sections/work.js")
+    data = "const CASES = [\n" + "".join(f"  {json.dumps(x, ensure_ascii=False)},\n" for x in cases) + "];"
+    js, n = re.subn(r"const CASES = \[\n.*?\n\];", lambda m: data, js, count=1, flags=re.S)
+    assert n == 1
+    write("assets/js/sections/work.js", js)
+    # 2) server-rendered tabs, first case and info panel in index.html
+    s = read("index.html")
+    tabs = "".join(
+        f'<button aria-controls="rwwk-panel" aria-selected="{"true" if i == 0 else "false"}" class="rwwk-tab{" is-sel" if i == 0 else ""}" id="rwwk-t-{i}" role="tab" tabindex="{0 if i == 0 else -1}" type="button">'
+        f'<img alt="" decoding="async" draggable="false" loading="lazy" src="{x["img"]}" width="1000" height="1500" />'
+        f'<span class="rwwk-tab-t"><b>{e(x["name"])}</b><small class="f-m">{x["from"]} → {x["to"]} steps</small></span>'
+        f'{"<i aria-hidden=\"true\" class=\"rwwk-prog\"></i>" if i == 0 else ""}</button>'
+        for i, x in enumerate(cases)
+    )
+    tabs = f'<!-- home-cases-tabs:start --><div aria-label="Case studies" class="rwwk-tabs rv" role="tablist" style="--rvd: 360ms; --rvy: 16px">{tabs}</div><!-- home-cases-tabs:end -->'
+    c0, x0 = CONTRACTORS[0], cases[0]
+    a = after_path(c0["slug"])
+    pic = f'<img alt="" decoding="async" draggable="false" loading="lazy" src="{x0["img"]}" width="1000" height="1500" />'
+    case = (
+        '<!-- home-cases-view:start --><div class="rwwk-case">'
+        f'<div class="rwwk-lay rwwk-after">{pic}<i class="rwwk-scrim"></i>'
+        f'<svg aria-hidden="true" class="rwwk-ch rwwk-ch-a" preserveAspectRatio="none" viewBox="0 0 1000 300"><defs><linearGradient id="rwwk-g-c0" x1="0" x2="0" y1="0" y2="1">'
+        f'<stop offset="0" stop-color="var(--rw-brass)" stop-opacity=".42"></stop><stop offset="1" stop-color="var(--rw-brass)" stop-opacity="0"></stop></linearGradient></defs>'
+        f'<path d="{a} L1000,300 L0,300 Z" fill="url(#rwwk-g-c0)"></path><path class="rwwk-ln" d="{a}" vector-effect="non-scaling-stroke"></path></svg>'
+        f'<div class="rwwk-num rwwk-num-a"><span class="rwwk-pill is-a f-m"><i></i>After</span><span class="rwwk-big f-d"><span>{x0["to"]}</span></span></div></div>'
+        f'<div class="rwwk-lay rwwk-before">{pic}<i class="rwwk-scrim"></i>'
+        f'<svg aria-hidden="true" class="rwwk-ch rwwk-ch-b" preserveAspectRatio="none" viewBox="0 0 1000 300"><path class="rwwk-fl" d="{before_path(c0["slug"])}" vector-effect="non-scaling-stroke"></path></svg>'
+        f'<div class="rwwk-num rwwk-num-b"><span class="rwwk-pill f-m">Before</span><span class="rwwk-ghost f-d">{x0["from"]}</span></div></div></div>'
+        f'<div class="rwwk-top f-m"><span class="rwwk-cl"><i class="rw-port"></i>{e(x0["name"])} · {e(x0["year"])}</span><span class="rwwk-ml">{e(x0["metric"])}</span></div>'
+        "<!-- home-cases-view:end -->"
+    )
+    svs = "".join(f"<span>{e(v)}</span>" for v in c0["channels"])
+    info = (
+        '<!-- home-cases-info:start --><div class="rwwk-info-in"><div class="rwwk-il">'
+        f'<p class="rwwk-meta f-m"><span>{e(x0["kind"])}</span><span>{e(x0["year"])}</span></p>'
+        f'<h3 class="rwwk-title f-d"><a href="{x0["href"]}">{e(x0["title"])}</a></h3></div>'
+        f'<div class="rwwk-ir"><p class="rwwk-sum">{e(x0["sum"])}</p><div class="rwwk-foot"><span class="rwwk-svs f-m">{svs}</span>'
+        f'<a class="rwwk-read f-m" href="{x0["href"]}">Read the case{ARROW}</a></div></div></div><!-- home-cases-info:end -->'
+    )
+    if "<!-- home-cases-tabs:start -->" not in s:
+        i = s.index('<div aria-label="Case studies" class="rwwk-tabs')
+        j = s.index('><div class="rwwk-view', i)
+        s = s[:i] + "<!-- home-cases-tabs:start --><!-- home-cases-tabs:end --></div\n            " + s[j:]
+        i = s.index('<div class="rwwk-case"')
+        j = s.index('<div aria-hidden="true" class="rwwk-div"', i)
+        s = s[:i] + "<!-- home-cases-view:start --><!-- home-cases-view:end --></div\n              >" + s[j:]
+        i = s.index('<div class="rwwk-info-in"')
+        j = s.index("</div></div></div></div></div></div", i) + len("</div></div></div>")
+        s = s[:i] + "<!-- home-cases-info:start --><!-- home-cases-info:end -->" + s[j:]
+    for k, v in (("tabs", tabs), ("view", case), ("info", info)):
+        s, n = re.subn(rf"<!-- home-cases-{k}:start -->.*?<!-- home-cases-{k}:end -->", lambda m: v, s, count=1, flags=re.S)
+        assert n == 1, k
+    s = s.replace(
+        "Six clients, six channels, one habit: we report the number that pays the bills, before and after.",
+        "Twelve home-service trades, one playbook: see each contractor growth plan, step by step, before and after.",
+    )
+    write("index.html", s)
+    print("index.html updated")
 
 
 def build_sitemap():
@@ -537,5 +665,6 @@ def build_service_links():
 if __name__ == "__main__":
     build_pages()
     build_work()
+    build_home()
     build_sitemap()
     build_service_links()
