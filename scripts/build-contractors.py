@@ -23,6 +23,7 @@ PHONE_TEL = "+13466814133"
 PHONE_TXT = "+1 (346) 681-4133"
 WA = "https://wa.me/13466814133?text=Hi%20AiWorx%2C%20I%27d%20like%20to%20talk%20about%20marketing%20for%20my%20contracting%20business."
 TOTAL = len(CONTRACTORS)
+METRIC = "Growth plan mapped"  # every sample plan is fully written out: 0% -> 100%, not a client result
 ORIGINALS = ["northside-dental", "kettlebrook-coffee", "fitloop", "haven-realty", "lumen-skin", "orbit-legal"]
 
 BRAND = {
@@ -98,15 +99,22 @@ def viewer(c):
         f'<linearGradient id="rwcs-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--rw-brass)" stop-opacity=".42"></stop>'
         f'<stop offset="1" stop-color="var(--rw-brass)" stop-opacity="0"></stop></linearGradient></defs>'
         f'<path d="{a} L1000,300 L0,300 Z" fill="url(#rwcs-g)"></path><path class="rwcs-ln" d="{a}" vector-effect="non-scaling-stroke"></path></svg>'
-        f'<div class="rwcs-num rwcs-num-a"><span class="rwcs-pill is-a f-m"><i></i>After</span><span class="rwcs-big f-d"><span>{n}</span></span></div></div>'
+        f'<div class="rwcs-num rwcs-num-a"><span class="rwcs-pill is-a f-m"><i></i>After</span><span class="rwcs-big f-d"><span>100%</span></span></div></div>'
         f'<div class="rwcs-lay rwcs-before">{pic("")}<i class="rwcs-scrim"></i>'
         f'<svg aria-hidden="true" class="rwcs-ch" preserveAspectRatio="none" viewBox="0 0 1000 300"><path class="rwcs-fl" d="{before_path(c["slug"])}" vector-effect="non-scaling-stroke"></path></svg>'
-        f'<div class="rwcs-num rwcs-num-b"><span class="rwcs-pill f-m">Before</span><span class="rwcs-ghost f-d">0</span></div></div>'
-        f'<div class="rwcs-vt f-m"><span class="rwcs-cl"><i class="rw-port"></i>{e(c["chip"])} · Sample plan</span><span class="rwcs-ml">Steps in the growth plan</span></div>'
+        f'<div class="rwcs-num rwcs-num-b"><span class="rwcs-pill f-m">Before</span><span class="rwcs-ghost f-d">0%</span></div></div>'
+        f'<div class="rwcs-vt f-m"><span class="rwcs-cl"><i class="rw-port"></i>{e(c["chip"])} · Sample plan</span><span class="rwcs-ml">{METRIC}</span></div>'
         f'<div aria-hidden="true" class="rwcs-div"><i></i></div>'
         f'<div aria-label="Compare before and after" aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" class="rwcs-handle" role="slider" tabindex="0">'
         f'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div>'
         f'<div aria-hidden="true" class="rwcs-cur"><b class="f-m">Drag</b></div></div>'
+        f'<div class="rwcs-strip"><div class="rwcs-sc"><p class="rwcs-lab f-m"><i></i>{METRIC}</p>'
+        f'<p class="rwcs-ba f-d"><s>0%</s><span aria-hidden="true">→</span><b>100%</b></p></div>'
+        f'<div class="rwcs-sc rwcs-chart"><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 300">'
+        f'<path class="rwcs-base" d="M0,299 H1000" vector-effect="non-scaling-stroke"></path>'
+        f'<path class="rwcs-draw" d="{a}" pathLength="1" vector-effect="non-scaling-stroke"></path></svg>'
+        f'<p class="rwcs-lab f-m">Rollout · step by step</p></div>'
+        f'<div class="rwcs-sc rwcs-gr"><p class="rwcs-lab f-m">Steps in the plan</p><p class="rwcs-grn f-d">{n}</p></div></div>'
     )
 
 
@@ -499,8 +507,8 @@ def card(c, i):
         f'<span aria-hidden="true" class="rwwg-view"><b class="f-m">View case{ARROW}</b></span></div>'
         f'<div class="rwwg-body"><p class="rwwg-ind f-m">{e(c["industry"])}</p>'
         f'<h2 class="rwwg-title f-d"><a href="{url(c)}">{e(c["title"])}</a></h2>'
-        f'<p class="rwwg-res"><span class="rwwg-ml f-m">Steps in the growth plan</span>'
-        f'<span class="rwwg-ba f-d"><s>0</s><i aria-hidden="true">→</i><b class="rwwg-after">{len(c["steps"])}</b></span></p>'
+        f'<p class="rwwg-res"><span class="rwwg-ml f-m">{METRIC}</span>'
+        f'<span class="rwwg-ba f-d"><s>0%</s><i aria-hidden="true">→</i><b class="rwwg-after">100%</b></span></p>'
         f'<p class="rwwg-desc">{e(c["card"])}</p>'
         f'<ul class="rwwg-svs f-m">{svs}</ul>'
         f'<span class="rwwg-cs f-m">View Case Study{ARROW}</span></div></article>'
@@ -549,7 +557,7 @@ def build_work():
 def home_case(c):
     return {
         "slug": c["slug"], "href": url(c), "name": c["chip"], "title": c["title"], "kind": c["industry"],
-        "services": ";".join(c["channels"]), "metric": "Steps in the growth plan", "from": "0", "to": str(len(c["steps"])),
+        "services": ";".join(c["channels"]), "metric": METRIC, "from": "0%", "to": "100%",
         "unit": "", "year": "Sample plan", "sum": c["card"], "img": img(c),
     }
 
@@ -567,7 +575,7 @@ def build_home():
     tabs = "".join(
         f'<button aria-controls="rwwk-panel" aria-selected="{"true" if i == 0 else "false"}" class="rwwk-tab{" is-sel" if i == 0 else ""}" id="rwwk-t-{i}" role="tab" tabindex="{0 if i == 0 else -1}" type="button">'
         f'<img alt="" decoding="async" draggable="false" loading="lazy" src="{x["img"]}" width="1000" height="1500" />'
-        f'<span class="rwwk-tab-t"><b>{e(x["name"])}</b><small class="f-m">{x["from"]} → {x["to"]} steps</small></span>'
+        f'<span class="rwwk-tab-t"><b>{e(x["name"])}</b><small class="f-m">{x["from"]} → {x["to"]}</small></span>'
         f'{"<i aria-hidden=\"true\" class=\"rwwk-prog\"></i>" if i == 0 else ""}</button>'
         for i, x in enumerate(cases)
     )
@@ -599,10 +607,10 @@ def build_home():
     if "<!-- home-cases-tabs:start -->" not in s:
         i = s.index('<div aria-label="Case studies" class="rwwk-tabs')
         j = s.index('><div class="rwwk-view', i)
-        s = s[:i] + "<!-- home-cases-tabs:start --><!-- home-cases-tabs:end --></div\n            " + s[j:]
+        s = s[:i] + "<!-- home-cases-tabs:start --><!-- home-cases-tabs:end -->" + s[j + 1:]
         i = s.index('<div class="rwwk-case"')
         j = s.index('<div aria-hidden="true" class="rwwk-div"', i)
-        s = s[:i] + "<!-- home-cases-view:start --><!-- home-cases-view:end --></div\n              >" + s[j:]
+        s = s[:i] + "<!-- home-cases-view:start --><!-- home-cases-view:end -->" + s[j:]
         i = s.index('<div class="rwwk-info-in"')
         j = s.index("</div></div></div></div></div></div", i) + len("</div></div></div>")
         s = s[:i] + "<!-- home-cases-info:start --><!-- home-cases-info:end -->" + s[j:]
