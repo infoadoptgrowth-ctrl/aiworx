@@ -589,3 +589,7 @@
 .rwwg-demo .rwwg-cov img {
   object-fit: cover;
 }
+.rwwg-res + .rwwg-desc {
+  padding-top: 2px;
+  border-top: 0;
+}

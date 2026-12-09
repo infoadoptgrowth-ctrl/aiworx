@@ -1,6 +1,6 @@
 /* Work page grid: case cards in a two-column staggered layout. Each cover wipes from grey "before" to colour "after"
    as it scrolls up, and the result counts up. Industry and channel chips filter the grid together (AND) with a FLIP
-   animation. Demonstration cards (.rwwg-demo) have no result numbers, so the count-up skips them. */
+   animation. Contractor cards (.rwwg-demo) count up the number of steps in their growth plan. */
 import { $, $$, win, onTick, onBreakpoint, bootSection, magnetic, nearViewport, clamp01, reducedMotion } from '../core.js?v=11';
 
 const sec = $('.rwwg');
