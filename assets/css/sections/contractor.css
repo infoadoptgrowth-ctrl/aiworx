@@ -592,25 +592,15 @@
 /* google business profile */
 .mk-map {
   position: relative;
-  height: 150px;
-  background:
-    linear-gradient(90deg, transparent 47%, #fff 47%, #fff 53%, transparent 53%) 0 0/120px 100%,
-    linear-gradient(0deg, transparent 45%, #fff 45%, #fff 52%, transparent 52%) 0 0/100% 90px,
-    #e6ebdf;
+  height: 190px;
+  overflow: hidden;
+  background: #e6ebdf;
 }
-.mk-map i {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-radius: 50% 50% 50% 0;
-  rotate: -45deg;
-  background: #9aa0a6;
-}
-.mk-map i.is-me {
-  width: 20px;
-  height: 20px;
-  background: var(--rw-forest);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rw-brass) 60%, transparent);
+.mk-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 .mk-gbp-c {
   padding: 16px 18px 20px;

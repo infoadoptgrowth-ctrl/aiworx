@@ -7,6 +7,7 @@ Writes work/<slug>-marketing.html from the shell of work-fitloop.html (header, a
 then refreshes the contractor cards and industry filter on work.html and the entries in sitemap.xml. Safe to run
 again: generated blocks sit between marker comments and are replaced, never duplicated.
 """
+from urllib.parse import quote_plus
 import html
 import json
 import os
@@ -248,15 +249,33 @@ def mk_fb(c):
     )
 
 
+# A real US metro for each trade's Google Maps embed, picked from the service areas in contractor_data.py.
+MAP_CITY = {
+    "roofing": "Dallas, TX",
+    "hvac": "Houston, TX",
+    "home-remodeling": "Charlotte, NC",
+    "landscaping": "Plano, TX",
+    "plumbing": "Philadelphia, PA",
+    "concrete": "Phoenix, AZ",
+    "electrical": "San Diego, CA",
+    "garage-door": "Scottsdale, AZ",
+    "painting": "Raleigh, NC",
+    "water-damage-restoration": "Tampa, FL",
+    "window-door": "Columbus, OH",
+    "fencing": "Nashville, TN",
+}
+
+
 def mk_gbp(c):
     g = c["gbp"]
+    city = MAP_CITY[c["slug"]]
     svcs = "".join(f"<span>{e(x)}</span>" for x in g["svcs"])
     return mk_fig(
         "mk-gbp",
         "Google Business Profile mockup",
-        f'<div class="mk-map"><i style="left:22%;top:38%"></i><i style="left:58%;top:24%"></i><i class="is-me" style="left:44%;top:58%"></i>'
-        f'<i style="left:76%;top:66%"></i></div>'
-        f'<div class="mk-gbp-c"><b class="f-d">{e(brand(c))}</b><small>{e(g["cat"])} · Serves your area</small>'
+        f'<div class="mk-map"><iframe src="https://maps.google.com/maps?q={quote_plus(g["cat"] + "s near " + city)}&amp;z=11&amp;output=embed" '
+        f'title="Google map of {e(g["cat"])}s near {e(city)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
+        f'<div class="mk-gbp-c"><b class="f-d">{e(brand(c))}</b><small>{e(g["cat"])} · Serves {e(city)}</small>'
         f'<div class="mk-gbp-a f-m"><span>Call</span><span>Website</span><span>Directions</span><span>Quote</span></div>'
         f'<div class="mk-gbp-s">{svcs}</div></div>',
     )
