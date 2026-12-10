@@ -1,0 +1,43 @@
+keyword,intent,est_us_monthly_volume_tier,est_difficulty,priority,target_url,role,notes / recommended content
+AIWORX LLC,navigational (brand),very low (new brand),low,P1,/,primary,"Title, H1 area, Organization + WebSite schema with alternateName now in place; grow with consistent brand mentions and profiles (see off-page roadmap)"
+AIWORX,navigational (brand),very low,medium (ambiguous with other 'AI Works' names),P1,/,primary,"WebSite schema alternateName and sameAs links; claim the name on Google Business Profile if eligible, Clutch, LinkedIn, Facebook, Instagram"
+AIWORX digital marketing agency,navigational (brand),very low,low,P1,/,secondary,Covered by home title/description and Organization alternateName
+digital marketing agency USA,commercial,high,very high,P2,/,primary,"Home page target; realistic only after brand, local and service pages earn links. Avoid forcing on other pages"
+digital marketing company USA,commercial,medium,very high,P3,/,secondary,Same page as above; do not create a separate page (cannibalization)
+digital marketing agency,commercial,very high,very high,P3,/,secondary,Long-term; national head term dominated by large agencies and directories
+full service digital marketing agency,commercial,medium,high,P2,/services,primary,"Services hub lists all six channels; add 'what a full-service agency does' article (calendar week 1) linking here"
+digital marketing services,commercial,high,very high,P2,/services,secondary,Services hub title now leads with this phrase
+marketing agency for small businesses,commercial,medium,high,P2,/services,secondary,"Add a short 'who we work with' paragraph naming small and local businesses once the owner confirms client mix"
+online marketing agency,commercial,medium,high,P3,/services,secondary,Semantic variant; use naturally in copy only
+internet marketing agency,commercial,medium,high,P3,/services,secondary,Semantic variant; no separate page
+SEO agency USA,commercial,medium,very high,P2,/service-seo,primary,Title now 'SEO Agency & SEO Services for US Businesses'; FAQ section added
+SEO services for small businesses,commercial,medium,high,P1,/service-seo,secondary,FAQ answers cover pricing and timeline; add a small-business example when a verified result exists
+local SEO agency,commercial,medium,medium,P1,/service-seo,secondary,"FAQ answer + link to Local SEO 2026 guide; contractor sample plans support topical relevance"
+professional SEO services,commercial,medium,high,P3,/service-seo,secondary,Semantic variant
+technical SEO services,commercial,low-medium,medium,P2,/service-seo,secondary,"Planned article: technical SEO checklist (calendar week 9) linking to /service-seo"
+SEO company USA,commercial,medium,very high,P3,/service-seo,secondary,Variant of SEO agency USA
+SEO consultant USA,commercial,low-medium,medium,P3,/service-seo,secondary,Only if a named senior consultant profile is published (E-E-A-T)
+social media marketing agency,commercial,high,high,P2,/service-social-media,primary,Title now 'Social Media Marketing Agency & Management'; FAQ added
+social media management for small businesses,commercial,medium,medium,P1,/service-social-media,secondary,"FAQ covers what's included and price; article 'how social media helps small businesses grow' (week 5)"
+social media management company,commercial,medium,high,P3,/service-social-media,secondary,Variant
+Instagram marketing agency,commercial,low-medium,medium,P2,/service-social-media,secondary,Instagram named in copy and FAQ
+Facebook marketing agency,commercial,low-medium,medium,P3,/service-paid-ads,secondary,"Organic Facebook management is not listed as a service; map to paid ads (Meta) until the owner confirms"
+PPC agency USA,commercial,medium,high,P2,/service-paid-ads,primary,Title now 'PPC Agency: Google Ads & Meta Ads Management'
+Google Ads management agency,commercial,medium,high,P1,/service-paid-ads,secondary,FAQ covers platforms and ad spend
+Meta ads agency,commercial,low-medium,medium,P1,/service-paid-ads,secondary,"Article 'how to generate leads with Meta ads' (week 3) linking here"
+Facebook ads agency,commercial,medium,medium,P2,/service-paid-ads,secondary,Meta (Facebook and Instagram) named in title tag and FAQ
+PPC management services,commercial,medium,high,P2,/service-paid-ads,secondary,Variant
+content marketing agency,commercial,medium,high,P2,/service-content,primary,Title now leads with 'Content Marketing Agency'
+SEO content writing services,commercial,medium,medium,P2,/service-content,secondary,FAQ 'Does content marketing help SEO?' links to /service-seo
+blog writing services,commercial,medium,medium,P3,/service-content,secondary,Variant
+web design agency USA,commercial,medium,very high,P3,/service-web-design,secondary,National term; lead with conversion angle instead
+conversion focused web design,commercial,low,low-medium,P1,/service-web-design,primary,Title now 'Conversion-Focused Web Design Agency'; FAQ links to landing page guide
+small business web design,commercial,medium,high,P2,/service-web-design,secondary,Description names small businesses
+branding agency USA,commercial,low-medium,high,P3,/service-branding,secondary,National term
+brand identity design,commercial,medium,medium,P2,/service-branding,primary,Title now 'Branding Agency: Logo & Brand Identity Design'
+logo design services,commercial,high,high,P3,/service-branding,secondary,Logo is one part of the package; avoid competing with logo marketplaces
+how much does digital marketing cost,informational/commercial,medium,medium,P1,new article,primary,"Calendar week 2; use AiWorx's published prices as one data point, cite other sources for ranges"
+SEO vs PPC,informational,medium,medium,P1,new article,primary,Calendar week 4; links to /service-seo and /service-paid-ads
+Google Ads vs Facebook Ads,informational,medium,medium,P2,new article,primary,Calendar week 6
+how to choose a digital marketing agency,informational/commercial,low-medium,medium,P1,new article,primary,Calendar week 7; links to /services and /pricing
+roofing marketing / HVAC marketing / plumbing marketing (and the other 9 trades),commercial,low-medium each,medium,P2,/work/*-marketing,primary,"Existing sample plans; keep 'sample' labels; add real results only with client approval"
