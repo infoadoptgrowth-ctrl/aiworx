@@ -664,12 +664,9 @@ def build_home():
 
 
 def build_sitemap():
-    s = read("sitemap.xml")
-    s = re.sub(r"\s*<!-- contractor-pages:start -->.*?<!-- contractor-pages:end -->", "", s, flags=re.S)
-    ent = "".join(f"\n  <url><loc>{SITE}{url(c)}</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>" for c in CONTRACTORS)
-    s = s.replace("</urlset>", f"  <!-- contractor-pages:start -->{ent}\n  <!-- contractor-pages:end -->\n</urlset>")
-    write("sitemap.xml", s)
-    print("sitemap.xml updated")
+    """Regenerate sitemap.xml for every indexable page (scripts/build-sitemap.mjs)."""
+    import subprocess
+    subprocess.run(["node", os.path.join(ROOT, "scripts", "build-sitemap.mjs")], check=True)
 
 
 SERVICE_PAGES = {
@@ -712,5 +709,7 @@ if __name__ == "__main__":
     build_pages()
     build_work()
     build_home()
+    import seo_schema
+    seo_schema.main()
     build_sitemap()
     build_service_links()
