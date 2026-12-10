@@ -445,7 +445,8 @@
   min-width: 0;
   height: auto;
   min-height: 0;
-  margin-bottom: 12px;
+  margin: 12px 0;
+  border-radius: 10px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center;
@@ -1030,8 +1031,13 @@
 }
 .rwcc.is-ph .mk-web-hero {
   grid-template-columns: 1fr;
+  padding: 12px 12px 0;
+}
+.rwcc.is-ph .mk-web-hero > div {
+  padding: 20px 10px 24px;
 }
 .rwcc.is-ph .mk-web-hero img {
+  margin: 0;
   min-height: 0;
   aspect-ratio: 16/9;
   order: -1;
