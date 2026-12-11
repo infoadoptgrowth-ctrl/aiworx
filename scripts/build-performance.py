@@ -286,8 +286,10 @@ def shell(s, main_html):
     """Replace the template's main content (keeping the free-audit form section) and swap section assets."""
     a = s.index('<main id="main" tabindex="-1">') + len('<main id="main" tabindex="-1">')
     b = s.index("<!-- ===== (11) Free audit ===== -->")
+    # the orbit CTA sits just above the free-audit form (and above the byline strip when there is one)
+    by = '      <div class="rw pm-byw">'
+    main_html = main_html.replace(by, orbit_cta() + by, 1) if by in main_html else main_html + orbit_cta()
     s = s[:a] + "\n" + main_html + "      " + s[b:]
-    s = s.replace("\n    </main>", "\n" + orbit_cta() + "    </main>", 1)
     s = s.replace('<i aria-hidden="true"></i>(11) Free audit</p', '<i aria-hidden="true"></i>Free audit</p', 1)
     s = re.sub(r'    <link rel="stylesheet" href="/assets/css/sections/(page-hero|services-grid|process|faq|service-detail|perf)\.css\?v=11" />\n', "", s)
     s = re.sub(r'    <script type="module" src="/assets/js/sections/(page-hero|services-grid|process|faq|service-detail|perf)\.js\?v=11"></script>\n', "", s)
