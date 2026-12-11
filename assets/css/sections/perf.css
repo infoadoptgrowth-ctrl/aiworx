@@ -1045,11 +1045,7 @@ a:hover .pm-more i {
 
 /* CTA above the free audit: copy beside rings orbiting "Your business" (pure CSS animation), on the light #fafaf6 */
 .pm-orb {
-  background:
-    linear-gradient(color-mix(in srgb, var(--rw-ink) 5%, transparent) 1px, transparent 1px) 0 0 / 56px 56px,
-    linear-gradient(90deg, color-mix(in srgb, var(--rw-ink) 5%, transparent) 1px, transparent 1px) 0 0 / 56px 56px,
-    radial-gradient(50% 70% at 78% 50%, color-mix(in srgb, var(--rw-brass) 22%, transparent), transparent 70%),
-    #fafaf6;
+  background: #fafaf6;
 }
 .pm-orb-g {
   display: grid;
