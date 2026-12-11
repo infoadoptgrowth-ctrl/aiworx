@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the 12 contractor demonstration case studies.
+"""Build the sample growth plans (home-service trades and other local businesses).
 
   python3 scripts/build-contractors.py
 
@@ -22,7 +22,7 @@ SITE = "https://aiworxllc.com"
 V = re.search(r"base\.css\?v=(\d+)", open(os.path.join(ROOT, "work-fitloop.html"), encoding="utf-8").read()).group(1)  # follow the site's cache-bust version
 PHONE_TEL = "+13466814133"
 PHONE_TXT = "+1 (346) 681-4133"
-WA = "https://wa.me/13466814133?text=Hi%20AiWorx%2C%20I%27d%20like%20to%20talk%20about%20marketing%20for%20my%20contracting%20business."
+WA = "https://wa.me/13466814133?text=Hi%20AiWorx%2C%20I%27d%20like%20to%20talk%20about%20marketing%20for%20my%20business."
 TOTAL = len(CONTRACTORS)
 # Monthly targets each sample plan is built to reach. Always shown labelled "Target", never as an achieved result.
 TARGETS = {
@@ -38,6 +38,12 @@ TARGETS = {
     "water-damage-restoration": ("Emergency calls a month", "350+"),
     "window-door": ("Consultation requests a month", "200+"),
     "fencing": ("Quote requests a month", "300+"),
+    "limousine": ("Booking requests a month", "150+"),
+    "daycare": ("Tour bookings a month", "40+"),
+    "child-school": ("Admissions inquiries a month", "60+"),
+    "home-health-care": ("Care consultations a month", "80+"),
+    "party-rental": ("Online bookings a month", "200+"),
+    "photo-booth": ("Quote requests a month", "120+"),
 }
 
 
@@ -54,6 +60,12 @@ BRAND = {
     "Windows & Doors": "Your Window & Door Co.",
     "Garage Doors": "Your Garage Door Co.",
     "HVAC": "Your HVAC Co.",
+    "Limousine": "Your Limo Co.",
+    "Daycare": "Your Daycare Center",
+    "Child School": "Your Private School",
+    "Home Health": "Your Home Care Agency",
+    "Party Rental": "Your Party Rentals",
+    "Photo Booth": "Your Photo Booth Co.",
 }
 
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
@@ -76,7 +88,10 @@ def brand(c):
 
 
 def img(c):
-    return CONTRACTOR_PHOTOS[c["slug"]]
+    """The 1280px version where one exists (the roofing photo is smaller than that)."""
+    base = CONTRACTOR_PHOTOS[c["slug"]]
+    big = base[:-5] + "-1280.webp"
+    return big if os.path.exists(os.path.join(ROOT, big.lstrip("/"))) else base
 
 
 # ---------------------------------------------------------------- before/after viewer (same as the original case pages)
@@ -114,7 +129,7 @@ def viewer(c):
     """Drag/scroll before-after viewer. The number is the count of steps in this sample plan, not a client result."""
     a, n = after_path(c["slug"]), len(c["steps"])
     pic = lambda alt: f'<img alt="{alt}" decoding="async" draggable="false" fetchpriority="high" src="{img(c)}" width="1000" height="1500" />'
-    alt = f'{e(c["chip"])} contractor photo for this sample growth plan'
+    alt = f'{e(c["industry"])} photo for this sample growth plan'
     return (
         f'<div class="rwcs-view rwcc-view rv" style="--rvd: 460ms; --rvy: 30px; --dv: 0.5; --dt: 1">'
         f'<div class="rwcs-lay rwcs-after">{pic(alt)}<i class="rwcs-scrim"></i>'
@@ -141,8 +156,14 @@ def viewer(c):
     )
 
 
+def dims(c):
+    from PIL import Image
+    with Image.open(os.path.join(ROOT, CONTRACTOR_PHOTOS[c["slug"]].lstrip("/"))) as im:
+        return im.size
+
+
 def og(c):
-    return CONTRACTOR_PHOTOS[c["slug"]]
+    return SITE + CONTRACTOR_PHOTOS[c["slug"]]
 
 
 def url(c):
@@ -217,7 +238,7 @@ def mk_web(c):
         "Website homepage mockup",
         f'<div class="mk-bar"><i></i><i></i><i></i><span class="f-m">example.com</span></div>'
         f'<div class="mk-web-nav"><b class="f-d">{e(brand(c))}</b><span class="f-m">Services · Projects · Reviews · Contact</span><em class="f-m">(555) 010-2030</em></div>'
-        f'<div class="mk-web-hero"><div><small class="f-m">Free estimates · Local crew</small><strong class="f-d">{e(head)}</strong>'
+        f'<div class="mk-web-hero"><div><small class="f-m">{e(c.get("web_tag", "Free estimates · Local crew"))}</small><strong class="f-d">{e(head)}</strong>'
         f'<p>{e(c["ad"]["d"])}</p><span class="mk-cta f-m">{e(c["lp"]["btn"])}</span><span class="mk-cta is-o f-m">Call now</span></div>'
         f'<img alt="" loading="lazy" decoding="async" src="{img(c)}" width="1000" height="1500" /></div>'
         f'<div class="mk-web-tr f-m"><span>Upfront pricing</span><span>Photo-documented work</span><span>Fast scheduling</span></div>',
@@ -263,6 +284,12 @@ MAP_CITY = {
     "water-damage-restoration": "Tampa, FL",
     "window-door": "Columbus, OH",
     "fencing": "Nashville, TN",
+    "limousine": "Chicago, IL",
+    "daycare": "Austin, TX",
+    "child-school": "Atlanta, GA",
+    "home-health-care": "Orlando, FL",
+    "party-rental": "San Antonio, TX",
+    "photo-booth": "Los Angeles, CA",
 }
 
 
@@ -341,7 +368,7 @@ def page_main(c, idx):
         f'<div class="rwcs-top rw-dark"><div class="rw-wrap">'
         f'<nav aria-label="Breadcrumb" class="rwcs-crumb f-m rv" style="--rvd: 40ms; --rvy: 10px">'
         f'<a href="/work"><span aria-hidden="true" class="rwcs-crumb-a">{ARROW}</span>All case studies</a>'
-        f'<span>Contractor plan {n:02d} / {TOTAL:02d}</span></nav>'
+        f'<span>Sample plan {n:02d} / {TOTAL:02d}</span></nav>'
         f'<ol class="rwcc-bc f-m rv" style="--rvd: 60ms; --rvy: 10px"><li><a href="/">Home</a></li><li><a href="/work">Work</a></li>'
         f'<li aria-current="page">{e(c["chip"])} marketing</li></ol>'
         f'<div class="rwcs-head"><div class="rwcs-hl">'
@@ -418,7 +445,7 @@ def page_main(c, idx):
         f"<p>Want a plan like this for your {e(c['chip'].lower() if c['chip'] != 'HVAC' else 'HVAC')} business? Book a free 30-minute strategy call. "
         f"We review your website, Google Business Profile and ads, and show you the fastest wins.</p>"
         f"{btn(primary[0], primary[1])}{alt_links()}</div>"
-        f'<a class="rwcs-next rw-dark" href="{url(nxt)}"><span class="rwcs-next-t"><small class="f-m">Next contractor plan{ARROW}</small>'
+        f'<a class="rwcs-next rw-dark" href="{url(nxt)}"><span class="rwcs-next-t"><small class="f-m">Next sample plan{ARROW}</small>'
         f'<b class="f-d">{e(nxt["title"])}</b><span class="f-m">{e(nxt["chip"])} · Sample growth plan</span>'
         f'<em class="f-d">View the strategy</em></span>'
         f'<span class="rwcs-next-i"><img alt="" decoding="async" loading="lazy" src="{img(nxt)}" width="1000" height="1500" /></span></a></div>'
@@ -454,7 +481,7 @@ def head_meta(c):
                 "inLanguage": "en",
                 "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "AiWorx LLC"},
                 "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "AiWorx LLC"},
-                "primaryImageOfPage": {"@type": "ImageObject", "url": og(c), "width": 1000, "height": 1500},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": og(c), "width": dims(c)[0], "height": dims(c)[1]},
                 "breadcrumb": {"@id": u + "#breadcrumb"},
                 "about": {
                     "@type": "Service",
@@ -505,9 +532,9 @@ def build_pages():
             f'    <meta property="og:title" content="{e(title)}" />\n'
             f'    <meta property="og:description" content="{e(desc)}" />\n'
             f'    <meta property="og:image" content="{og(c)}" />\n'
-            f'    <meta property="og:image:width" content="1000" />\n'
-            f'    <meta property="og:image:height" content="1500" />\n'
-            f'    <meta property="og:image:alt" content="{e(c["chip"])} contractor photo for a sample growth plan" />\n'
+            f'    <meta property="og:image:width" content="{dims(c)[0]}" />\n'
+            f'    <meta property="og:image:height" content="{dims(c)[1]}" />\n'
+            f'    <meta property="og:image:alt" content="{e(c["industry"])} photo for a sample growth plan" />\n'
             f'    <meta name="twitter:card" content="summary_large_image" />\n'
             f'    <meta name="twitter:title" content="{e(title)}" />\n'
             f'    <meta name="twitter:description" content="{e(desc)}" />\n'
@@ -535,7 +562,7 @@ def build_pages():
 # ---------------------------------------------------------------- work.html
 def card(c, i):
     svs = "".join(f'<li class="">{e(s)}</li>' for s in c["channels"])
-    pic = f'<img alt="{e(c["chip"])} contractor photo for a sample growth plan" class="rwwg-col" decoding="async" draggable="false" loading="lazy" src="{img(c)}" width="1000" height="1500" />'
+    pic = f'<img alt="{e(c["industry"])} photo for a sample growth plan" class="rwwg-col" decoding="async" draggable="false" loading="lazy" src="{img(c)}" width="1000" height="1500" />'
     gry = f'<div aria-hidden="true" class="rwwg-gry"><img alt="" decoding="async" draggable="false" loading="lazy" src="{img(c)}" width="1000" height="1500" /></div>'
     return (
         f'<article class="rwwg-card rwwg-demo rv" data-i="{i}" data-k="{c["slug"]}" data-ind="{e(c["chip"])}" style="--rvd: 120ms; --rvy: 36px">'
@@ -655,10 +682,11 @@ def build_home():
     for k, v in (("tabs", tabs), ("view", case), ("info", info)):
         s, n = re.subn(rf"<!-- home-cases-{k}:start -->.*?<!-- home-cases-{k}:end -->", lambda m: v, s, count=1, flags=re.S)
         assert n == 1, k
-    s = s.replace(
-        "Six clients, six channels, one habit: we report the number that pays the bills, before and after.",
-        "Twelve home-service trades, one playbook: see each contractor growth plan, step by step, before and after.",
-    )
+    words = {12: "Twelve", 18: "Eighteen"}
+    line = f"{words.get(TOTAL, TOTAL)} local businesses, one playbook: see each growth plan, step by step, before and after."
+    s = re.sub(r"(?:Six clients, six channels, one habit: we report the number that pays the bills, before and after\.|"
+               r"Twelve home-service trades, one playbook: see each contractor growth plan, step by step, before and after\.|"
+               r"\w+ local businesses, one playbook: see each growth plan, step by step, before and after\.)", line, s)
     write("index.html", s)
     print("index.html updated")
 
@@ -691,8 +719,8 @@ def build_service_links():
         )
         block = (
             "<!-- contractor-links:start -->"
-            f'<nav aria-label="Sample contractor strategies" class="rwsd-oth rwsd-ctr rv" style="--rvd: 380ms; --rvy: 16px">'
-            f'<p class="rwsd-ol f-m">Sample {e(ch if ch == "SEO" else ch.lower())} strategies for contractors</p><ul>{lis}</ul></nav>'
+            f'<nav aria-label="Sample growth plans" class="rwsd-oth rwsd-ctr rv" style="--rvd: 380ms; --rvy: 16px">'
+            f'<p class="rwsd-ol f-m">Sample {e(ch if ch == "SEO" else ch.lower())} strategies for local businesses</p><ul>{lis}</ul></nav>'
             "<!-- contractor-links:end -->"
         )
         if "<!-- contractor-links:start -->" in s:

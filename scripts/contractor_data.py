@@ -1,4 +1,4 @@
-"""Content for the 12 contractor demonstration case studies.
+"""Content for the 18 sample growth plans: 12 home-service trades (below) and 6 more local businesses (contractor_data_more.py).
 
 Every project here is a sample strategy, not a past client. Nothing in this file reports a real result:
 no invented clients, testimonials, rankings, lead counts, revenue or ROAS. Expected outcomes are written as
@@ -37,28 +37,16 @@ STEP_KICKER = {
 }
 
 CHANNEL_LINKS = {
-    "SEO": ("/service-seo", "Local SEO, Google Business Profile and service-area pages that help homeowners find you."),
-    "Paid ads": ("/service-paid-ads", "Google Search and Meta campaigns built around calls and booked estimates."),
-    "Social media": ("/service-social-media", "Project photos, short videos and seasonal posts that keep you top of mind."),
-    "Content": ("/service-content", "Guides, FAQs and video that answer what homeowners ask before they call."),
+    "SEO": ("/service-seo", "Local SEO, Google Business Profile and service-area pages that help local customers find you."),
+    "Paid ads": ("/service-paid-ads", "Google Search and Meta campaigns built around calls, bookings and quote requests."),
+    "Social media": ("/service-social-media", "Real photos, short videos and seasonal posts that keep you top of mind."),
+    "Content": ("/service-content", "Guides, FAQs and video that answer what customers ask before they call or book."),
     "Web design": ("/service-web-design", "A fast, mobile-first site and landing pages designed to turn visits into calls."),
-    "Branding": ("/service-branding", "A clear look and message for trucks, yard signs, uniforms and the web."),
+    "Branding": ("/service-branding", "A clear look and message for vehicles, signs, uniforms and the web."),
 }
 
-CONTRACTOR_PHOTOS = {
-    "concrete": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Concrete%20Contractors-DBqAZI7rxpQHye41nzo6fHKlAHvCh6.jpg",
-    "electrical": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Electrical%20Contractors-eDI36dGZTa1Vo9Hvbi6F8flg8HyRvd.jpg",
-    "fencing": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Fencing%20Contractors-dCTv0QmvbRzsrzEy6pp12DlxJzRLY1.jpg",
-    "garage-door": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Garage%20Door%20Companies-FeLp5zf8qBjBjNsrdelvWmevIquiub.jpg",
-    "home-remodeling": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Home%20Remodeling-7Ry0r15PXpFEshcCR6nsMJv4e6MpeU.jpg",
-    "hvac": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/HVAC%20Contractors-zlyi1SFSb401eeZTZHxX1EYriEiNzA.jpg",
-    "landscaping": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Landscaping%20Companies-wFB22g98CtSMbDWj3lB2nj0WMHRjUU.jpg",
-    "painting": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Painting%20Contractors-ZltO4h4oRoEMNdjpbTWj7NCMN2Ie3l.jpg",
-    "plumbing": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Plumbing%20Companies-UeiLWZtwt3T7XrnnOCfDxwsGTHCBzI.jpg",
-    "roofing": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Roofing%20Contract-3sXhOcZljcjMA7MsinlOHkNjfWfIo3.jpg",
-    "water-damage-restoration": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Water%20Damage%20Restoration-ntpXKBpxeO2PFDRCy93JMds0DFQR1i.jpg",
-    "window-door": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Window%20and%20Door%20Companies-lU3kNOpDuYghZvWSzwxyEe9BNKDIZN.jpg",
-}
+# Photos supplied by AiWorx, stored in assets/img as work-<slug>.webp plus -640/-1024/-1280 sizes.
+CONTRACTOR_PHOTOS = {}  # filled in after CONTRACTORS below
 
 CONTRACTORS = [
     # ------------------------------------------------------------------ 01 Roofing
@@ -1007,4 +995,9 @@ CONTRACTORS = [
     },
 ]
 
+from contractor_data_more import MORE  # noqa: E402
+
+CONTRACTORS += MORE
+
 BY_SLUG = {c["slug"]: c for c in CONTRACTORS}
+CONTRACTOR_PHOTOS.update({c["slug"]: f"/assets/img/work-{c['slug']}.webp" for c in CONTRACTORS})
