@@ -1,8 +1,10 @@
 """Builds the performance marketing section of the site.
 
-  /performance-marketing           hub page, built from services.html (hero, channel cards, FAQ, call to action)
-                                   plus four sections of its own (problems, what it is, process, comparison)
-  /performance-<channel> (x6)      channel pages, each built from the service page with the closest live preview
+  /performance-marketing           hub page: hero with pipeline card and stats, problems, operating model, process,
+                                   channels, leaks, sample plans, comparison, skills, FAQ grid, call to action
+  /performance-<channel> (x6)      channel pages: hero with a three-step flow card, on-page links, problems,
+                                   definition, process, audit checklist, other channels, FAQ
+Both use the services.html shell (head, header, free-audit form, footer) with assets/css/sections/perf.css.
 
 It also adds "Performance marketing" to the header menu (with a dropdown of the six channels), the mobile menu
 and the footer of every page. Copy lives in scripts/perf_content.py. Safe to re-run.
@@ -155,149 +157,225 @@ def patch_nav(s, current=False):
     return s
 
 
-# ------------------------------------------------------------------ hub page
-def hub_sections():
-    p, w, pr, cmp = HUB["problems"], HUB["what"], HUB["process"], HUB["compare"]
-    probs = "".join(
-        f'<li class="rwpf-card rv" style="--rvd: {120 + 60 * i}ms; --rvy: 22px"><span class="rwpf-n f-m">{i + 1:02d}</span>'
-        f'<h3 class="f-d">{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(p["items"]))
-    what = "".join(
-        f'<li class="rwpf-pt rv" style="--rvd: {200 + 80 * i}ms; --rvy: 18px"><span class="rwpf-ck" aria-hidden="true">{CHECK}</span>'
-        f'<div><h3 class="f-d">{e(t)}</h3><p>{e(d)}</p></div></li>' for i, (t, d) in enumerate(w["items"]))
-    steps = "".join(
-        f'<li class="rwpf-step rv" style="--rvd: {120 + 60 * i}ms; --rvy: 22px"><div class="rwpf-step-h"><span class="rwpf-step-n f-d">{i + 1:02d}</span>'
-        f'<span class="rwpf-when f-m">{e(when)}</span></div><h3 class="f-d">{e(t)}</h3><p>{e(d)}</p></li>'
-        for i, (t, when, d) in enumerate(pr["steps"]))
-    rows = "".join(
-        f'<tr class="rv" style="--rvd: {160 + 50 * i}ms; --rvy: 12px"><td class="rwpf-no"><i aria-hidden="true">×</i>{e(l)}</td>'
-        f'<td class="rwpf-yes"><i aria-hidden="true">✓</i>{e(r)}</td></tr>' for i, (l, r) in enumerate(cmp["rows"]))
+# ------------------------------------------------------------------ long-form layout (hub + channel pages)
+from perf_content import HUB_PAGE, CH_PAGE  # noqa: E402
+
+ICON_ARROW = ('<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
+              'stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>')
+ICON_SEARCH = ('<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">'
+               '<circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5" stroke-linecap="round"></path></svg>')
+ICON_CHECK = ('<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
+              'stroke-width="3" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>')
+
+
+def btn(label, href, kind="solid"):
+    """The site's rolling-label button."""
+    arr = f'<span class="rw-a1">{ICON_ARROW}</span><span class="rw-a2">{ICON_ARROW}</span>'
+    return (f'<a class="rw-btn rw-{kind}" data-cur="go" data-mag="true" href="{e(href)}"><span class="rw-face">'
+            f'<span aria-hidden="true" class="rw-fill"></span><span class="rw-lbl"><span class="rw-roll">'
+            f'<span class="rw-l1">{e(label)}</span><span aria-hidden="true" class="rw-l2">{e(label)}</span></span></span>'
+            f'<span aria-hidden="true" class="rw-arr">{arr}</span></span></a>')
+
+
+def pill(t):
+    return f'<p class="pm-pill f-m rv" style="--rvy: 10px">{e(t)}</p>'
+
+
+def accent(text, n):
+    """Wrap the last n words in the lime accent."""
+    w = text.split()
+    if not n:
+        return e(text)
+    return e(" ".join(w[:-n])) + ' <span class="pm-acc">' + e(" ".join(w[-n:])) + "</span>"
+
+
+def h2(text, n=0, cls=""):
+    return f'<h2 class="pm-h2 f-d rv {cls}" style="--rvd: 80ms; --rvy: 18px">{accent(text, n)}</h2>'
+
+
+def intro(t, d=160):
+    return f'<p class="pm-intro rv" style="--rvd: {d}ms; --rvy: 14px">{t}</p>'
+
+
+def sec(cls, inner, sid="", tone="lt"):
+    i = f' id="{sid}"' if sid else ""
+    return (f'      <section{i} class="rw rw-sec pm pm-{tone}{' rw-dark' if tone == 'dk' else ''} {cls} is-fin f-b" style="width: 100%">'
+            f'<div class="rw-wrap">{inner}</div></section>\n')
+
+
+def head_block(p, n=0, center=False, intro_html=None):
+    c = " pm-head-c" if center else ""
+    out = f'<header class="pm-head{c}">{pill(p["eyebrow"])}{h2(p["h2"], n)}'
+    if intro_html or p.get("intro"):
+        out += intro(intro_html or e(p["intro"]))
+    return out + "</header>"
+
+
+def num(i):
+    return f'<span class="pm-num f-m">{i:02d}</span>'
+
+
+def cards(items, cols=3, numbered=True, cls=""):
+    lis = "".join(
+        f'<li class="pm-card rv" style="--rvd: {100 + 50 * i}ms; --rvy: 22px">{num(i + 1) if numbered else ""}'
+        f'<h3 class="f-d">{e(t)}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(items))
+    return f'<ul class="pm-cards pm-c{cols} {cls}">{lis}</ul>'
+
+
+def hero(eyebrow_t, h1_text, n, lead, b1, b2, aside, below):
     return (
-        "<!-- perf-sections:start -->\n"
-        '      <section class="rw rw-sec rwpf rwpf-prob is-fin f-b" style="width: 100%"><div class="rw-wrap">'
-        f'<header class="rwpf-head">{eyebrow(p["eyebrow"])}{heading(p["h2"], "rw-hd f-d", H2_STYLE)}'
-        f'<p class="rwpf-intro rv" style="--rvd: 300ms; --rvy: 14px">{e(p["intro"])}</p></header>'
-        f'<ul class="rwpf-grid">{probs}</ul></div></section>\n'
-        '      <section class="rw rw-sec rw-dark rwpf rwpf-what is-fin f-b" style="width: 100%"><div class="rw-wrap rwpf-split">'
-        f'<div class="rwpf-head">{eyebrow(w["eyebrow"])}{heading(w["h2"], "rw-hd f-d", H2_STYLE)}'
-        f'<p class="rwpf-intro rv" style="--rvd: 300ms; --rvy: 14px">{e(w["intro"])}</p></div>'
-        f'<ul class="rwpf-pts">{what}</ul></div></section>\n'
-        '      <section id="process" class="rw rw-sec rwpf rwpf-proc is-fin f-b" style="width: 100%"><div class="rw-wrap">'
-        f'<header class="rwpf-head">{eyebrow(pr["eyebrow"])}{heading(pr["h2"], "rw-hd f-d", H2_STYLE)}</header>'
-        f'<ol class="rwpf-steps">{steps}</ol></div></section>\n'
-        "      <!-- perf-sections:end -->\n      "
-    ), (
-        "<!-- perf-compare:start -->\n"
-        '      <section class="rw rw-sec rw-dark rwpf rwpf-cmp is-fin f-b" style="width: 100%"><div class="rw-wrap">'
-        f'<header class="rwpf-head">{eyebrow(cmp["eyebrow"])}{heading(cmp["h2"], "rw-hd f-d", H2_STYLE)}</header>'
-        f'<div class="rwpf-tbl rv" style="--rvd: 120ms; --rvy: 20px"><table><thead><tr><th scope="col">{e(cmp["left"])}</th>'
-        f'<th scope="col"><span class="rwpf-us">{e(cmp["right"])}</span></th></tr></thead><tbody>{rows}</tbody></table></div>'
-        '<div class="rwpf-cta rv" style="--rvd: 300ms; --rvy: 14px"><a class="rwpf-link f-m" href="/work">See our work<span aria-hidden="true"> →</span></a>'
-        '<a class="rwpf-link f-m" href="/pricing">See pricing<span aria-hidden="true"> →</span></a></div></div></section>\n'
-        "      <!-- perf-compare:end -->\n      "
+        '      <section class="rw rw-sec pm pm-dk rw-dark pm-hero is-fin f-b" style="width: 100%"><div class="pm-glow" aria-hidden="true"></div>'
+        '<div class="rw-wrap"><div class="pm-hero-g"><div class="pm-hero-t">'
+        f'{pill(eyebrow_t)}<h1 class="pm-h1 f-d rv" style="--rvd: 80ms; --rvy: 22px">{accent(h1_text, n)}</h1>'
+        f'<p class="pm-lead rv" style="--rvd: 200ms; --rvy: 16px">{e(lead)}</p>'
+        f'<div class="pm-btns rv" style="--rvd: 300ms; --rvy: 14px">{btn(*b1)}{btn(*b2, kind="ghost")}</div></div>'
+        f'<div class="pm-hero-a rv" style="--rvd: 260ms; --rvy: 26px">{aside}</div></div>{below}</div></section>\n'
     )
 
 
-def card_from(template_cards, ui, c, i):
-    card = template_cards[ui]
-    card = re.sub(r'style="--i: \d+"', f'style="--i: {i}"', card, count=1)
-    card = re.sub(r'(<span class="rwsg-st f-m"><i></i>[^<]*<em>)[^<]*(</em>)', lambda m: m.group(1) + e(c["name"]) + m.group(2), card)
-    card = re.sub(r'(<span class="rwsg-no f-m">)\d+(</span>)', lambda m: f"{m.group(1)}{i + 1:02d}{m.group(2)}", card)
-    if ui == "ads" and c.get("ad"):
-        card = re.sub(r'(<div class="rwsg-ad"\s*><span class="rwsg-spon f-m"><i class="rwsg-av"></i>Sponsored</span\s*><b class="f-d">)[^<]*',
-                      lambda m: m.group(1) + e(c["ad"][0]), card)
-    a = card.index('<div class="rwsg-tx"')
-    tx = card[a:]
-    tx = sub1(r'(<div class="rwsg-tt"\s*><h2 class="f-d">)[^<]*(</h2><span class="rwsg-stat f-m"><i></i>)[^<]*',
-              lambda m: m.group(1) + e(c["name"]) + m.group(2) + e(c["stat"]), tx)
-    tx = sub1(r'(<p class="rwsg-short">)[^<]*', lambda m: m.group(1) + e(c["short"]), tx)
-    tx = sub1(r'(<p class="rwsg-body">)[^<]*', lambda m: m.group(1) + e(c["body"]), tx)
-    lis = "".join(f'<li style="--j: {j}">{CHECK}{e(t)}</li>' for j, t in enumerate(c["inc"]))
-    tx = sub1(r'<ul class="rwsg-inc".*?</ul\s*>', f'<ul class="rwsg-inc">{lis}</ul>', tx)
-    tx = sub1(r'(<p class="rwsg-pr f-m"><small>)[^<]*(</small><span>)[^<]*', lambda m: m.group(1) + e(c["price"][0]) + m.group(2) + e(c["price"][1]), tx)
-    tx = sub1(r'aria-label="[^"]*"\s+(class="rw-btn rw-ghost"\s+data-cur="go"\s+data-mag="true"\s+)href="[^"]*"',
-              lambda m: f'aria-label="{e(c["name"])} Explore" {m.group(1)}href="/{c["path"]}"', tx)
-    return card[:a] + tx
+def faq_grid(faqs):
+    items = "".join(
+        f'<div class="pm-qa rv" style="--rvd: {80 + 40 * (i % 4)}ms; --rvy: 18px"><h3 class="f-d">{e(q)}</h3><p>{a}</p></div>'
+        for i, (q, a) in enumerate(faqs))
+    return f'<div class="pm-faqg">{items}</div>'
 
 
+def faq_list(faqs):
+    items = "".join(
+        f'<details class="pm-det rv" style="--rvd: {60 + 30 * i}ms; --rvy: 12px"{" open" if i == 0 else ""}>'
+        f'<summary class="f-d">{e(q)}<i aria-hidden="true"></i></summary><p>{a}</p></details>'
+        for i, (q, a) in enumerate(faqs))
+    return f'<div class="pm-faql">{items}</div>'
+
+
+def band(p):
+    return sec("pm-band", (
+        '<div class="pm-band-in rv" style="--rvy: 24px"><div>'
+        f'{pill(p["eyebrow"])}<h2 class="pm-h2 f-d">{e(p["h2"])}</h2><p class="pm-intro">{e(p["text"])}</p></div>'
+        f'{btn(*p["cta"])}</div>'), tone="dk")
+
+
+def byline():
+    import datetime
+    d = datetime.date.today()
+    return (f'<p class="pm-by f-m">By the AiWorx team · Last updated {d.strftime("%B")} {d.day}, {d.year} · '
+            f'<a href="/about">About AiWorx</a></p>')
+
+
+def shell(s, main_html):
+    """Replace the template's main content (keeping the free-audit form section) and swap section assets."""
+    a = s.index('<main id="main" tabindex="-1">') + len('<main id="main" tabindex="-1">')
+    b = s.index("<!-- ===== (11) Free audit ===== -->")
+    s = s[:a] + "\n" + main_html + "      " + s[b:]
+    s = s.replace('<i aria-hidden="true"></i>(11) Free audit</p', '<i aria-hidden="true"></i>Free audit</p', 1)
+    s = re.sub(r'    <link rel="stylesheet" href="/assets/css/sections/(page-hero|services-grid|process|faq|service-detail|perf)\.css\?v=11" />\n', "", s)
+    s = re.sub(r'    <script type="module" src="/assets/js/sections/(page-hero|services-grid|process|faq|service-detail|perf)\.js\?v=11"></script>\n', "", s)
+    s = s.replace('    <link rel="stylesheet" href="/assets/css/sections/cta.css?v=11" />\n',
+                  '    <link rel="stylesheet" href="/assets/css/sections/perf.css?v=11" />\n    <link rel="stylesheet" href="/assets/css/sections/cta.css?v=11" />\n', 1)
+    s = s.replace('    <script type="module" src="/assets/js/sections/cta.js?v=11"></script>\n',
+                  '    <script type="module" src="/assets/js/sections/perf.js?v=11"></script>\n    <script type="module" src="/assets/js/sections/cta.js?v=11"></script>\n', 1)
+    return s
+
+
+# ---------------- hub
 def build_hub():
+    H, P = HUB, HUB_PAGE
     s = read("services.html")
-    path = HUB["path"]
-    faqs_html = faqs_mod.section("Performance", HUB["faq_title"], HUB["faqs"], faqs_mod.side_card(read("pricing.html")))
-    faqs_html = faqs_html.replace("(10) FAQ", "(06) FAQ").replace("service-faq:", "perf-faq:")
-
-    graph = webpage(path, HUB["title"], HUB["desc"], [("Home", "/"), ("Performance marketing", HUB_URL)])
+    path = H["path"]
+    graph = webpage(path, H["title"], H["desc"], [("Home", "/"), ("Performance marketing", HUB_URL)])
     graph.append({"@type": "Service", "name": "Performance marketing", "serviceType": "Performance marketing",
-                  "url": ORIGIN + HUB_URL, "description": HUB["desc"], "provider": ORG, "areaServed": US,
+                  "url": ORIGIN + HUB_URL, "description": H["desc"], "provider": ORG, "areaServed": US,
                   "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Performance marketing channels",
                                       "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": c["name"],
                                                                                               "url": ORIGIN + "/" + c["path"]}} for c in CHANNELS]}})
-    graph.append(faqs_mod.faq_schema(HUB["faqs"]))
-    s = set_head(s, path, HUB["title"], HUB["desc"], graph)
+    graph.append(faqs_mod.faq_schema(H["faqs"]))
+    s = set_head(s, path, H["title"], H["desc"], graph)
 
-    # styles and scripts: drop the funnel, add the section styles
-    s = s.replace('    <link rel="stylesheet" href="/assets/css/sections/process.css?v=11" />\n',
-                  '    <link rel="stylesheet" href="/assets/css/sections/perf.css?v=11" />\n')
-    s = s.replace('    <script type="module" src="/assets/js/sections/process.js?v=11"></script>\n',
-                  '    <script type="module" src="/assets/js/sections/perf.js?v=11"></script>\n')
+    card = P["card"]
+    steps = "".join(f'<li>{num(i + 1)}<span>{e(t)}</span></li>' for i, t in enumerate(card["steps"]))
+    aside = (f'<div class="pm-sys"><p class="pm-lbl f-m">{e(card["label"])}</p><p class="pm-sys-t f-d">{e(card["title"])}</p>'
+             f'<ol class="pm-sys-l">{steps}</ol></div>')
+    stats = "".join(f'<li class="rv" style="--rvd: {360 + 60 * i}ms; --rvy: 14px"><b class="f-d">{e(v)}</b><span>{e(t)}</span></li>'
+                    for i, (v, t) in enumerate(P["stats"]))
+    out = hero(P["eyebrow"], P["h1"], P["h1_accent"], P["lead"], P["cta"], P["cta2"], aside, f'<ul class="pm-stats">{stats}</ul>')
 
-    # hero
-    s = s.replace('<i aria-hidden="true"></i>(02) Services</p', f'<i aria-hidden="true"></i>{e(HUB["eyebrow"])}</p', 1)
-    h1_style = ("--fs: clamp(60px, 6.4vw, 104px); --fs-tab: clamp(52px, 7.4vw, 76px); --fs-ph: clamp(44px, 12.4vw, 60px); "
-                "font-size: var(--fs); line-height: 0.93;")
-    s = sub1(r'<h1\s+aria-label="[^"]*"\s+class="rw-hd rwph-h1 f-d".*?</h1', heading(HUB["h1"], "rw-hd rwph-h1 f-d", h1_style, "h1", accent=1)[:-1], s)
-    s = sub1(r'(<p class="rwph-lead rv"[^>]*\s*>)[^<]*', lambda m: m.group(1) + e(HUB["lead"]), s)
-    s = sub1(r'(<span class="rwph-qt">)', lambda m: m.group(1) + e(HUB["query"]), s)
-    s = s.replace('aria-label="Search results for marketing agency near me"', f'aria-label="Search results for {e(HUB["query"])}"')
-    s = s.replace("AiWorx · Digital marketing agency in New York", e(HUB["serp_us"]))
-    meta = "".join(f"<li><span>{i:02d}</span>{e(c['name'])}</li>" for i, c in enumerate(CHANNELS, 1))
-    s = sub1(r'(<div class="rw-wrap rwph-meta f-m rv"[^>]*\s*><ul\s*>).*?(</ul\s*>)', lambda m: m.group(1) + meta + m.group(2), s)
+    # problems
+    out += sec("pm-prob", head_block(P["problems"]) + cards(H["problems"]["items"]))
+    # what it does + operating model
+    w = P["what"]
+    paras = "".join(f'<p class="rv" style="--rvd: {200 + 80 * i}ms; --rvy: 14px">{e(t)}</p>' for i, t in enumerate(w["paras"]))
+    model = "".join(f'<li class="rv" style="--rvd: {200 + 110 * i}ms; --rvy: 16px"><b class="f-d">{e(t)}</b><span>{e(d)}</span></li>'
+                    for i, (t, d) in enumerate(w["model"]))
+    out += sec("pm-what", (
+        f'<div class="pm-split"><div class="pm-what-t">{pill(w["eyebrow"])}{h2(w["h2"])}<div class="pm-prose">{paras}</div></div>'
+        f'<div class="pm-model rv" style="--rvd: 160ms; --rvy: 24px"><div class="pm-model-h"><span class="pm-lbl f-m">{e(w["model_label"])}</span>'
+        f'<span class="pm-flow f-m">{e(w["model_flow"])}</span></div><ol>{model}</ol></div></div>'), tone="wt")
+    # process
+    pr = P["process"]
+    st = "".join(f'<li class="pm-step rv" style="--rvd: {80 + 60 * i}ms; --rvy: 20px"><div class="pm-step-h">{num(i + 1)}'
+                 f'<h3 class="f-d">{e(t)}</h3></div><p>{e(d)}</p></li>' for i, (t, d) in enumerate(pr["steps"]))
+    out += sec("pm-proc", (
+        f'<div class="pm-split pm-split-p"><div class="pm-stick">{pill(pr["eyebrow"])}{h2(pr["h2"])}{intro(e(pr["intro"]))}</div>'
+        f'<ol class="pm-steps">{st}</ol></div>'), sid="process", tone="dk")
+    # channels
+    ch = P["channels"]
+    cc = "".join(
+        f'<li class="pm-ch rv" style="--rvd: {80 + 50 * i}ms; --rvy: 22px"><a href="/{c["path"]}">'
+        f'<span class="pm-tag f-m">{e(ch["tags"][c["path"]])}</span><h3 class="f-d">{e(c["name"])}</h3>'
+        f'<p>{e(c["body"])}</p><span class="pm-more f-m">Explore {e(c["name"])}<i aria-hidden="true">{ICON_ARROW}</i></span></a></li>'
+        for i, c in enumerate(CHANNELS))
+    out += sec("pm-chs", head_block(ch) + f'<ul class="pm-cards pm-c3">{cc}</ul>', sid="channels")
+    # leaks
+    out += sec("pm-leaks", head_block(P["leaks"]) + cards(P["leaks"]["items"], numbered=False, cls="pm-flat"), tone="wt")
+    # sample plans
+    pl = P["plans"]
+    pc = "".join(
+        f'<li class="pm-plan rv" style="--rvd: {80 + 60 * i}ms; --rvy: 22px"><a href="/{u}"><span class="pm-tag f-m">{e(t)}</span>'
+        f'<p>{e(d)}</p><span class="pm-more f-m">Read the plan<i aria-hidden="true">{ICON_ARROW}</i></span></a></li>'
+        for i, (u, t, d) in enumerate(pl["items"]))
+    out += sec("pm-plans", head_block(pl) + f'<ul class="pm-cards pm-c3">{pc}</ul>'
+               '<p class="pm-note rv f-m"><a href="/work">See all sample plans and our work →</a></p>', sid="plans")
+    # comparison
+    cp = P["compare"]
+    left = "".join(f"<li>{e(l)}</li>" for l, _ in H["compare"]["rows"])
+    right = "".join(f"<li>{e(r)}</li>" for _, r in H["compare"]["rows"])
+    out += sec("pm-cmp", (
+        f'<div class="pm-box rv" style="--rvy: 24px">{pill(cp["eyebrow"])}<h2 class="pm-h2 f-d">{e(cp["h2"])}</h2>'
+        f'<p class="pm-intro">{e(cp["intro"])}</p><div class="pm-vs"><div class="pm-vs-a"><h3 class="f-d">{e(cp["left"])}</h3><ul>{left}</ul></div>'
+        f'<div class="pm-vs-b"><h3 class="f-d">{e(cp["right"])}</h3><ul>{right}</ul></div></div></div>'), tone="wt")
+    # skills
+    out += sec("pm-skills", head_block(P["skills"]) + cards(P["skills"]["items"], numbered=False, cls="pm-flat"))
+    # faq
+    out += sec("pm-faq", head_block(P["faq"]) + faq_grid(H["faqs"]), sid="faq", tone="wt")
+    out += band(P["band"])
+    out += f'      <div class="rw pm-byw"><div class="rw-wrap">{byline()}</div></div>\n'
 
-    # problem / what / process sections before the channel grid
-    top, cmp = hub_sections()
-    s = s.replace("<!-- ===== All channels ===== -->", top + "<!-- ===== Channels ===== -->", 1)
-
-    # channel grid
-    s = s.replace('<section class="rw rw-sec rwsg is-fin f-b"', '<section id="channels" class="rw rw-sec rwsg is-fin f-b"', 1)
-    g = HUB["grid"]
-    s = s.replace("(01) All channels", e(g["eyebrow"]), 1)
-    s = sub1(r'<h2\s+aria-label="Pick one channel, or all six\."[^>]*>.*?</h2', heading(g["h2"], "rw-hd f-d", H2_STYLE)[:-1], s)
-    s = sub1(r'(<div class="rwsg-hr rv"[^>]*\s*><p\s*>)[^<]*', lambda m: m.group(1) + e(g["intro"]), s)
-    a = s.index('<div class="rwsg-grid"')
-    b = s.index("></section", a)
-    grid = s[a:b]
-    cards = re.findall(r'<article class="rwsg-card.*?</article\s*>', grid, re.S)
-    by_ui = {re.search(r'rwsg-ui rwsg-([a-z]+)', c).group(1): c for c in cards}
-    new = "".join(card_from(by_ui, c["card_ui"], c, i) for i, c in enumerate(CHANNELS))
-    first, last = grid.index(cards[0]), grid.rindex(cards[-1]) + len(cards[-1])
-    s = s[:a] + grid[:first] + new + grid[last:] + s[b:]
-
-    # funnel → comparison; FAQ
-    a = s.index("<!-- ===== (04) How we work")
-    b = s.index("<!-- ===== (09) FAQ ===== -->")
-    s = s[:a] + cmp + "<!-- ===== (06) FAQ ===== -->" + s[b + len("<!-- ===== (09) FAQ ===== -->"):]
-    a = s.index('<section id="faq"')
-    end = "></section\n      >"
-    b = s.index(end, a) + len(end)
-    s = s[:a] + faqs_html.split("\n", 1)[1].rsplit("\n      <!-- perf-faq:end -->", 1)[0].strip() + s[b:]
-
-    s = s.replace("<i aria-hidden=\"true\"></i>(11) Free audit</p", "<i aria-hidden=\"true\"></i>(07) Free audit</p", 1)
+    s = shell(s, out)
     s = patch_nav(s, current=True)
     write(path + ".html", s)
     print("built", path)
 
 
-# ------------------------------------------------------------------ channel pages
-def other_nav(cur):
-    items = "".join(
-        f'<li><a href="/{c["path"]}"><span class="f-m">{i:02d}</span><b class="f-d">{e(c["name"])}</b><i aria-hidden="true">{ARROW}</i></a></li>'
-        for i, c in enumerate(CHANNELS, 1) if c is not cur)
-    items += f'<li><a href="{HUB_URL}"><span class="f-m">All</span><b class="f-d">Performance marketing</b><i aria-hidden="true">{ARROW}</i></a></li>'
-    return f'<nav aria-label="Other channels" class="rwsd-oth rv" style="--rvd: 300ms; --rvy: 16px"><p class="rwsd-ol f-m">Other channels</p><ul>{items}</ul></nav>'
+# ---------------- channel pages
+def flow_card(steps):
+    out = ""
+    for i, (lbl, title, extra) in enumerate(steps):
+        last = i == len(steps) - 1
+        if extra == "search":
+            body = f'<span class="pm-q f-m">{ICON_SEARCH}{e(title)}</span>'
+        elif "|" in extra:
+            chips = "".join(f'<span class="pm-chip f-m">{e(x)}</span>' for x in extra.split("|"))
+            body = f'<b class="f-d">{e(title)}</b><span class="pm-chips">{chips}</span>'
+        else:
+            body = f'<b class="f-d pm-ok"><i>{ICON_CHECK}</i>{e(title)}</b><span class="pm-sub">{e(extra)}</span>'
+        out += (f'<li class="pm-fl{" is-last" if last else ""} rv" style="--rvd: {300 + 180 * i}ms; --rvy: 16px">'
+                f'<i class="pm-dot" aria-hidden="true"></i><div><p class="pm-lbl f-m">{e(lbl)}</p>{body}</div></li>')
+    return f'<ol class="pm-flowc">{out}</ol>'
 
 
 def build_channel(c, n):
-    s = read(c["template"])
-    s = re.sub(r"<!-- service-faq:start -->.*?<!-- service-faq:end -->\n\s*", "", s, flags=re.S)
+    P = CH_PAGE[c["path"]]
+    s = read("services.html")
     url = ORIGIN + "/" + c["path"]
     graph = webpage(c["path"], c["title"], c["desc"], [("Home", "/"), ("Performance marketing", HUB_URL), (c["name"], "/" + c["path"])])
     svc = {"@type": "Service", "name": c["name"], "serviceType": c["service_type"], "url": url, "description": c["desc"],
@@ -307,49 +385,56 @@ def build_channel(c, n):
         svc["offers"] = offer
     graph += [svc, faqs_mod.faq_schema(c["faqs"])]
     s = set_head(s, c["path"], c["title"], c["desc"], graph)
-    css = '    <link rel="stylesheet" href="/assets/css/sections/service-detail.css?v=11" />\n'
-    s = s.replace(css, css + '    <link rel="stylesheet" href="/assets/css/sections/perf.css?v=11" />\n', 1)
 
-    s = sub1(r'<nav aria-label="Breadcrumb" class="rwsd-crumb([^"]*)"([^>]*)\s*><a href="/services">Services</a><i aria-hidden="true">/</i><span aria-current="page">[^<]*</span></nav',
-             lambda m: f'<nav aria-label="Breadcrumb" class="rwsd-crumb{m.group(1)}"{m.group(2)}><a href="{HUB_URL}">Performance marketing</a>'
-                       f'<i aria-hidden="true">/</i><span aria-current="page">{e(c["name"])}</span></nav', s)
-    s = sub1(r'(<i aria-hidden="true"></i>)Service \d+(</p)', lambda m: f"{m.group(1)}Channel {n:02d}{m.group(2)}", s)
-    h1_style = "--fs: clamp(72px, 8.2vw, 136px); --fs-ph: clamp(56px, 16vw, 76px); font-size: var(--fs); line-height: 0.9"
-    s = sub1(r'<h1\s+aria-label="[^"]*"\s+class="rw-hd rwsd-h1 f-d".*?</h1', heading(c["h1"], "rw-hd rwsd-h1 f-d", h1_style, "h1", 100, accent=0)[:-1], s)
-    s = sub1(r'(<p class="rwsd-lead f-d rv"[^>]*>)[^<]*', lambda m: m.group(1) + e(c["lead"]), s)
-    s = sub1(r'(<p class="rwsd-body rv"[^>]*\s*>)[^<]*', lambda m: m.group(1) + e(c["body"]), s)
-    s = sub1(r'(<p class="rwsd-pr f-m"><small>)[^<]*(</small><span>)[^<]*', lambda m: m.group(1) + e(c["price"][0]) + m.group(2) + e(c["price"][1]), s)
-    s = sub1(r'(<span class="rwsd-stat f-m"><i></i>)[^<]*', lambda m: m.group(1) + e(c["stat"]), s)
-    names = iter(c["steps"])
-    s, k = re.subn(r'(<span class="rwsd-st f-d">)[^<]*', lambda m: m.group(1) + e(next(names)), s)
-    assert k == len(c["steps"]), f"{c['path']}: template has {k} steps"
-    s = sub1(r'(<span class="rwsd-live f-m"><i></i>Live preview<em>)[^<]*', lambda m: m.group(1) + e(c["name"]), s)
-    s = sub1(r'(<span class="rwsd-no f-m">)\d+ / \d+', lambda m: f"{m.group(1)}{n:02d} / {len(CHANNELS):02d}", s)
-    s = sub1(r'(<span class="rwsd-ptoast is-on f-m"><b>✓</b><span>)[^<]*', lambda m: m.group(1) + e(c["steps"][-1]) + " · done", s)
-    if c.get("ad"):
-        s = sub1(r'(<span class="rwsd-spon f-m"><i class="rwsd-av"></i>Sponsored</span\s*><b class="f-d">)[^<]*', lambda m: m.group(1) + e(c["ad"][0]), s)
-        s = sub1(r'(<span class="rwsd-adbtn f-m">)[^<]*', lambda m: m.group(1) + e(c["ad"][1]), s)
-    if c.get("query"):
-        q = c["query"]
-        s = s.replace("<span>dentist near me</span>", f"<span>{e(q)}</span>")
-        s = s.replace("Your brand · dentist near me", f"Your brand · {e(q)}")
-        for old, new in (("citydentalcare.com", "vendorlist.co › agencies"), ("yelp.com › dentists", "reviewhub.io › top-10"),
-                         ("smilecentre.co", "industryblog.net"), ("healthgrades.com", "buyersguide.com")):
-            s = s.replace(f">{old}<", f">{new}<")
+    crumb = (f'<nav aria-label="Breadcrumb" class="pm-crumb f-m rv"><a href="/">Home</a><i aria-hidden="true">/</i>'
+             f'<a href="{HUB_URL}">Performance marketing</a><i aria-hidden="true">/</i><span aria-current="page">{e(c["name"])}</span></nav>')
+    facts = "".join(f"<li>{e(f)}</li>" for f in P["facts"])
+    below = f'<ul class="pm-facts f-m rv" style="--rvd: 420ms; --rvy: 10px">{facts}</ul>'
+    out = hero(P["eyebrow"], P["h1"], P["h1_accent"], P["lead"], ("Get a free audit", "#audit"), ("How we work", "#how"),
+               flow_card(P["flow"]), below).replace('<div class="pm-hero-t">', '<div class="pm-hero-t">' + crumb, 1)
 
-    # proof band → links to the other channels (no client results are claimed for these pages)
-    a = s.index('<div class="rwsd-band')
-    b = s.index("></section>", a)
-    band = (f'<div class="rwsd-band rw-dark" data-own-on id="results"><div class="rw-wrap"><header class="rwsd-bh"><div>'
-            f'{eyebrow("More channels")}{heading("One plan, six channels.", "rw-hd f-d", H2_STYLE)}</div>'
-            f'<p class="rv" style="--rvd: 280ms; --rvy: 12px">{e(c["name"])} works best as part of the wider plan. '
-            f'See how the channels fit together on the <a href="{HUB_URL}">performance marketing</a> page.</p></header>'
-            f'{other_nav(c)}</div></div\n      ')
-    s = s[:a] + band + s[b:]
+    jump = [("problems", "Wasted spend"), ("what", "What it is"), ("how", "How we work"), ("check", "Audit checklist"),
+            ("faq", "FAQs"), ("audit", "Free audit")]
+    links = "".join(f'<li><a href="#{a}">{e(t)}</a></li>' for a, t in jump)
+    out += (f'      <nav aria-label="On this page" class="rw pm-jump f-b"><div class="rw-wrap"><span class="f-m">On this page</span>'
+            f'<ul class="f-m">{links}</ul></div></nav>\n')
 
-    faqs_html = faqs_mod.section(c["name"], f'{c["name"]} questions, answered.', c["faqs"], faqs_mod.side_card(read("pricing.html")))
-    s = s.replace("<!-- ===== (11) Free audit ===== -->", faqs_html.replace("service-faq:", "perf-faq:") + "<!-- ===== (11) Free audit ===== -->", 1)
-    s = s.replace(">See the results<", ">Other channels<").replace('aria-label="See the results"', 'aria-label="Other channels"')
+    pb = P["problems"]
+    out += sec("pm-prob", head_block(pb, center=True) + cards(pb["items"], cols=2) +
+               f'<p class="pm-close f-d rv">{e(pb["close"])}</p>', sid="problems", tone="wt")
+    q, a = P["define"]
+    out += sec("pm-def", f'<div class="pm-def-in rv" style="--rvy: 18px"><h2 class="pm-h3 f-d">{e(q)}</h2><blockquote><p>{e(a)}</p></blockquote></div>', sid="what")
+
+    hw = P["how"]
+    hs = ""
+    for i, (lbl, t, d, bl) in enumerate(hw["steps"]):
+        lis = "".join(f"<li>{e(x)}</li>" for x in bl)
+        hs += (f'<li class="pm-how-s rv" style="--rvd: {120 + 120 * i}ms; --rvy: 22px"><span class="pm-hn f-m">{i + 1}</span>'
+               f'<p class="pm-lbl f-m">{e(lbl)}</p><h3 class="f-d">{e(t)}</h3><p>{e(d)}</p><ul>{lis}</ul></li>')
+    out += sec("pm-how", head_block(hw, center=True) + f'<ol class="pm-hows">{hs}</ol>', sid="how", tone="dk")
+
+    ad = P["audit"]
+    ck = "".join(f'<li class="rv" style="--rvd: {120 + 70 * i}ms; --rvy: 14px"><i aria-hidden="true">{ICON_CHECK}</i><div><b class="f-d">{e(t)}</b>'
+                 f'<span>{e(d)}</span></div></li>' for i, (t, d) in enumerate(ad["items"]))
+    out += sec("pm-check", (
+        f'<div class="pm-split"><div>{pill(ad["eyebrow"])}{h2(ad["h2"])}<blockquote class="pm-quote rv" style="--rvd: 200ms">'
+        f'<p>{e(ad["quote"])}</p></blockquote></div><ul class="pm-ck">{ck}</ul></div>'), sid="check", tone="wt")
+
+    others = "".join(
+        f'<li class="pm-ch rv" style="--rvd: {60 + 50 * i}ms; --rvy: 18px"><a href="/{o["path"]}"><span class="pm-tag f-m">'
+        f'{e(HUB_PAGE["channels"]["tags"][o["path"]])}</span><h3 class="f-d">{e(o["name"])}</h3><p>{e(o["short"])}</p>'
+        f'<span class="pm-more f-m">Explore<i aria-hidden="true">{ICON_ARROW}</i></span></a></li>'
+        for i, o in enumerate([x for x in CHANNELS if x is not c]))
+    oth = {"eyebrow": "More channels", "h2": "One plan, six channels."}
+    out += sec("pm-oth", head_block(oth, intro_html=f'{e(c["name"])} works best as part of a wider plan. See how the channels fit together on the '
+                                                     f'<a href="{HUB_URL}">performance marketing</a> page.') +
+               f'<ul class="pm-cards pm-c3 pm-small">{others}</ul>')
+
+    out += sec("pm-faq", head_block({"eyebrow": "FAQs", "h2": f'{c["name"]} questions, answered.'}, center=True) + faq_list(c["faqs"]),
+               sid="faq", tone="wt")
+    out += f'      <div class="rw pm-byw"><div class="rw-wrap">{byline()}</div></div>\n'
+
+    s = shell(s, out)
     s = patch_nav(s, current=True)
     write(c["path"] + ".html", s)
     print("built", c["path"])
