@@ -306,10 +306,13 @@ def build_hub():
     graph.append(faqs_mod.faq_schema(H["faqs"]))
     s = set_head(s, path, H["title"], H["desc"], graph)
 
-    card = P["card"]
-    steps = "".join(f'<li>{num(i + 1)}<span>{e(t)}</span></li>' for i, t in enumerate(card["steps"]))
-    aside = (f'<div class="pm-sys"><p class="pm-lbl f-m">{e(card["label"])}</p><p class="pm-sys-t f-d">{e(card["title"])}</p>'
-             f'<ol class="pm-sys-l">{steps}</ol></div>')
+    # 3D lead funnel (perf-funnel3d.js): four stage rings, labels positioned by the script
+    stages = "".join(f'<span class="pm-fun-lb f-m" data-stage><b>{i + 1:02d}</b>{e(t)}</span>'
+                     for i, t in enumerate(["Attract", "Convert", "Qualify", "Close"]))
+    aside = (f'<figure class="pm-fun"><canvas role="img" aria-label="Animated 3D funnel: leads enter at the top, pass the Attract, '
+             f'Convert, Qualify and Close stages, poor-fit leads drop out at Qualify and qualified leads reach the pipeline"></canvas>'
+             f'{stages}<span class="pm-fun-core f-m" data-core>Qualified pipeline</span>'
+             f'<figcaption class="f-m"><span><i aria-hidden="true"></i>B2B lead funnel</span><span>Illustration</span></figcaption></figure>')
     stats = "".join(f'<li class="rv" style="--rvd: {360 + 60 * i}ms; --rvy: 14px"><b class="f-d">{e(v)}</b><span>{e(t)}</span></li>'
                     for i, (v, t) in enumerate(P["stats"]))
     out = hero(P["eyebrow"], P["h1"], P["h1_accent"], P["lead"], P["cta"], P["cta2"], aside, f'<ul class="pm-stats">{stats}</ul>')

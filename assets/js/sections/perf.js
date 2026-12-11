@@ -23,3 +23,7 @@ if (links.length) {
   targets.forEach((t) => io.observe(t));
 }
 
+
+// 3D lead funnel in the hub hero, loaded only where it appears
+const funnel = document.querySelector('.pm-fun');
+if (funnel) import('./perf-funnel3d.js?v=11').then((m) => m.initFunnel3D(funnel));
