@@ -275,20 +275,12 @@ def orbit_cta():
         f'<div class="pm-orb-v rv" style="--rvd: 160ms; --rvy: 24px" aria-hidden="true">{"".join(rings)}'
         f'<div class="pm-orb-core"><span class="f-d">{o["core"]}</span></div></div></div>'), tone="wt")
 
-def byline():
-    import datetime
-    d = datetime.date.today()
-    return (f'<p class="pm-by f-m">By the AiWorx team · Last updated {d.strftime("%B")} {d.day}, {d.year} · '
-            f'<a href="/about">About AiWorx</a></p>')
-
-
 def shell(s, main_html):
     """Replace the template's main content (keeping the free-audit form section) and swap section assets."""
     a = s.index('<main id="main" tabindex="-1">') + len('<main id="main" tabindex="-1">')
     b = s.index("<!-- ===== (11) Free audit ===== -->")
-    # the orbit CTA sits just above the free-audit form (and above the byline strip when there is one)
-    by = '      <div class="rw pm-byw">'
-    main_html = main_html.replace(by, orbit_cta() + by, 1) if by in main_html else main_html + orbit_cta()
+    # the orbit CTA sits just above the free-audit form
+    main_html += orbit_cta()
     s = s[:a] + "\n" + main_html + "      " + s[b:]
     s = s.replace('<i aria-hidden="true"></i>(11) Free audit</p', '<i aria-hidden="true"></i>Free audit</p', 1)
     s = re.sub(r'    <link rel="stylesheet" href="/assets/css/sections/(page-hero|services-grid|process|faq|service-detail|perf)\.css\?v=11" />\n', "", s)
@@ -370,7 +362,6 @@ def build_hub():
     out += sec("pm-skills", head_block(P["skills"]) + cards(P["skills"]["items"], numbered=False, cls="pm-flat"))
     # faq
     out += sec("pm-faq", head_block(P["faq"]) + faq_grid(H["faqs"]), sid="faq", tone="wt")
-    out += f'      <div class="rw pm-byw"><div class="rw-wrap">{byline()}</div></div>\n'
 
     s = shell(s, out)
     s = patch_nav(s, current=True)
@@ -459,7 +450,6 @@ def build_channel(c, n):
 
     out += sec("pm-faq", head_block({"eyebrow": "FAQs", "h2": f'{c["name"]} questions, answered.'}, center=True) + faq_list(c["faqs"]),
                sid="faq", tone="wt")
-    out += f'      <div class="rw pm-byw"><div class="rw-wrap">{byline()}</div></div>\n'
 
     s = shell(s, out)
     s = patch_nav(s, current=True)
