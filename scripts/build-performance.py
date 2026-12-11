@@ -158,7 +158,7 @@ def patch_nav(s, current=False):
 
 
 # ------------------------------------------------------------------ long-form layout (hub + channel pages)
-from perf_content import HUB_PAGE, CH_PAGE  # noqa: E402
+from perf_content import HUB_PAGE, CH_PAGE, ORBIT  # noqa: E402
 
 ICON_ARROW = ('<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
               'stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>')
@@ -255,6 +255,26 @@ def band(p):
         f'{btn(*p["cta"])}</div>'), tone="dk")
 
 
+
+def orbit_cta():
+    o = ORBIT
+    rings = []
+    for k, ring in enumerate(o["rings"]):
+        arms = "".join(
+            f'<span class="pm-arm" style="--a: {a}deg">'
+            + (f'<b class="pm-orb-lb f-m">{e(t)}</b>' if t else '<i class="pm-orb-dot"></i>')
+            + "</span>"
+            for a, t in ring)
+        rings.append(f'<div class="pm-ring pm-ring{k + 1}">{arms}</div>')
+    return sec("pm-orb", (
+        '<div class="pm-orb-g"><div class="pm-orb-t">'
+        f'{pill(o["eyebrow"])}<h2 class="pm-h2 pm-orb-h f-d rv" style="--rvd: 80ms; --rvy: 18px">{accent(o["h2"], o["accent"])}</h2>'
+        f'{intro(e(o["text"]))}'
+        f'<div class="pm-btns rv" style="--rvd: 260ms; --rvy: 14px">{btn(*o["cta"])}'
+        f'<a class="pm-orb-alt f-d" href="{e(o["alt"][1])}">{e(o["alt"][0])}</a></div></div>'
+        f'<div class="pm-orb-v rv" style="--rvd: 160ms; --rvy: 24px" aria-hidden="true">{"".join(rings)}'
+        f'<div class="pm-orb-core"><span class="f-d">{o["core"]}</span></div></div></div>'), tone="dk")
+
 def byline():
     import datetime
     d = datetime.date.today()
@@ -267,6 +287,7 @@ def shell(s, main_html):
     a = s.index('<main id="main" tabindex="-1">') + len('<main id="main" tabindex="-1">')
     b = s.index("<!-- ===== (11) Free audit ===== -->")
     s = s[:a] + "\n" + main_html + "      " + s[b:]
+    s = s.replace("\n    </main>", "\n" + orbit_cta() + "    </main>", 1)
     s = s.replace('<i aria-hidden="true"></i>(11) Free audit</p', '<i aria-hidden="true"></i>Free audit</p', 1)
     s = re.sub(r'    <link rel="stylesheet" href="/assets/css/sections/(page-hero|services-grid|process|faq|service-detail|perf)\.css\?v=11" />\n', "", s)
     s = re.sub(r'    <script type="module" src="/assets/js/sections/(page-hero|services-grid|process|faq|service-detail|perf)\.js\?v=11"></script>\n', "", s)
@@ -301,15 +322,6 @@ def build_hub():
 
     # problems
     out += sec("pm-prob", head_block(P["problems"]) + cards(H["problems"]["items"]))
-    # US only: copy + animated 3D map of the United States
-    u = P["us"]
-    pts = "".join(f'<li class="rv" style="--rvd: {200 + 70 * i}ms; --rvy: 12px"><i aria-hidden="true"></i>{e(t)}</li>' for i, t in enumerate(u["points"]))
-    out += sec("pm-usa", (
-        f'<div class="pm-split pm-usa-g"><div class="pm-usa-t">{pill(u["eyebrow"])}{h2(u["h2"], 2)}{intro(e(u["intro"]))}'
-        f'<ul class="pm-usa-l">{pts}</ul></div>'
-        f'<figure class="pm-us3d rv" style="--rvd: 160ms; --rvy: 24px"><canvas role="img" aria-label="{e(u["alt"])}"></canvas>'
-        f'<figcaption class="f-m"><span><i aria-hidden="true"></i>{e(u["caption"])}</span><span>Illustration</span></figcaption></figure></div>'),
-        sid="usa", tone="dk")
     # what it does + operating model
     w = P["what"]
     paras = "".join(f'<p class="rv" style="--rvd: {200 + 80 * i}ms; --rvy: 14px">{e(t)}</p>' for i, t in enumerate(w["paras"]))
@@ -356,7 +368,6 @@ def build_hub():
     out += sec("pm-skills", head_block(P["skills"]) + cards(P["skills"]["items"], numbered=False, cls="pm-flat"))
     # faq
     out += sec("pm-faq", head_block(P["faq"]) + faq_grid(H["faqs"]), sid="faq", tone="wt")
-    out += band(P["band"])
     out += f'      <div class="rw pm-byw"><div class="rw-wrap">{byline()}</div></div>\n'
 
     s = shell(s, out)

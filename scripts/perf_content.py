@@ -283,19 +283,6 @@ CHANNELS = [
 # Copy for the long-form layout (hero card, problems, operating model, process, channels, leaks, comparison,
 # skills, FAQ grid, CTA band). Same rules as above: no client results, ratings or team numbers are claimed.
 HUB_PAGE = {
-    "us": {
-        "eyebrow": "United States only",
-        "h2": "Built for one market: the United States.",
-        "intro": "AiWorx works only with businesses in the United States. Every campaign, keyword list and landing page is built for US buyers, from one metro area to all 50 states.",
-        "points": [
-            "Targeting by state, metro area, city or ZIP code",
-            "US search terms, spelling, offers and pricing",
-            "Ad budgets and reports in US dollars",
-            "Strategy calls booked in your US time zone",
-        ],
-        "alt": "Animated 3D dot map of the United States with light pillars over major cities and arcs moving between them",
-        "caption": "Leads moving between US metros",
-    },
     "eyebrow": "Performance marketing agency",
     "h1": "Performance marketing agency for US businesses",
     "h1_accent": 2,
@@ -702,4 +689,22 @@ CH_PAGE = {
             ],
         },
     },
+}
+
+
+# CTA just above the footer on every performance page: copy beside an orbit around "Your business".
+# Ring labels are US states, because AiWorx works only with US businesses. (angle in degrees, label or None for a dot)
+ORBIT = {
+    "eyebrow": "Ready when you are",
+    "h2": "Be the name US buyers find first.",
+    "accent": 2,
+    "text": "Book a free pipeline audit. We will show you where your best buyers in the US are searching today, and the quickest way to put your business in front of them.",
+    "cta": ("Get a free audit", "#audit"),
+    "alt": ("Or book a strategy call", "/contact"),
+    "core": "Your<br />business",
+    "rings": [
+        [(40, None), (220, None)],
+        [(20, None), (110, "Texas"), (200, None), (290, "Illinois")],
+        [(0, "New York"), (60, None), (120, "Florida"), (180, "California"), (240, None), (300, "Washington")],
+    ],
 }
