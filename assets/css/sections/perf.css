@@ -89,6 +89,9 @@
 .pm-acc.is-hl {
   background-size: 100% 80%;
 }
+.pm-acc.no-tr {
+  transition: none;
+}
 .pm-dk .pm-acc {
   color: var(--rw-cloud);
 }

@@ -29,6 +29,7 @@ export function initFunnel3D(root) {
   let w = 0, h = 0, dpr = 1, raf = 0, running = false, last = 0;
   let yaw = 0, tilt = 0.42, tTilt = 0.42, yawBias = 0, tYawBias = 0;
   let pulse = 0, spawnAcc = 0;
+  let K = 1.36, cxr = 0.42; // scale and horizontal centre, fitted to the width in size()
   const leads = [];
 
   function size() {
@@ -37,6 +38,17 @@ export function initFunnel3D(root) {
     w = r.width; h = r.height;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // keep the wide rim plus the widest stage label inside the frame on narrow screens
+    const lw = Math.max(0, ...labels.map((el) => el.offsetWidth)) + 14;
+    const pad = 8;
+    const rim = 1.12; // the near side of the top rim sits a little closer to the camera
+    K = 1.36;
+    let R = ((Math.min(w, h * 1.05) * K) / 4.2) * rim;
+    if (2 * R + lw + 2 * pad > w) {
+      K *= (w - lw - 2 * pad) / (2 * R);
+      R = ((Math.min(w, h * 1.05) * K) / 4.2) * rim;
+    }
+    cxr = Math.min(0.42, (w - pad - lw - R) / w);
   }
 
   // world (x, y up, z) -> [screen x, screen y, depth, scale]; withYaw=false keeps a fixed side for labels
@@ -50,8 +62,8 @@ export function initFunnel3D(root) {
     const y2 = y * cp + z1 * sp;
     const z2 = -y * sp + z1 * cp;
     const D = 4.2;
-    const f = (Math.min(w, h * 1.05) * 1.36) / (D + z2);
-    return [w * 0.42 + x1 * f, h * 0.44 - y2 * f, z2, f];
+    const f = (Math.min(w, h * 1.05) * K) / (D + z2);
+    return [w * cxr + x1 * f, h * 0.44 - y2 * f, z2, f];
   }
 
   function spawn(atY) {
@@ -218,6 +230,7 @@ export function initFunnel3D(root) {
   leads.forEach((p) => { if (!p.q && p.y < QUALIFY_Y) p.q = true; });
   draw(0);
   new ResizeObserver(() => { size(); if (!running) draw(performance.now()); }).observe(canvas);
+  document.fonts?.ready.then(() => { size(); if (!running) draw(performance.now()); }); // label widths change once fonts load
   new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop()), { threshold: 0.05 }).observe(root);
   root.addEventListener('pointermove', (ev) => {
     const r = root.getBoundingClientRect();

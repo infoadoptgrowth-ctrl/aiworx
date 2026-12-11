@@ -23,15 +23,29 @@ if (links.length) {
   targets.forEach((t) => io.observe(t));
 }
 
-// headline highlights sweep in as each headline enters the screen and clear again when it leaves
+// headline highlights sweep in left to right as each headline comes into view, whichever way you scroll.
+// A highlight never visibly disappears: it resets only once its headline is fully off screen,
+// so it can sweep in again when the headline comes back.
 const accents = $$('.pm-acc');
 if (RM) accents.forEach((el) => el.classList.add('is-hl'));
 else if (accents.length) {
-  const hl = new IntersectionObserver(
-    (entries) => entries.forEach((en) => en.target.classList.toggle('is-hl', en.isIntersecting)),
+  const show = new IntersectionObserver(
+    (entries) => entries.forEach((en) => en.isIntersecting && en.target.classList.add('is-hl')),
     { rootMargin: '-12% 0px -12% 0px', threshold: 0.6 },
   );
-  accents.forEach((el) => hl.observe(el));
+  const reset = new IntersectionObserver((entries) =>
+    entries.forEach((en) => {
+      if (en.isIntersecting || !en.target.classList.contains('is-hl')) return;
+      en.target.classList.add('no-tr');
+      en.target.classList.remove('is-hl');
+      void en.target.offsetWidth; // apply the reset with no transition before re-enabling it
+      en.target.classList.remove('no-tr');
+    }),
+  );
+  accents.forEach((el) => {
+    show.observe(el);
+    reset.observe(el);
+  });
 }
 
 // 3D lead funnel in the hub hero, loaded only where it appears
