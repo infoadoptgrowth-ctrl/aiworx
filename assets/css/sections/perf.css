@@ -1058,14 +1058,13 @@ a:hover .pm-more i {
 }
 
 
-/* CTA above the footer: copy beside rings orbiting "Your business" (pure CSS animation) */
+/* CTA above the free audit: copy beside rings orbiting "Your business" (pure CSS animation), on the light #fafaf6 */
 .pm-orb {
-  --pm-orb-bg: #071d2e;
   background:
-    linear-gradient(color-mix(in srgb, var(--rw-cloud) 5%, transparent) 1px, transparent 1px) 0 0 / 56px 56px,
-    linear-gradient(90deg, color-mix(in srgb, var(--rw-cloud) 5%, transparent) 1px, transparent 1px) 0 0 / 56px 56px,
-    radial-gradient(55% 75% at 78% 50%, color-mix(in srgb, var(--rw-brass) 12%, transparent), transparent 70%),
-    linear-gradient(135deg, #0b3247 0%, #071d2e 45%, #08261f 100%);
+    linear-gradient(color-mix(in srgb, var(--rw-ink) 5%, transparent) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, color-mix(in srgb, var(--rw-ink) 5%, transparent) 1px, transparent 1px) 0 0 / 56px 56px,
+    radial-gradient(50% 70% at 78% 50%, color-mix(in srgb, var(--rw-brass) 22%, transparent), transparent 70%),
+    #fafaf6;
 }
 .pm-orb-g {
   display: grid;
@@ -1082,16 +1081,16 @@ a:hover .pm-more i {
   align-items: center;
 }
 .pm-orb-alt {
-  color: var(--rw-cloud);
+  color: var(--rw-ink);
   font-size: 16px;
   text-decoration: none;
   padding-bottom: 4px;
-  border-bottom: 1px solid color-mix(in srgb, var(--rw-cloud) 45%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--rw-ink) 40%, transparent);
   transition: color 0.25s, border-color 0.25s;
 }
 .pm-orb-alt:hover {
-  color: var(--rw-brass);
-  border-color: var(--rw-brass);
+  color: var(--rw-pop);
+  border-color: var(--rw-pop);
 }
 .pm-orb-v {
   position: relative;
@@ -1102,7 +1101,7 @@ a:hover .pm-more i {
 .pm-ring {
   position: absolute;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--rw-brass) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rw-pop) 40%, transparent);
   animation: pm-spin var(--t) linear infinite;
 }
 .pm-ring1 { inset: 24%; --t: 26s; }
@@ -1111,7 +1110,7 @@ a:hover .pm-more i {
   inset: 0;
   --t: 60s;
   border-style: dashed;
-  border-color: color-mix(in srgb, var(--rw-cloud) 22%, transparent);
+  border-color: color-mix(in srgb, var(--rw-ink) 25%, transparent);
 }
 .pm-arm {
   position: absolute;
@@ -1129,16 +1128,17 @@ a:hover .pm-more i {
   height: 9px;
   margin: -4.5px 0 0 -4.5px;
   border-radius: 50%;
-  background: var(--rw-brass);
-  box-shadow: 0 0 14px var(--rw-brass);
+  background: var(--rw-pop);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rw-brass) 45%, transparent), 0 0 14px var(--rw-brass);
 }
 .pm-orb-lb {
   translate: -50% -50%;
   padding: 7px 13px;
   border-radius: 99px;
-  border: 1px solid color-mix(in srgb, var(--rw-cloud) 22%, transparent);
-  background: color-mix(in srgb, var(--pm-orb-bg) 85%, var(--rw-cloud));
-  color: var(--rw-cloud);
+  border: 1px solid color-mix(in srgb, var(--rw-ink) 14%, transparent);
+  background: #fff;
+  color: var(--rw-ink);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--rw-ink) 10%, transparent);
   font-size: 12px;
   white-space: nowrap;
   /* keep the label upright while its ring turns */

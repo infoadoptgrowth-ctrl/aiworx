@@ -273,7 +273,7 @@ def orbit_cta():
         f'<div class="pm-btns rv" style="--rvd: 260ms; --rvy: 14px">{btn(*o["cta"])}'
         f'<a class="pm-orb-alt f-d" href="{e(o["alt"][1])}">{e(o["alt"][0])}</a></div></div>'
         f'<div class="pm-orb-v rv" style="--rvd: 160ms; --rvy: 24px" aria-hidden="true">{"".join(rings)}'
-        f'<div class="pm-orb-core"><span class="f-d">{o["core"]}</span></div></div></div>'), tone="dk")
+        f'<div class="pm-orb-core"><span class="f-d">{o["core"]}</span></div></div></div>'), tone="wt")
 
 def byline():
     import datetime
