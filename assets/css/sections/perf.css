@@ -1060,11 +1060,12 @@ a:hover .pm-more i {
 
 /* CTA above the footer: copy beside rings orbiting "Your business" (pure CSS animation) */
 .pm-orb {
+  --pm-orb-bg: #071d2e;
   background:
     linear-gradient(color-mix(in srgb, var(--rw-cloud) 5%, transparent) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(90deg, color-mix(in srgb, var(--rw-cloud) 5%, transparent) 1px, transparent 1px) 0 0 / 56px 56px,
-    radial-gradient(60% 80% at 78% 50%, color-mix(in srgb, var(--rw-brass) 9%, transparent), transparent 70%),
-    var(--rw-night);
+    radial-gradient(55% 75% at 78% 50%, color-mix(in srgb, var(--rw-brass) 12%, transparent), transparent 70%),
+    linear-gradient(135deg, #0b3247 0%, #071d2e 45%, #08261f 100%);
 }
 .pm-orb-g {
   display: grid;
@@ -1136,7 +1137,7 @@ a:hover .pm-more i {
   padding: 7px 13px;
   border-radius: 99px;
   border: 1px solid color-mix(in srgb, var(--rw-cloud) 22%, transparent);
-  background: color-mix(in srgb, var(--rw-night) 88%, var(--rw-cloud));
+  background: color-mix(in srgb, var(--pm-orb-bg) 85%, var(--rw-cloud));
   color: var(--rw-cloud);
   font-size: 12px;
   white-space: nowrap;
