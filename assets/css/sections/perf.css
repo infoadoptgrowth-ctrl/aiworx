@@ -83,9 +83,7 @@
   padding: 0 0.08em;
 }
 .pm-dk .pm-acc {
-  background: none;
-  color: var(--rw-brass);
-  padding: 0;
+  color: var(--rw-night);
 }
 .pm-intro,
 .pm-lead {

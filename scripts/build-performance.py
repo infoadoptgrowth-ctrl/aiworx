@@ -189,7 +189,7 @@ def accent(text, n):
     return e(" ".join(w[:-n])) + ' <span class="pm-acc">' + e(" ".join(w[-n:])) + "</span>"
 
 
-def h2(text, n=0, cls=""):
+def h2(text, n=2, cls=""):  # every headline gets the lime highlight on its last words
     return f'<h2 class="pm-h2 f-d rv {cls}" style="--rvd: 80ms; --rvy: 18px">{accent(text, n)}</h2>'
 
 
@@ -203,7 +203,7 @@ def sec(cls, inner, sid="", tone="lt"):
             f'<div class="rw-wrap">{inner}</div></section>\n')
 
 
-def head_block(p, n=0, center=False, intro_html=None):
+def head_block(p, n=2, center=False, intro_html=None):
     c = " pm-head-c" if center else ""
     out = f'<header class="pm-head{c}">{pill(p["eyebrow"])}{h2(p["h2"], n)}'
     if intro_html or p.get("intro"):
@@ -355,7 +355,7 @@ def build_hub():
     left = "".join(f"<li>{e(l)}</li>" for l, _ in H["compare"]["rows"])
     right = "".join(f"<li>{e(r)}</li>" for _, r in H["compare"]["rows"])
     out += sec("pm-cmp", (
-        f'<div class="pm-box rv" style="--rvy: 24px">{pill(cp["eyebrow"])}<h2 class="pm-h2 f-d">{e(cp["h2"])}</h2>'
+        f'<div class="pm-box rv" style="--rvy: 24px">{pill(cp["eyebrow"])}<h2 class="pm-h2 f-d">{accent(cp["h2"], 2)}</h2>'
         f'<p class="pm-intro">{e(cp["intro"])}</p><div class="pm-vs"><div class="pm-vs-a"><h3 class="f-d">{e(cp["left"])}</h3><ul>{left}</ul></div>'
         f'<div class="pm-vs-b"><h3 class="f-d">{e(cp["right"])}</h3><ul>{right}</ul></div></div></div>'), tone="wt")
     # skills
@@ -421,7 +421,7 @@ def build_channel(c, n):
     out += sec("pm-prob", head_block(pb, center=True) + cards(pb["items"], cols=2) +
                f'<p class="pm-close f-d rv">{e(pb["close"])}</p>', sid="problems", tone="wt")
     q, a = P["define"]
-    out += sec("pm-def", f'<div class="pm-def-in rv" style="--rvy: 18px"><h2 class="pm-h3 f-d">{e(q)}</h2><blockquote><p>{e(a)}</p></blockquote></div>', sid="what")
+    out += sec("pm-def", f'<div class="pm-def-in rv" style="--rvy: 18px"><h2 class="pm-h3 f-d">{accent(q, 2)}</h2><blockquote><p>{e(a)}</p></blockquote></div>', sid="what")
 
     hw = P["how"]
     hs = ""
