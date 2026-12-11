@@ -75,15 +75,31 @@
   font-weight: 600;
   letter-spacing: -0.02em;
 }
+/* headline highlight: sweeps in when the headline scrolls into view and out again when it leaves (perf.js adds .is-hl) */
 .pm-acc {
   color: var(--rw-ink);
-  background: linear-gradient(transparent 12%, var(--rw-brass) 12%, var(--rw-brass) 92%, transparent 92%);
+  background: linear-gradient(var(--rw-brass), var(--rw-brass)) no-repeat 0 60% / 0% 80%;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   padding: 0 0.08em;
+  transition:
+    background-size 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.35s ease;
+}
+.pm-acc.is-hl {
+  background-size: 100% 80%;
 }
 .pm-dk .pm-acc {
+  color: var(--rw-cloud);
+}
+.pm-dk .pm-acc.is-hl {
   color: var(--rw-night);
+  transition-delay: 0s, 0.25s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm-acc {
+    transition: none;
+  }
 }
 .pm-intro,
 .pm-lead {

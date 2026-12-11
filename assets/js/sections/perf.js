@@ -23,6 +23,16 @@ if (links.length) {
   targets.forEach((t) => io.observe(t));
 }
 
+// headline highlights sweep in as each headline enters the screen and clear again when it leaves
+const accents = $$('.pm-acc');
+if (RM) accents.forEach((el) => el.classList.add('is-hl'));
+else if (accents.length) {
+  const hl = new IntersectionObserver(
+    (entries) => entries.forEach((en) => en.target.classList.toggle('is-hl', en.isIntersecting)),
+    { rootMargin: '-12% 0px -12% 0px', threshold: 0.6 },
+  );
+  accents.forEach((el) => hl.observe(el));
+}
 
 // 3D lead funnel in the hub hero, loaded only where it appears
 const funnel = document.querySelector('.pm-fun');
