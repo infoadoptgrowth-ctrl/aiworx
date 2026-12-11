@@ -546,8 +546,8 @@ def build_pages():
 
         def replace_shell_photo(match):
             tag = match.group(0)
-            if 'src="/assets/img/' not in tag or ".webp" not in tag:
-                return tag
+            if 'src="/assets/img/' not in tag or ".webp" not in tag or 'src="/assets/img/work-' in tag:
+                return tag  # leave other images and every project photo (related, next) as generated
             tag = re.sub(r' src="/assets/img/[^\"]+"', f' src="{img(c)}"', tag)
             tag = re.sub(r' srcset="[^"]*"', "", tag)
             tag = re.sub(r' width="[^"]*"', ' width="1000"', tag)
