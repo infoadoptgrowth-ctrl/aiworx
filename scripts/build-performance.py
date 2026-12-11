@@ -301,6 +301,15 @@ def build_hub():
 
     # problems
     out += sec("pm-prob", head_block(P["problems"]) + cards(H["problems"]["items"]))
+    # US only: copy + animated 3D map of the United States
+    u = P["us"]
+    pts = "".join(f'<li class="rv" style="--rvd: {200 + 70 * i}ms; --rvy: 12px"><i aria-hidden="true"></i>{e(t)}</li>' for i, t in enumerate(u["points"]))
+    out += sec("pm-usa", (
+        f'<div class="pm-split pm-usa-g"><div class="pm-usa-t">{pill(u["eyebrow"])}{h2(u["h2"], 2)}{intro(e(u["intro"]))}'
+        f'<ul class="pm-usa-l">{pts}</ul></div>'
+        f'<figure class="pm-us3d rv" style="--rvd: 160ms; --rvy: 24px"><canvas role="img" aria-label="{e(u["alt"])}"></canvas>'
+        f'<figcaption class="f-m"><span><i aria-hidden="true"></i>{e(u["caption"])}</span><span>Illustration</span></figcaption></figure></div>'),
+        sid="usa", tone="dk")
     # what it does + operating model
     w = P["what"]
     paras = "".join(f'<p class="rv" style="--rvd: {200 + 80 * i}ms; --rvy: 14px">{e(t)}</p>' for i, t in enumerate(w["paras"]))
@@ -374,6 +383,11 @@ def flow_card(steps):
 
 
 def build_channel(c, n):
+    us_faq = ("Do you work with businesses outside the US?",
+              f"No. AiWorx works only with businesses in the United States, and every {c['name']} plan is built for US buyers: "
+              "targeting by state, metro area or ZIP code, US search terms and pricing, and reports in US dollars.")
+    if us_faq not in c["faqs"]:
+        c["faqs"].append(us_faq)
     P = CH_PAGE[c["path"]]
     s = read("services.html")
     url = ORIGIN + "/" + c["path"]

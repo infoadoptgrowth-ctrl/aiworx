@@ -22,3 +22,7 @@ if (links.length) {
   );
   targets.forEach((t) => io.observe(t));
 }
+
+// 3D US map on the hub page, loaded only where it appears
+const us3d = document.querySelector('.pm-us3d');
+if (us3d) import('./perf-us3d.js?v=11').then((m) => m.initUS3D(us3d));
