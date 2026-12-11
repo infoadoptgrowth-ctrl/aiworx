@@ -26,6 +26,11 @@
       "source": "/team-:name",
       "destination": "/about",
       "permanent": true
+    },
+    {
+      "source": "/work/private-school-marketing",
+      "destination": "/work/towing-service-marketing",
+      "permanent": true
     }
   ],
   "headers": [
