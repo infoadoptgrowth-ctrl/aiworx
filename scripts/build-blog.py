@@ -180,12 +180,14 @@ def update_blog_index():
             continue
         i = s.index('<div aria-live="polite" class="rwbl-list"') + len('<div aria-live="polite" class="rwbl-list"')
         s = s[:i] + "\n            >" + blog_card(slug, NEW_POSTS[slug], 0) + s[i:]
-    # the "Latest" flag goes on the first card
-    s = re.sub(r'(\n\s*>)?<span class="rwbl-flag f-m"><i aria-hidden="true"></i>Latest</span>(\n\s*>)?',
-               lambda m: m.group(2) or "" if m.group(1) else (m.group(2) or ""), s)
+    # the "Latest" flag goes on the first card (written the way the original markup has it)
+    s = re.sub(r'\n\s*><span class="rwbl-flag f-m"><i aria-hidden="true"></i>Latest</span(?=>)', "", s)
     first = s.index('class="rwbl-card', s.index('class="rwbl-list"'))
-    cov_end = s.index('<i aria-hidden="true" class="rwbl-src"></i>', first) + len('<i aria-hidden="true" class="rwbl-src"></i>')
-    s = s[:cov_end] + '\n                ><span class="rwbl-flag f-m"><i aria-hidden="true"></i>Latest</span>' + s[cov_end:]
+    src = s.index('<i aria-hidden="true" class="rwbl-src"></i>', first) + len('<i aria-hidden="true" class="rwbl-src"></i')
+    s = s[:src] + '\n                ><span class="rwbl-flag f-m"><i aria-hidden="true"></i>Latest</span' + s[src:]
+    s = s.replace('class="rwbl-card is-feat rv"', 'class="rwbl-card rv"')
+    first = s.index('class="rwbl-card', s.index('class="rwbl-list"'))
+    s = s[:first] + 'class="rwbl-card is-feat rv"' + s[first + len('class="rwbl-card rv"'):]
     # topic chip counts
     kicks = re.findall(r'class="rwbl-kick">([^<]*)', s)
     s = re.sub(r'(rwbl-chip f-m" type="button"><i aria-hidden="true"></i>)([^<]*)<sup>\d+</sup>',
