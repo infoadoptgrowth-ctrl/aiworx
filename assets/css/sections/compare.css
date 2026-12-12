@@ -137,6 +137,14 @@
 }
 .rwcm-t thead th.is-f {
   background: color-mix(in srgb, var(--rw-brass) 9%, var(--rw-night));
+  border-radius: 26px 26px 0 0;
+  box-shadow:
+    inset 1.5px 0 0 color-mix(in srgb, var(--rw-brass) 70%, transparent),
+    inset -1.5px 0 0 color-mix(in srgb, var(--rw-brass) 70%, transparent),
+    inset 0 1.5px 0 color-mix(in srgb, var(--rw-brass) 70%, transparent);
+}
+.rwcm-tw.is-stuck .rwcm-t thead th.is-f {
+  border-radius: 0;
   box-shadow:
     inset 1.5px 0 0 color-mix(in srgb, var(--rw-brass) 70%, transparent),
     inset -1.5px 0 0 color-mix(in srgb, var(--rw-brass) 70%, transparent);
@@ -354,7 +362,7 @@ td.is-f .rwcm-tx {
 .rwcm-glow {
   position: absolute;
   z-index: 0;
-  top: -14px;
+  top: 0;
   bottom: 0;
   left: calc(var(--c0) + (100% - var(--c0)) / var(--np) * var(--fi));
   width: calc((100% - var(--c0)) / var(--np));

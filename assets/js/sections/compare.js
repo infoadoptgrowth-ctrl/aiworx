@@ -101,3 +101,19 @@ if (!RM) {
     },
   );
 }
+
+/* keep the featured-column outline exactly on the featured column (percent maths drifts a few px) */
+{
+  const glow = $('.rwcm-glow', wrap);
+  const fh = $('thead th.is-f', table);
+  if (glow && fh) {
+    const fit = () => {
+      if (!fh.offsetWidth) return;
+      const w = wrap.getBoundingClientRect(), r = fh.getBoundingClientRect();
+      glow.style.left = `${r.left - w.left}px`;
+      glow.style.width = `${r.width}px`;
+    };
+    fit();
+    new ResizeObserver(fit).observe(table);
+  }
+}
