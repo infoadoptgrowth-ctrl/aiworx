@@ -274,3 +274,19 @@
 .rwph.is-tab .pst-scene {
   width: 50%;
 }
+/* keep the callouts clear of the stack */
+.pst-scene {
+  left: -6%;
+  width: 50%;
+}
+.pst-co {
+  width: 35%;
+}
+.rwph.is-tab .pst-scene {
+  left: -4%;
+  width: 46%;
+}
+.rwph.is-tab .pst-scene {
+  left: 2%;
+  width: 42%;
+}
