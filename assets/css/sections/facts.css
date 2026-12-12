@@ -1,0 +1,97 @@
+/* About page: "AiWorx at a glance" facts and quick answers (always visible, no reveal). */
+.rwfx {
+  padding: clamp(80px, 8vw, 120px) 0;
+  background: #fafaf6;
+  color: var(--rw-ink);
+}
+.rwfx-eb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rwfx-eb i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rw-pop);
+}
+.rwfx-h {
+  margin: 0 0 clamp(32px, 4vw, 56px);
+  font-size: clamp(36px, 4.2vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.rwfx-h span {
+  background: var(--rw-brass);
+  padding: 0 0.12em;
+}
+.rwfx-g {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+.rwfx-dl {
+  margin: 0;
+  border-top: 1px solid color-mix(in srgb, var(--rw-ink) 12%, transparent);
+}
+.rwfx-r {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--rw-ink) 12%, transparent);
+}
+.rwfx-r dt {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--rw-ink) 60%, transparent);
+  padding-top: 3px;
+}
+.rwfx-r dd {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+.rwfx a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rw-pop);
+  text-underline-offset: 3px;
+}
+.rwfx-qa {
+  display: grid;
+  gap: 12px;
+}
+.rwfx-q {
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: var(--rw-cloud);
+  border: 1px solid color-mix(in srgb, var(--rw-ink) 10%, transparent);
+}
+.rwfx-q h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.rwfx-q p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--rw-ink) 75%, transparent);
+}
+@media (max-width: 900px) {
+  .rwfx-g {
+    grid-template-columns: 1fr;
+  }
+  .rwfx-r {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
