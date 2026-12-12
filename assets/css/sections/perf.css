@@ -1342,3 +1342,18 @@ a:hover .pm-more i {
 .rw.is-ph .st-c4 {
   grid-template-columns: minmax(0, 1fr);
 }
+.st-all {
+  max-width: none;
+  margin-top: 8px;
+  text-align: left;
+}
+.st-all ul {
+  justify-content: flex-start;
+}
+.st-all span {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pm-line);
+  font-size: 13px;
+}

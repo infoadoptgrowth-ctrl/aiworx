@@ -184,6 +184,41 @@ STATES = [
         ],
     },
     {
+        "slug": "new-jersey", "name": "New Jersey", "abbr": "NJ",
+        "metros": ["Newark", "Jersey City", "Paterson", "Trenton", "South Jersey", "Jersey Shore"],
+        "tz": "Eastern Time",
+        "lead": ("New Jersey is small, crowded and wedged between the New York and Philadelphia markets. "
+                 "We help New Jersey businesses win local customers town by town without paying for clicks they cannot serve."),
+        "notes": [
+            ("Two big media markets",
+             "North Jersey shares its audience with New York City and South Jersey with Philadelphia. We fence ads to the "
+             "towns you serve so you do not pay for clicks from across the river."),
+            ("People search by town",
+             "New Jersey has hundreds of towns close together, and buyers often add their town name to a search. Strong "
+             "Google Business Profiles and pages for the towns you really serve help you show up."),
+            ("Shore season",
+             "The Jersey Shore gets busy in summer. Rentals, restaurants, events and home services there need campaigns "
+             "that start before Memorial Day and slow after Labor Day."),
+            ("Home improvement registration",
+             "New Jersey requires home improvement contractors to register with the Division of Consumer Affairs and to show "
+             "the registration number in their ads. We add it to every ad and page."),
+        ],
+        "seasons": [
+            ("Winter", "Heating, frozen pipes, snow removal and holiday retail."),
+            ("Spring", "Roofing, remodeling, landscaping and moving season."),
+            ("Summer", "Shore tourism, events, AC and outdoor projects."),
+            ("Fall", "Back-to-school, gutters and heating tune-ups."),
+        ],
+        "faqs": [
+            ("Do you work with businesses across New Jersey?",
+             "Yes. We work remotely with businesses in North, Central and South Jersey and at the Shore, by video call, phone and email."),
+            ("Can you keep my ads out of New York City or Philadelphia?",
+             "Yes. We target only the New Jersey towns, ZIP codes or radius you choose, and exclude areas you do not serve."),
+            ("Do New Jersey contractors need to show anything in ads?",
+             "Home improvement contractors must register with the New Jersey Division of Consumer Affairs and show their registration number. Check the current rules for your trade; we include the number in every ad and page."),
+        ],
+    },
+    {
         "slug": "illinois", "name": "Illinois", "abbr": "IL",
         "metros": ["Chicago", "Chicago suburbs", "Rockford", "Peoria", "Springfield", "Champaign–Urbana"],
         "tz": "Central Time",

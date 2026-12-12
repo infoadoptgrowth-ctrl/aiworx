@@ -1,101 +1,101 @@
-keyword,intent,priority,target_url,role
-aiworx llc,brand,1,/,primary
-aiworx,brand,1,/,secondary
-aiworx digital marketing agency,brand,1,/,secondary
-aiworx llc usa,brand,1,/about,secondary
-digital marketing agency usa,commercial,1,/,primary
-digital marketing company usa,commercial,1,/,secondary
-digital marketing agency for small business,commercial,1,/,secondary
-full service digital marketing agency,commercial,2,/services,primary
-digital marketing services,commercial,1,/services,secondary
-online marketing agency,commercial,2,/services,secondary
-marketing agency for small businesses,commercial,1,/blog-choose-digital-marketing-agency,secondary
-how to choose a digital marketing agency,informational,2,/blog-choose-digital-marketing-agency,primary
-what does a digital marketing agency do,informational,2,/blog-choose-digital-marketing-agency,secondary
-digital marketing cost for small business,informational,1,/blog-digital-marketing-cost-usa,primary
-how much does digital marketing cost,informational,1,/blog-digital-marketing-cost-usa,secondary
-digital marketing pricing,commercial,2,/pricing,primary
-marketing agency pricing,commercial,2,/pricing,secondary
-agency vs in-house marketing,informational,2,/blog-agency-or-in-house,primary
-seo agency usa,commercial,1,/service-seo,primary
-seo company usa,commercial,1,/service-seo,secondary
-professional seo services,commercial,2,/service-seo,secondary
-search engine optimization agency,commercial,2,/service-seo,secondary
-seo services for small business,commercial,1,/blog-seo-services-small-business,primary
-affordable seo services,commercial,2,/blog-seo-services-small-business,secondary
-how much do seo services cost,informational,2,/blog-seo-services-small-business,secondary
-how long does seo take,informational,2,/blog-seo-services-small-business,secondary
-local seo agency,commercial,1,/blog-local-seo-2026,secondary
-local seo services,commercial,1,/service-seo,secondary
-google maps ranking,informational,2,/blog-local-seo-2026,secondary
-how to rank in google map pack,informational,2,/blog-local-seo-2026,primary
-google business profile optimization,commercial,2,/blog-local-seo-2026,secondary
-b2b seo agency,commercial,2,/performance-b2b-seo,primary
-ai search optimization,commercial,2,/performance-ai-search,primary
-ppc agency usa,commercial,1,/service-paid-ads,primary
-ppc management services,commercial,2,/service-paid-ads,secondary
-paid advertising agency,commercial,2,/service-paid-ads,secondary
-google ads management agency,commercial,1,/performance-google-ads,primary
-google ads agency,commercial,1,/performance-google-ads,secondary
-google ads management,commercial,1,/blog-google-ads-management,primary
-google ads cost for small business,informational,2,/blog-google-ads-management,secondary
-how much does google ads management cost,informational,2,/blog-google-ads-management,secondary
-facebook ads agency,commercial,1,/performance-meta-ads,primary
-meta ads agency,commercial,1,/performance-meta-ads,secondary
-facebook advertising agency,commercial,2,/performance-meta-ads,secondary
-facebook ads for local business,informational,1,/blog-facebook-ads-local-business,primary
-instagram ads for small business,informational,2,/blog-facebook-ads-local-business,secondary
-paid social media advertising,commercial,2,/blog-facebook-ads-local-business,secondary
-white label facebook ads,commercial,1,/performance-white-label,primary
-white label meta ads agency,commercial,1,/performance-white-label,secondary
-white label ppc for agencies,commercial,2,/performance-white-label,secondary
-what is white label ads management,informational,2,/blog-white-label-meta-ads,primary
-linkedin ads agency,commercial,2,/performance-linkedin-ads,primary
-b2b lead generation agency,commercial,2,/performance-marketing,secondary
-performance marketing agency usa,commercial,1,/performance-marketing,primary
-roas vs profit,informational,3,/blog-roas-is-not-profit,primary
-break even roas calculation,informational,3,/blog-roas-is-not-profit,secondary
-social media marketing agency,commercial,1,/service-social-media,primary
-social media agency usa,commercial,1,/service-social-media,secondary
-social media management company,commercial,1,/service-social-media,secondary
-instagram marketing agency,commercial,2,/service-social-media,secondary
-social media management for small business,commercial,1,/blog-social-media-management-small-business,primary
-social media management cost,informational,2,/blog-social-media-management-small-business,secondary
-how often should a business post on social media,informational,3,/blog-social-media-management-small-business,secondary
-instagram reels for business,informational,2,/blog-reels-that-sell,primary
-reels hook ideas,informational,3,/blog-reels-that-sell,secondary
-content marketing agency,commercial,1,/service-content,primary
-content marketing services,commercial,2,/service-content,secondary
-seo content writing services,commercial,2,/service-content,secondary
-blog writing services,commercial,3,/service-content,secondary
-content calendar template,informational,2,/blog-content-calendar,primary
-web design agency usa,commercial,1,/service-web-design,primary
-website design company,commercial,2,/service-web-design,secondary
-conversion focused web design,commercial,2,/service-web-design,secondary
-small business web design,commercial,1,/blog-small-business-web-design,primary
-how much does a small business website cost,informational,2,/blog-small-business-web-design,secondary
-landing page optimization,informational,2,/blog-landing-pages,primary
-landing page best practices,informational,3,/blog-landing-pages,secondary
-branding agency usa,commercial,1,/service-branding,primary
-brand identity design,commercial,2,/service-branding,secondary
-logo design services,commercial,3,/service-branding,secondary
-marketing for contractors,commercial,1,/blog-contractor-marketing,primary
-contractor lead generation,commercial,1,/blog-contractor-marketing,secondary
-home service marketing agency,commercial,1,/blog-contractor-marketing,secondary
-roofing marketing,commercial,2,/work/roofing-marketing,primary
-hvac marketing,commercial,2,/work/hvac-marketing,primary
-plumbing marketing,commercial,2,/work/plumbing-marketing,primary
-landscaping marketing,commercial,2,/work/landscaping-marketing,primary
-digital marketing agency near me,commercial,1,/locations,primary
-digital marketing agency california,commercial,1,/digital-marketing-agency-california,primary
-digital marketing agency texas,commercial,1,/digital-marketing-agency-texas,primary
-digital marketing agency florida,commercial,1,/digital-marketing-agency-florida,primary
-digital marketing agency new york,commercial,1,/digital-marketing-agency-new-york,primary
-digital marketing agency pennsylvania,commercial,1,/digital-marketing-agency-pennsylvania,primary
-digital marketing agency illinois,commercial,1,/digital-marketing-agency-illinois,primary
-digital marketing agency ohio,commercial,1,/digital-marketing-agency-ohio,primary
-digital marketing agency georgia,commercial,1,/digital-marketing-agency-georgia,primary
-digital marketing agency north carolina,commercial,1,/digital-marketing-agency-north-carolina,primary
-digital marketing agency michigan,commercial,1,/digital-marketing-agency-michigan,primary
-digital marketing agency arizona,commercial,1,/digital-marketing-agency-arizona,primary
-digital marketing agency tennessee,commercial,1,/digital-marketing-agency-tennessee,primary
+#,keyword,group,target_url,role,status
+1,digital marketing agency usa,Main agency,/,primary,live
+2,digital marketing company usa,Main agency,/,secondary,live
+3,best digital marketing agency usa,Main agency,/,secondary,live
+4,online marketing agency usa,Main agency,/services,secondary,live
+5,internet marketing company usa,Main agency,/services,secondary,live
+6,full service digital marketing agency,Main agency,/services,primary,live
+7,digital marketing services usa,Main agency,/services,secondary,live
+8,affordable digital marketing agency,Main agency,/pricing,primary,live
+9,small business marketing agency,Main agency,/,secondary,live
+10,digital marketing agency for small business,Main agency,/,secondary,live
+11,professional marketing agency usa,Main agency,/about,secondary,live
+12,growth marketing agency usa,Main agency,/performance-marketing,secondary,live
+13,results driven marketing agency,Main agency,/performance-marketing,secondary,live
+14,digital advertising agency usa,Main agency,/service-paid-ads,secondary,live
+15,marketing agency for businesses,Main agency,/services,secondary,live
+16,aiworx llc,Main agency,/,primary,live
+17,aiworx digital marketing,Main agency,/,secondary,live
+18,aiworx marketing agency,Main agency,/about,primary,live
+19,aiworx llc usa,Main agency,/about,secondary,live
+20,aiworx seo services,Main agency,/service-seo,secondary,live
+21,seo company usa,SEO,/service-seo,secondary,live
+22,seo agency usa,SEO,/service-seo,primary,live
+23,best seo agency usa,SEO,/service-seo,secondary,live
+24,affordable seo services usa,SEO,/blog-seo-services-small-business,secondary,live
+25,small business seo services,SEO,/blog-seo-services-small-business,primary,live
+26,local seo company usa,SEO,/blog-local-seo-2026,primary,live
+27,technical seo services,SEO,/service-seo,secondary,live
+28,on page seo services,SEO,/service-seo,secondary,live
+29,seo consultant for small business,SEO,/blog-seo-services-small-business,secondary,live
+30,professional seo marketing agency,SEO,/service-seo,secondary,live
+31,google ads agency usa,Google Ads & PPC,/service-paid-ads,primary,live
+32,google ads management services,Google Ads & PPC,/performance-google-ads,primary,live
+33,ppc management company usa,Google Ads & PPC,/service-paid-ads,secondary,live
+34,ppc advertising agency,Google Ads & PPC,/service-paid-ads,secondary,live
+35,google ads management for small business,Google Ads & PPC,/blog-google-ads-management,primary,live
+36,pay per click marketing agency,Google Ads & PPC,/service-paid-ads,secondary,live
+37,google advertising company,Google Ads & PPC,/performance-google-ads,secondary,live
+38,lead generation agency usa,Google Ads & PPC,/performance-marketing,primary,live
+39,meta ads agency usa,Meta Ads & Social,/performance-meta-ads,primary,live
+40,facebook ads agency usa,Meta Ads & Social,/performance-meta-ads,secondary,live
+41,facebook advertising company,Meta Ads & Social,/performance-meta-ads,secondary,live
+42,instagram ads management,Meta Ads & Social,/blog-facebook-ads-local-business,primary,live
+43,social media marketing agency usa,Meta Ads & Social,/service-social-media,primary,live
+44,social media management services,Meta Ads & Social,/service-social-media,secondary,live
+45,social media advertising agency,Meta Ads & Social,/performance-meta-ads,secondary,live
+46,website design agency usa,"Web, content & branding",/service-web-design,primary,live
+47,small business website design,"Web, content & branding",/blog-small-business-web-design,primary,live
+48,content marketing agency usa,"Web, content & branding",/service-content,primary,live
+49,branding agency usa,"Web, content & branding",/service-branding,primary,live
+50,website development company usa,"Web, content & branding",/service-web-design,secondary,live
+51,digital marketing agency in alabama,State,/locations,secondary,future page: only with real clients or local work
+52,digital marketing agency in alaska,State,/locations,secondary,future page: only with real clients or local work
+53,digital marketing agency in arizona,State,/digital-marketing-agency-arizona,primary,live
+54,digital marketing agency in arkansas,State,/locations,secondary,future page: only with real clients or local work
+55,digital marketing agency in california,State,/digital-marketing-agency-california,primary,live
+56,digital marketing agency in colorado,State,/locations,secondary,future page: only with real clients or local work
+57,digital marketing agency in connecticut,State,/locations,secondary,future page: only with real clients or local work
+58,digital marketing agency in delaware,State,/locations,secondary,future page: only with real clients or local work
+59,digital marketing agency in florida,State,/digital-marketing-agency-florida,primary,live
+60,digital marketing agency in georgia,State,/digital-marketing-agency-georgia,primary,live
+61,digital marketing agency in hawaii,State,/locations,secondary,future page: only with real clients or local work
+62,digital marketing agency in idaho,State,/locations,secondary,future page: only with real clients or local work
+63,digital marketing agency in illinois,State,/digital-marketing-agency-illinois,primary,live
+64,digital marketing agency in indiana,State,/locations,secondary,future page: only with real clients or local work
+65,digital marketing agency in iowa,State,/locations,secondary,future page: only with real clients or local work
+66,digital marketing agency in kansas,State,/locations,secondary,future page: only with real clients or local work
+67,digital marketing agency in kentucky,State,/locations,secondary,future page: only with real clients or local work
+68,digital marketing agency in louisiana,State,/locations,secondary,future page: only with real clients or local work
+69,digital marketing agency in maine,State,/locations,secondary,future page: only with real clients or local work
+70,digital marketing agency in maryland,State,/locations,secondary,future page: only with real clients or local work
+71,digital marketing agency in massachusetts,State,/locations,secondary,future page: only with real clients or local work
+72,digital marketing agency in michigan,State,/digital-marketing-agency-michigan,primary,live
+73,digital marketing agency in minnesota,State,/locations,secondary,future page: only with real clients or local work
+74,digital marketing agency in mississippi,State,/locations,secondary,future page: only with real clients or local work
+75,digital marketing agency in missouri,State,/locations,secondary,future page: only with real clients or local work
+76,digital marketing agency in montana,State,/locations,secondary,future page: only with real clients or local work
+77,digital marketing agency in nebraska,State,/locations,secondary,future page: only with real clients or local work
+78,digital marketing agency in nevada,State,/locations,secondary,future page: only with real clients or local work
+79,digital marketing agency in new hampshire,State,/locations,secondary,future page: only with real clients or local work
+80,digital marketing agency in new jersey,State,/digital-marketing-agency-new-jersey,primary,live
+81,digital marketing agency in new mexico,State,/locations,secondary,future page: only with real clients or local work
+82,digital marketing agency in new york,State,/digital-marketing-agency-new-york,primary,live
+83,digital marketing agency in north carolina,State,/digital-marketing-agency-north-carolina,primary,live
+84,digital marketing agency in north dakota,State,/locations,secondary,future page: only with real clients or local work
+85,digital marketing agency in ohio,State,/digital-marketing-agency-ohio,primary,live
+86,digital marketing agency in oklahoma,State,/locations,secondary,future page: only with real clients or local work
+87,digital marketing agency in oregon,State,/locations,secondary,future page: only with real clients or local work
+88,digital marketing agency in pennsylvania,State,/digital-marketing-agency-pennsylvania,primary,live
+89,digital marketing agency in rhode island,State,/locations,secondary,future page: only with real clients or local work
+90,digital marketing agency in south carolina,State,/locations,secondary,future page: only with real clients or local work
+91,digital marketing agency in south dakota,State,/locations,secondary,future page: only with real clients or local work
+92,digital marketing agency in tennessee,State,/digital-marketing-agency-tennessee,primary,live
+93,digital marketing agency in texas,State,/digital-marketing-agency-texas,primary,live
+94,digital marketing agency in utah,State,/locations,secondary,future page: only with real clients or local work
+95,digital marketing agency in vermont,State,/locations,secondary,future page: only with real clients or local work
+96,digital marketing agency in virginia,State,/locations,secondary,future page: only with real clients or local work
+97,digital marketing agency in washington,State,/locations,secondary,future page: only with real clients or local work
+98,digital marketing agency in west virginia,State,/locations,secondary,future page: only with real clients or local work
+99,digital marketing agency in wisconsin,State,/locations,secondary,future page: only with real clients or local work
+100,digital marketing agency in wyoming,State,/locations,secondary,future page: only with real clients or local work
