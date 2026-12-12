@@ -723,6 +723,7 @@ WL = {
     "hero": {
         "eyebrow": "White-label Meta ads · Built for agencies",
         "h1": "Fill your clients' calendars with",
+        "h1_lines": ["Fill your clients’", "calendars with"],
         "words": ["qualified leads", "booked estimates", "booked appointments", "real revenue"],
         "lead": ("AiWorx is the white-label media-buying team working behind agencies that serve local and service-based "
                  "businesses in the US. We run the Meta ads that bring in qualified leads and booked appointments, "

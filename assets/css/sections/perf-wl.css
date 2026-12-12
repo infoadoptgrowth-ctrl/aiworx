@@ -43,7 +43,12 @@
   justify-content: center;
 }
 .wl-h1 {
-  font-size: clamp(42px, 5.6vw, 84px);
+  font-size: min(clamp(42px, 5.6vw, 84px), 10.4vw);
+}
+/* fixed two-line heading: "Fill your clients'" / "calendars with" */
+.wl-ln {
+  display: block;
+  white-space: nowrap;
 }
 .wl-rot {
   font-size: min(1em, 9vw);

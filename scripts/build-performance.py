@@ -494,6 +494,7 @@ def build_wl():
     H = W["hero"]
     words = "".join(f'<span class="wl-w{" is-on" if i == 0 else ""}">{e(t)}</span>' for i, t in enumerate(H["words"]))
     checks = "".join(f'<li>{ICON_CHECK}{e(t)}</li>' for t in H["checks"])
+    lines = "".join(f'<span class="wl-ln">{e(t)}</span> ' for t in H["h1_lines"])
     chips = "".join(f'<li class="wl-chip wl-chip{i + 1}"><b class="f-d">{e(v)}</b><span>{e(t)}</span></li>'
                     for i, (v, t) in enumerate(H["chips"]))
     out = (
@@ -501,7 +502,7 @@ def build_wl():
         '<div class="wl-glow2" aria-hidden="true"></div><div class="rw-wrap">'
         f'<ul class="wl-chips rv" style="--rvd: 420ms; --rvy: 18px" aria-label="Partner results">{chips}</ul>'
         f'<div class="wl-hero-t">{pill(H["eyebrow"])}'
-        f'<h1 class="pm-h1 wl-h1 f-d rv" style="--rvd: 80ms; --rvy: 22px">{e(H["h1"])} '
+        f'<h1 class="pm-h1 wl-h1 f-d rv" style="--rvd: 80ms; --rvy: 22px">{lines}'
         f'<span class="wl-rot" aria-hidden="true">{words}</span>'
         f'<span class="wl-vh">{e(", ".join(H["words"][:-1]))} and {e(H["words"][-1])}</span></h1>'
         f'<p class="pm-lead rv" style="--rvd: 200ms; --rvy: 16px">{e(H["lead"])}</p>'
