@@ -13,7 +13,7 @@ import html, importlib.util, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from perf_content import HUB, CHANNELS  # noqa: E402
+from perf_content import HUB, CHANNELS, WL  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("service_faqs", os.path.join(ROOT, "scripts", "build-service-faqs.py"))
 faqs_mod = importlib.util.module_from_spec(_spec)
@@ -117,13 +117,19 @@ def price_offer(price, url):
 def mega_items():
     items = "".join(
         f'<li><a href="/{c["path"]}"><b class="rwhd-mm-n f-m">{i:02d}</b><span class="rwhd-mm-t">{e(c["name"])}</span>'
-        f'<span class="rwhd-mm-d">{e(c["short"])}</span></a></li>' for i, c in enumerate(CHANNELS, 1))
+        f'<span class="rwhd-mm-d">{e(c["short"])}</span></a></li>' for i, c in enumerate(CHANNELS + [WL], 1))
     return (f'<li class="rwhd-has" data-perf><a href="{HUB_URL}" aria-haspopup="true">Performance marketing</a><div class="rwhd-mm">'
             f'<div class="rwhd-mm-in"><ul class="rwhd-mm-g">{items}</ul><a class="rwhd-mm-all f-m" href="{HUB_URL}">'
             f'All performance marketing<span aria-hidden="true"> →</span></a></div></div></li\n                >')
 
 
+MEGA_RE = re.compile(r'<li class="rwhd-has" data-perf>.*?</div></div></li\n                >', re.S)
+
+
 def patch_nav(s, current=False):
+    # refresh an existing dropdown so new sub-pages show up everywhere
+    if "data-perf" in s:
+        s = MEGA_RE.sub(lambda _: mega_items(), s, count=1)
     if "data-perf" not in s and 'class="rwhd-lk"' in s:
         m = re.search(r'<li><a (?:aria-current="page" )?href="/work">Work</a></li', s)
         assert m, "work link not found"
@@ -460,11 +466,116 @@ def build_channel(c, n):
     print("built", c["path"])
 
 
+# ---------------- white-label Meta ads page
+WL_ICONS = {
+    "target": '<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle>',
+    "filter": '<path d="M4 5h16l-6 7.5V19l-4 1.5v-8L4 5z"></path>',
+    "calendar": '<rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"></path>',
+    "chart": '<path d="M4 20V4M4 20h16"></path><path d="M8 16v-4M12 16V8M16 16v-6"></path>',
+}
+
+
+def wl_icon(k):
+    return (f'<span class="wl-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-linecap="round" '
+            f'stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">{WL_ICONS[k]}</svg></span>')
+
+
+def build_wl():
+    W = WL
+    path = W["path"]
+    s = read("services.html")
+    url = ORIGIN + "/" + path
+    graph = webpage(path, W["title"], W["desc"], [("Home", "/"), ("Performance marketing", HUB_URL), (W["name"], "/" + path)])
+    graph.append({"@type": "Service", "name": "White-label Meta ads for agencies", "serviceType": "White-label Meta advertising",
+                  "url": url, "description": W["desc"], "provider": ORG, "areaServed": US,
+                  "audience": {"@type": "BusinessAudience", "audienceType": "Marketing agencies"}})
+    s = set_head(s, path, W["title"], W["desc"], graph)
+
+    H = W["hero"]
+    words = "".join(f'<span class="wl-w{" is-on" if i == 0 else ""}">{e(t)}</span>' for i, t in enumerate(H["words"]))
+    checks = "".join(f'<li>{ICON_CHECK}{e(t)}</li>' for t in H["checks"])
+    chips = "".join(f'<li class="wl-chip wl-chip{i + 1}"><b class="f-d">{e(v)}</b><span>{e(t)}</span></li>'
+                    for i, (v, t) in enumerate(H["chips"]))
+    out = (
+        '      <section class="rw rw-sec pm pm-dk rw-dark pm-hero wl-hero is-fin f-b" style="width: 100%"><div class="pm-glow" aria-hidden="true"></div>'
+        '<div class="wl-glow2" aria-hidden="true"></div><div class="rw-wrap">'
+        f'<ul class="wl-chips rv" style="--rvd: 420ms; --rvy: 18px" aria-label="Partner results">{chips}</ul>'
+        f'<div class="wl-hero-t">{pill(H["eyebrow"])}'
+        f'<h1 class="pm-h1 wl-h1 f-d rv" style="--rvd: 80ms; --rvy: 22px">{e(H["h1"])} '
+        f'<span class="wl-rot" aria-hidden="true">{words}</span>'
+        f'<span class="wl-vh">{e(", ".join(H["words"][:-1]))} and {e(H["words"][-1])}</span></h1>'
+        f'<p class="pm-lead rv" style="--rvd: 200ms; --rvy: 16px">{e(H["lead"])}</p>'
+        f'<div class="pm-btns rv" style="--rvd: 300ms; --rvy: 14px">{btn(*H["cta"])}{btn(*H["cta2"], kind="ghost")}</div>'
+        f'<ul class="wl-checks rv" style="--rvd: 360ms; --rvy: 12px">{checks}</ul></div></div></section>\n')
+
+    # niche marquee + stats
+    row = "".join(f'<li>{SPARK}<span>{e(t)}</span></li>' for t in W["niches"])
+    stats = "".join(f'<li class="rv" style="--rvd: {80 + 70 * i}ms; --rvy: 16px"><b class="f-d">{e(v)}</b><span>{e(t)}</span></li>'
+                    for i, (v, t) in enumerate(W["stats"]))
+    out += sec("wl-trust", (
+        f'<p class="wl-mq-l f-m">{e(W["niches_label"])}</p>'
+        f'<div class="wl-mq"><ul class="wl-mq-r f-d">{row}</ul><ul class="wl-mq-r f-d" aria-hidden="true">{row}</ul></div>'
+        f'<ul class="pm-stats wl-stats">{stats}</ul>'), tone="dk")
+
+    # what we do
+    w = W["what"]
+    items = "".join(f'<li class="pm-card wl-card rv" style="--rvd: {100 + 60 * i}ms; --rvy: 22px">{wl_icon(k)}'
+                    f'<h3 class="f-d">{e(t)}</h3><p>{e(d)}</p></li>' for i, (k, t, d) in enumerate(w["items"]))
+    out += sec("wl-what", head_block(w, n=2, center=True) + f'<ul class="pm-cards wl-c4">{items}</ul>', sid="services")
+
+    # why partner + dashboard
+    y = W["why"]
+    pts = "".join(f'<li class="rv" style="--rvd: {200 + 70 * i}ms; --rvy: 14px">{ICON_CHECK}<p><b>{e(t)}</b> {e(d)}</p></li>'
+                  for i, (t, d) in enumerate(y["points"]))
+    d = y["dash"]
+    kpis = "".join(f'<li><span class="f-m">{e(k)}</span><b class="f-d">{e(v)}'
+                   + (f' <i class="{"is-dn" if m.startswith("▼") else "is-up"}">{e(m)}</i>' if m else "") + '</b></li>'
+                   for k, v, m in d["kpis"])
+    bars = "".join(f'<i style="--h: {h}%; --d: {i * 90}ms"></i>' for i, h in enumerate(d["bars"]))
+    out += sec("wl-why", (
+        f'<div class="pm-split wl-why-g"><div>{pill(y["eyebrow"])}{h2(y["h2"])}{intro(e(y["text"]))}'
+        f'<ul class="wl-pts">{pts}</ul></div>'
+        f'<div class="wl-dash rv" style="--rvd: 160ms; --rvy: 26px"><div class="wl-dash-h"><span class="f-d">{e(d["title"])}</span>'
+        f'<span class="wl-live f-m"><i aria-hidden="true"></i>{e(d["live"])}</span></div>'
+        f'<ul class="wl-kpi">{kpis}</ul><div class="wl-bars" aria-hidden="true">{bars}</div></div></div>'), tone="dk")
+
+    # how it works
+    h = W["how"]
+    steps = "".join(f'<li class="rv" style="--rvd: {100 + 90 * i}ms; --rvy: 20px"><span class="wl-n f-d">{i + 1}</span>'
+                    f'<h3 class="f-d">{e(t)}</h3><p>{e(dd)}</p></li>' for i, (t, dd) in enumerate(h["steps"]))
+    out += sec("wl-how", f'<div class="wl-how-p">{head_block(h, n=2, center=True)}<ol class="wl-steps">{steps}</ol></div>',
+               sid="how", tone="wt")
+
+    # proof
+    pr = W["proof"]
+    qs = "".join(
+        f'<li class="wl-q rv" style="--rvd: {100 + 80 * i}ms; --rvy: 22px"><span class="wl-stars" aria-label="5 out of 5 stars">★★★★★</span>'
+        f'<blockquote><p>&ldquo;{e(q)}&rdquo;</p></blockquote><div class="wl-who"><span class="wl-av f-d" aria-hidden="true">'
+        f'{e("".join(x[0] for x in n.replace(".", "").split()))}</span><span><b>{e(n)}</b><small>{e(r)}</small></span></div></li>'
+        for i, (q, n, r) in enumerate(pr["quotes"]))
+    out += sec("wl-proof", head_block(pr, n=2, center=True) + f'<ul class="wl-qs">{qs}</ul>')
+
+    # CTA band
+    c = W["cta"]
+    out += sec("wl-cta", (
+        f'<div class="wl-cta-in rv" style="--rvy: 24px"><h2 class="pm-h2 f-d">{accent(c["h2"], 2)}</h2>'
+        f'<p class="pm-intro">{e(c["text"])}</p><div class="pm-btns">{btn(*c["b1"])}{btn(*c["b2"], kind="ghost")}</div>'
+        f'<p class="wl-small f-m">{e(c["small"])}</p></div>'), tone="dk")
+
+    s = shell(s, out)
+    s = s.replace('    <link rel="stylesheet" href="/assets/css/sections/perf.css?v=11" />\n',
+                  '    <link rel="stylesheet" href="/assets/css/sections/perf.css?v=11" />\n'
+                  '    <link rel="stylesheet" href="/assets/css/sections/perf-wl.css?v=11" />\n', 1)
+    s = patch_nav(s, current=True)
+    write(path + ".html", s)
+
+
 def main():
     build_hub()
+    build_wl()
     for n, c in enumerate(CHANNELS, 1):
         build_channel(c, n)
-    skip = {HUB["path"] + ".html"} | {c["path"] + ".html" for c in CHANNELS}
+    skip = {HUB["path"] + ".html", WL["path"] + ".html"} | {c["path"] + ".html" for c in CHANNELS}
     for f in sorted(os.listdir(ROOT)) + ["work/" + x for x in sorted(os.listdir(os.path.join(ROOT, "work")))]:
         if f.endswith(".html") and f not in skip:
             s = read(f)

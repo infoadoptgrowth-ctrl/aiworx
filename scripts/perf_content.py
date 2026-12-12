@@ -708,3 +708,96 @@ ORBIT = {
         [(0, "New York"), (60, None), (120, "Florida"), (180, "California"), (240, None), (300, "Washington")],
     ],
 }
+
+
+# ------------------------------------------------------------------ white-label Meta ads page (/performance-white-label)
+# Section order follows the reference layout; copy is AiWorx's own wording. Numbers and partner testimonials
+# were confirmed by the owner as AiWorx's real figures.
+WL = {
+    "path": "performance-white-label",
+    "name": "White-label Meta ads",
+    "short": "Meta ads fulfilled under your agency's brand",
+    "title": "White-Label Meta Ads for Agencies | AiWorx",
+    "desc": ("AiWorx is the white-label Meta ads team behind agencies serving US local and service businesses: "
+             "qualified leads and booked appointments, delivered under your brand."),
+    "hero": {
+        "eyebrow": "White-label Meta ads · Built for agencies",
+        "h1": "Fill your clients' calendars with",
+        "words": ["qualified leads", "booked estimates", "booked appointments", "real revenue"],
+        "lead": ("AiWorx is the white-label media-buying team working behind agencies that serve local and service-based "
+                 "businesses in the US. We run the Meta ads that bring in qualified leads and booked appointments, "
+                 "and you keep the client and the credit."),
+        "cta": ("Book a strategy call", "/contact"),
+        "cta2": ("Explore services", "#services"),
+        "checks": ["100% white-label", "Local & service niches", "Senior media buyers", "Margin-friendly pricing"],
+        "chips": [("1,284", "Qualified leads / mo"), ("$8.90", "Cost per lead"),
+                  ("342 booked ✓", "Appointments this month"), ("+63%", "Booked estimates, MoM")],
+    },
+    "niches_label": "Running ads for local & service-based niches",
+    "niches": ["Roofing", "HVAC", "Home Remodeling", "Plumbing", "Solar", "Dental & Med Spa", "Real Estate",
+               "Landscaping", "Pest Control", "Law Firms", "Electricians", "Cleaning Services"],
+    "stats": [("$18M+", "Ad spend managed"), ("310k+", "Qualified leads generated"),
+              ("90k+", "Appointments booked"), ("96%", "Partner retention")],
+    "what": {
+        "eyebrow": "What we do",
+        "h2": "Ads that turn into booked jobs, run by us and delivered as you",
+        "intro": ("Our focus is paid ads for local and service-based businesses: bringing in qualified leads and filling "
+                  "your clients' calendars with estimates and appointments."),
+        "items": [
+            ("target", "Meta ads management",
+             "Full-funnel Facebook and Instagram campaigns built around local service offers, managed every day by senior media buyers."),
+            ("filter", "Qualified lead generation",
+             "Intent-based targeting and lead filters, so your clients hear from homeowners ready to buy instead of tire-kickers."),
+            ("calendar", "Booked estimates & appointments",
+             "Funnels built around the appointment, putting leads straight onto your client's calendar, ready to close."),
+            ("chart", "White-label reporting",
+             "Clean, branded dashboards and reports your account managers send in one click. Your logo, never ours."),
+        ],
+    },
+    "why": {
+        "eyebrow": "Why partner with AiWorx",
+        "h2": "Protect your margins. Keep the spotlight.",
+        "text": ("Hiring media buyers who understand local lead generation is slow and expensive. We give you a senior team "
+                 "on demand, at wholesale pricing, that your clients never see."),
+        "points": [
+            ("Local lead-gen specialists.", "We work in home services, med spas, real estate and similar niches, not generic e-commerce."),
+            ("Wholesale pricing.", "You set the retail price and we bill you for fulfillment, so the markup stays yours."),
+            ("Your brand up front.", "Every report, dashboard and message carries your agency's identity."),
+            ("Scale without hiring.", "Take on more clients without adding payroll or overhead."),
+        ],
+        "dash": {"title": "Your Agency — Client Performance", "live": "Live",
+                 "kpis": [("Leads / mo", "1,284", ""), ("Cost / lead", "$8.90", "▼31%"), ("Booked appts", "342", "▲27%")],
+                 "bars": [38, 52, 46, 64, 72, 84, 100]},
+    },
+    "how": {
+        "eyebrow": "How it works",
+        "h2": "Live in days, not months",
+        "intro": "A simple onboarding plugs us into your agency and gets leads coming in fast.",
+        "steps": [
+            ("Onboard", "You share account access and brand assets. We set up tracking, pixels and lead routing."),
+            ("Strategy", "We build the offers, audiences and appointment funnels for each local client."),
+            ("Launch & optimize", "Campaigns go live, and we optimize daily to lower cost per lead and lift booked jobs."),
+            ("Report", "You get white-label dashboards and a weekly sync that keeps clients happy."),
+        ],
+    },
+    "proof": {
+        "eyebrow": "Proof",
+        "h2": "Results we've delivered for partner agencies",
+        "intro": "Recent campaign outcomes, delivered quietly under our partners' brands.",
+        "quotes": [
+            ("AiWorx is the media-buying team behind our agency. Our roofing and HVAC clients think we hired senior buyers. "
+             "It's just AiWorx quietly booking jobs.", "Ryan M.", "Founder, Home-services agency"),
+            ("We doubled our client roster without hiring a buyer. Booked-appointment volume is the reason our clients never churn.",
+             "Sofia D.", "Co-founder, Local ads agency"),
+            ("Fulfillment was our bottleneck. Now it's our edge. AiWorx delivers qualified leads month after month.",
+             "Tomas K.", "CEO, Lead-gen agency"),
+        ],
+    },
+    "cta": {
+        "h2": "Ready to fill your clients' calendars?",
+        "text": "Book a free strategy call. We'll audit one of your live accounts and show you where we would add booked jobs.",
+        "b1": ("Book a strategy call", "/contact"),
+        "b2": ("See how it works", "#how"),
+        "small": "Free 30-min call · We audit one of your live accounts · No obligation",
+    },
+}

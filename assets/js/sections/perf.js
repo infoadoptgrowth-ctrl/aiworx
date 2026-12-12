@@ -51,3 +51,20 @@ else if (accents.length) {
 // 3D lead funnel in the hub hero, loaded only where it appears
 const funnel = document.querySelector('.pm-fun');
 if (funnel) import('./perf-funnel3d.js?v=11').then((m) => m.initFunnel3D(funnel));
+
+// white-label page: rotate the hero word every few seconds
+const rot = document.querySelector('.wl-rot');
+if (rot && !RM) {
+  const ws = [...rot.querySelectorAll('.wl-w')];
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const cur = ws[i];
+    i = (i + 1) % ws.length;
+    cur.classList.remove('is-on');
+    cur.classList.add('is-out');
+    ws[i].classList.remove('is-out');
+    ws[i].classList.add('is-on');
+    setTimeout(() => cur.classList.remove('is-out'), 750);
+  }, 2600);
+}
