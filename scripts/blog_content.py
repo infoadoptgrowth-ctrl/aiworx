@@ -614,3 +614,431 @@ NEW_POSTS = {
         ],
     },
 }
+
+# ----------------------------------------------------------------------------------------------------
+# Keyword-cluster guides (each targets one cluster from docs/seo/keywords-100.csv)
+_D = "2026-12-12"
+NEW_POSTS.update({
+    "blog-seo-services-small-business": {
+        "title": "SEO Services for Small Businesses in the USA: What You Get and What It Costs | AiWorx",
+        "h1": "SEO services for small businesses: what you get and what it costs",
+        "desc": ("What professional SEO services for small businesses in the US include, how local SEO differs, how long SEO "
+                 "takes and what affordable SEO costs, from AiWorx, an SEO agency for US small businesses."),
+        "lead": "What an SEO agency should do every month, how long it takes and what it should cost.",
+        "kicker": "SEO", "blog_kick": "SEO", "date": _D, "img": "work-landscaping",
+        "related": ["blog-local-seo-2026", "blog-landing-pages", "blog-agency-or-in-house"],
+        "short": ("SEO services for a small business should cover four things every month: technical fixes so Google can crawl "
+                  "the site, on-page work so each service has a page that matches what people search, local SEO (Google Business "
+                  "Profile, reviews and citations) and content and links that build trust. Expect first movement in 4 to 12 weeks "
+                  "and solid results in 3 to 6 months. AiWorx SEO starts from $250 a month."),
+        "takeaways": [
+            "Good SEO is technical SEO, on-page SEO, local SEO and content working together.",
+            "Small businesses usually win first with local SEO and service pages.",
+            "Expect 3 to 6 months for meaningful results; be wary of guaranteed rankings.",
+            "Measure calls, form leads and map pack visibility, not only rankings.",
+        ],
+        "a": [
+            ("p", "Search engine optimization (SEO) is how a business gets found on Google without paying for every click. For a "
+                  "small business, it is usually the channel that keeps bringing leads long after the work is done."),
+            ("h2", "What professional SEO services include"),
+            ("h3", "Technical SEO"),
+            ("p", "Fixing what stops Google from reading your site: slow pages, broken links, duplicate pages, missing sitemaps, "
+                  "wrong canonical tags and pages blocked by mistake. Google's own <a href=\"https://developers.google.com/search/docs/"
+                  "fundamentals/seo-starter-guide\" rel=\"noopener\" target=\"_blank\">SEO Starter Guide</a> is a good reference."),
+            ("h3", "On-page SEO"),
+            ("p", "One clear page per service, with a title, heading and text that match how customers search, plus real photos, "
+                  "prices or ranges, and answers to common questions."),
+            ("h3", "Local SEO"),
+            ("p", "Your Google Business Profile, reviews, and consistent name, address and phone number across directories. For "
+                  "businesses that serve a local area, this is often where the first results come from."),
+            ("h3", "Content and links"),
+            ("p", "Helpful articles that answer the questions your customers ask, and mentions from other relevant websites, "
+                  "which build the trust Google looks for."),
+            ("p", "See exactly what is included in our <a href=\"/service-seo\">SEO services</a>."),
+        ],
+        "b": [
+            ("h2", "How long does SEO take?"),
+            ("p", "Technical fixes and Google Business Profile improvements can show results within weeks. New pages and content "
+                  "usually take three to six months to reach their potential, longer in very competitive markets. Anyone who "
+                  "guarantees a number one ranking is promising something nobody controls."),
+            ("h2", "What does SEO cost for a small business?"),
+            ("ul", [
+                "Affordable local SEO for one location and a handful of services: a few hundred dollars a month.",
+                "SEO across many services, locations or a competitive market: more, because there is more content and link work.",
+                "AiWorx SEO starts from $250 a month, month to month with 30 days notice (<a href=\"/pricing\">see pricing</a>).",
+            ]),
+            ("quote", "Rankings are the means. Calls and booked jobs are the result."),
+            ("h2", "How to choose an SEO company"),
+            ("ol", [
+                "Ask what they will do each month, in plain words.",
+                "Ask which numbers they report: rankings, traffic, calls and form leads.",
+                "Check that you keep ownership of your website, content and Google Business Profile.",
+                "Avoid anyone offering guaranteed rankings, cheap bulk links or long lock-in contracts.",
+            ]),
+            ("p", "Want to know where your site stands? <a href=\"/contact\">Book a free SEO audit</a>."),
+        ],
+        "faq": [
+            ("What do SEO services include?",
+             "Technical SEO, on-page optimization of service pages, local SEO (Google Business Profile, reviews and citations), "
+             "content and link building, plus monthly reporting."),
+            ("How much do SEO services cost for a small business?",
+             "Many small businesses pay a few hundred to a few thousand dollars a month depending on scope. AiWorx SEO starts from "
+             "$250 a month."),
+            ("Is local SEO different from regular SEO?",
+             "Local SEO focuses on the map pack and nearby searches: Google Business Profile, reviews, citations and area pages. "
+             "Regular SEO focuses on ranking pages for broader searches."),
+            ("Can an SEO agency guarantee first place on Google?",
+             "No. Google decides rankings. A good agency explains what it will do and reports progress honestly."),
+        ],
+    },
+    "blog-google-ads-management": {
+        "title": "Google Ads Management for Small Businesses: How It Works and What It Costs | AiWorx",
+        "h1": "Google Ads management: how it works and what it costs",
+        "desc": ("How Google Ads management works for US small businesses, what a PPC agency does, what Google Ads cost, and how "
+                 "to tell if your campaigns are profitable. From AiWorx, a PPC agency in the USA."),
+        "lead": "What a PPC agency does every week, what clicks cost, and how to know it is working.",
+        "kicker": "Paid ads", "blog_kick": "Paid ads", "date": _D, "img": "work-electrical",
+        "related": ["blog-roas-is-not-profit", "blog-landing-pages", "blog-digital-marketing-cost-usa"],
+        "short": ("Google Ads management means planning, running and improving your search campaigns every week: choosing keywords "
+                  "with buying intent, writing ads, setting bids and budgets, blocking wasted searches and tracking real leads. You "
+                  "pay Google for the clicks and the agency a separate fee. AiWorx Google Ads management starts from $300 a month "
+                  "plus ad spend."),
+        "takeaways": [
+            "Google Ads works best for services people already search for.",
+            "Most wasted budget comes from broad keywords and missing negative keywords.",
+            "Track calls and form leads, not just clicks.",
+            "Ad spend goes to Google; the management fee is separate.",
+        ],
+        "a": [
+            ("p", "Google Ads (pay-per-click, or PPC) puts your business at the top of Google the day the campaign starts. It is the "
+                  "fastest way to get leads for services people already search for, like \"emergency plumber near me\"."),
+            ("h2", "What a Google Ads agency does"),
+            ("ol", [
+                "<strong>Keyword research:</strong> finds searches with buying intent and leaves out research-only searches.",
+                "<strong>Campaign structure:</strong> separates services and areas so budgets go where leads are cheapest.",
+                "<strong>Ads and extensions:</strong> clear offers, call buttons, locations and reviews in the ad.",
+                "<strong>Negative keywords:</strong> blocks searches like \"jobs\", \"free\" or \"DIY\" that waste money.",
+                "<strong>Conversion tracking:</strong> records calls and forms so bids follow real leads.",
+                "<strong>Weekly optimization:</strong> adjusts bids, budgets, ads and landing pages.",
+            ]),
+            ("p", "Our <a href=\"/performance-google-ads\">Google Ads service</a> explains how we set this up for US businesses."),
+        ],
+        "b": [
+            ("h2", "How much do Google Ads cost?"),
+            ("p", "You set your own budget. What each click costs depends on your industry and city: competitive services such as "
+                  "legal or emergency home services cost more per click than niche services. Google explains bidding in its "
+                  "<a href=\"https://support.google.com/google-ads/\" rel=\"noopener\" target=\"_blank\">Google Ads Help Center</a>."),
+            ("ul", [
+                "Ad spend: paid to Google, set by you.",
+                "Management: AiWorx starts from $300 a month (<a href=\"/service-paid-ads\">paid ads service</a>).",
+                "Landing page: often worth building first, because it decides how many clicks become leads.",
+            ]),
+            ("quote", "Clicks are a cost. Leads are the result. Report the result."),
+            ("h2", "How to know your Google Ads are working"),
+            ("ul", [
+                "Cost per lead is stable or falling month to month.",
+                "A clear share of leads become booked jobs or sales.",
+                "The search terms report shows searches that match what you sell.",
+            ]),
+            ("p", "Want a second opinion on your account? <a href=\"/contact\">Book a free audit</a>."),
+        ],
+        "faq": [
+            ("How much does Google Ads management cost?",
+             "Agencies usually charge a flat monthly fee or a percentage of ad spend. AiWorx starts from $300 a month plus ad spend "
+             "paid directly to Google."),
+            ("How fast do Google Ads work?",
+             "Ads can bring clicks the day they launch. Expect the first few weeks to be spent learning which keywords and ads bring "
+             "the cheapest leads."),
+            ("Is Google Ads better than SEO?",
+             "Google Ads is faster; SEO builds lasting traffic. Many small businesses run ads for leads now while SEO grows."),
+        ],
+    },
+    "blog-facebook-ads-local-business": {
+        "title": "Facebook and Instagram Ads for Local Businesses: A Practical Guide | AiWorx",
+        "h1": "Facebook and Instagram ads for local businesses",
+        "desc": ("How local and service businesses in the US can use Facebook and Instagram (Meta) ads to get leads and booked "
+                 "appointments: offers, targeting, lead forms and budgets, from AiWorx, a Meta ads agency."),
+        "lead": "Offers, targeting and lead forms that turn local scrollers into booked appointments.",
+        "kicker": "Paid ads", "blog_kick": "Paid ads", "date": _D, "img": "work-painting",
+        "related": ["blog-reels-that-sell", "blog-roas-is-not-profit", "blog-white-label-meta-ads"],
+        "short": ("Facebook and Instagram ads work for local businesses when they combine a clear local offer, simple targeting "
+                  "around your service area, short video or photo creative that shows real work, and a fast way to respond: an "
+                  "instant form or a landing page with a call button. Follow up within minutes, and judge the ads on booked "
+                  "appointments, not likes."),
+        "takeaways": [
+            "Meta ads create demand; Google Ads catch it. Many businesses need both.",
+            "A specific local offer beats a generic brand message.",
+            "Real photos and short videos of your work outperform stock images.",
+            "Speed of follow-up decides how many leads become appointments.",
+        ],
+        "a": [
+            ("p", "People do not search for a new roof, a teeth whitening offer or a party rental until they need one, but they "
+                  "scroll Facebook and Instagram every day. Meta ads put your offer in front of the right local people before "
+                  "they search."),
+            ("h2", "What makes Meta ads work for local businesses"),
+            ("ol", [
+                "<strong>A specific offer:</strong> \"Free roof inspection in Dallas this week\" beats \"Quality roofing since 2010\".",
+                "<strong>Local targeting:</strong> your service area by city or ZIP code, with broad interests so Meta can find buyers.",
+                "<strong>Real creative:</strong> a 15-second video of a finished job or a before and after photo.",
+                "<strong>An easy next step:</strong> an instant lead form with two or three questions, or a fast landing page.",
+                "<strong>Fast follow-up:</strong> a call or text within minutes, while the person still remembers the ad.",
+            ]),
+            ("p", "See how our <a href=\"/performance-meta-ads\">Meta ads service</a> builds this for US businesses."),
+        ],
+        "b": [
+            ("h2", "Lead forms or landing pages?"),
+            ("p", "Instant forms are quick and bring more leads; landing pages bring fewer but often better leads. Adding one or two "
+                  "qualifying questions to an instant form is a good middle ground."),
+            ("quote", "On Meta, the offer and the first second of the video do most of the work."),
+            ("h2", "Budgets and what to measure"),
+            ("ul", [
+                "Start with a daily budget you can keep steady for at least two to four weeks so the campaign can learn.",
+                "Track cost per lead, the share of leads that book, and the share that buy.",
+                "Refresh creative every few weeks when results start to slip.",
+            ]),
+            ("p", "Run an agency? We also offer <a href=\"/performance-white-label\">white-label Meta ads</a>. Or "
+                  "<a href=\"/contact\">book a free audit</a> of your ad account."),
+        ],
+        "faq": [
+            ("Do Facebook ads work for local service businesses?",
+             "Yes, when they combine a clear local offer, real creative, simple lead capture and fast follow-up."),
+            ("How much should a small business spend on Facebook ads?",
+             "Start with a daily budget you can sustain for a month, then scale the ads that bring booked appointments at a "
+             "profitable cost per lead."),
+            ("What is the difference between Facebook ads and Google Ads?",
+             "Google Ads show to people searching now; Facebook and Instagram ads reach people who are not searching yet."),
+        ],
+    },
+    "blog-social-media-management-small-business": {
+        "title": "Social Media Management for Small Businesses: What It Includes and Costs | AiWorx",
+        "h1": "Social media management for small businesses: what it includes",
+        "desc": ("What a social media management company does for US small businesses, how often to post, what Instagram and "
+                 "Facebook management costs and how to measure results. From AiWorx, a social media marketing agency."),
+        "lead": "What a social media agency should post, how often, and how to measure it.",
+        "kicker": "Social media", "blog_kick": "Social media", "date": _D, "img": "work-party-rental",
+        "related": ["blog-reels-that-sell", "blog-content-calendar", "blog-facebook-ads-local-business"],
+        "short": ("Social media management for a small business usually includes a monthly plan, creating posts, reels and "
+                  "stories, publishing on a schedule, replying to comments and messages, and a monthly report. Three to five good "
+                  "posts a week, every week, beats daily posting that stops after a month. AiWorx social media management starts "
+                  "from $200 a month."),
+        "takeaways": [
+            "Consistency beats volume: pick a rhythm you can keep.",
+            "Reels and short videos reach new people; carousels and stories build trust.",
+            "Reply to comments and messages quickly: they are leads.",
+            "Measure saves, shares, messages and leads, not only followers.",
+        ],
+        "a": [
+            ("p", "For most small businesses, social media is where customers check you are real, active and trustworthy before "
+                  "they call. A social media management company keeps that window busy and useful."),
+            ("h2", "What social media management includes"),
+            ("ul", [
+                "A monthly content plan built around your services, seasons and customer questions.",
+                "Creating posts, reels, carousels and stories, with captions and hashtags.",
+                "Publishing on Instagram, Facebook and other platforms on a schedule.",
+                "Community management: replying to comments, reviews and messages.",
+                "A monthly report with what worked and what changes next month.",
+            ]),
+            ("p", "See what is included in our <a href=\"/service-social-media\">social media management service</a>."),
+        ],
+        "b": [
+            ("h2", "How often should a small business post?"),
+            ("p", "Three to five posts a week is a strong rhythm for most small businesses, with at least two reels. More is fine "
+                  "only if quality stays high."),
+            ("quote", "Followers are an audience. Messages are customers."),
+            ("h2", "How to measure social media results"),
+            ("ol", [
+                "Reach from non-followers: are new people seeing you?",
+                "Saves and shares: is the content useful?",
+                "Profile visits, link clicks and messages: is it bringing potential customers?",
+                "Leads and sales you can trace back to social.",
+            ]),
+            ("p", "Not sure your social media is working? <a href=\"/contact\">Book a free audit</a>."),
+        ],
+        "faq": [
+            ("How much does social media management cost?",
+             "It depends on the number of platforms and posts. AiWorx social media management starts from $200 a month."),
+            ("Which social media platform is best for a small business?",
+             "Usually Instagram and Facebook for local consumer businesses, and LinkedIn for B2B. Start where your customers "
+             "already spend time."),
+            ("Do I need to run ads as well as post?",
+             "Organic posting builds trust with people who already know you; ads reach new local customers faster."),
+        ],
+    },
+    "blog-contractor-marketing": {
+        "title": "Marketing for Contractors and Home Service Businesses: How to Get More Leads | AiWorx",
+        "h1": "Marketing for contractors: how to get more leads",
+        "desc": ("A practical marketing plan for roofers, HVAC, plumbing, electrical, remodeling and other home service businesses "
+                 "in the US: Google Business Profile, local SEO, Google Ads, Meta ads and fast follow-up."),
+        "lead": "The channels that bring calls for roofers, HVAC, plumbers and other home service pros.",
+        "kicker": "Strategy", "blog_kick": "Strategy", "date": _D, "img": "work-plumbing",
+        "related": ["blog-local-seo-2026", "blog-google-ads-management", "blog-landing-pages"],
+        "short": ("Contractors get the most leads from five things working together: a complete Google Business Profile with steady "
+                  "reviews, a fast website with one page per service and area, Google Ads (including Local Services Ads where "
+                  "available) for people searching now, Meta ads with a local offer for people not searching yet, and answering "
+                  "every call and form within minutes."),
+        "takeaways": [
+            "Win the map pack first: Google Business Profile and reviews.",
+            "Give every service and every real service area its own page.",
+            "Use Google Ads for urgent jobs and Meta ads for planned projects.",
+            "Missed calls are lost jobs: answer fast or call back within minutes.",
+        ],
+        "a": [
+            ("p", "Roofing, HVAC, plumbing, electrical, remodeling, landscaping and other home service businesses all have the same "
+                  "goal: more calls from homeowners nearby, at a cost that leaves a profit."),
+            ("h2", "1. Google Business Profile and reviews"),
+            ("p", "For \"near me\" searches, the map pack often gets the call before any website. Choose the right primary category, "
+                  "add services and service areas, post photos of real jobs and ask every happy customer for a review."),
+            ("h2", "2. A website built for calls"),
+            ("ul", [
+                "A tap-to-call button at the top of every page on mobile.",
+                "One page per service (for example roof repair, roof replacement, storm damage).",
+                "Area pages only for places you really serve, with real projects there.",
+                "Reviews, licenses, insurance and warranties shown clearly.",
+            ]),
+            ("h2", "3. Google Ads for urgent jobs"),
+            ("p", "Searches like \"AC repair today\" or \"burst pipe plumber\" are urgent. Search ads and, where available in your trade, "
+                  "Google Local Services Ads put you in front of them. See our <a href=\"/blog-google-ads-management\">Google Ads "
+                  "management guide</a>."),
+        ],
+        "b": [
+            ("h2", "4. Meta ads for planned projects"),
+            ("p", "Remodels, new roofs, fences and landscaping are planned. Facebook and Instagram ads with a local offer and before "
+                  "and after photos reach homeowners before they start searching."),
+            ("h2", "5. Speed of follow-up"),
+            ("p", "The first contractor to call back often wins the job. Use call tracking, text-back for missed calls and a simple "
+                  "CRM so no lead waits."),
+            ("quote", "In home services, the fastest good answer usually wins."),
+            ("h2", "See it applied to your trade"),
+            ("p", "We have written sample growth plans for <a href=\"/work/roofing-marketing\">roofing</a>, "
+                  "<a href=\"/work/hvac-marketing\">HVAC</a>, <a href=\"/work/plumbing-marketing\">plumbing</a> and more on our "
+                  "<a href=\"/work\">work page</a>. Or <a href=\"/contact\">book a free audit</a> for your business."),
+        ],
+        "faq": [
+            ("What is the best marketing for contractors?",
+             "For most contractors: Google Business Profile and reviews, a fast website with service pages, Google Ads for urgent "
+             "jobs, and Meta ads for planned projects, backed by fast follow-up."),
+            ("How do contractors get more leads?",
+             "Show up in the map pack, run search ads for high-intent jobs, use local offers on Facebook and Instagram, and answer "
+             "every lead within minutes."),
+            ("Is SEO worth it for contractors?",
+             "Yes. Local SEO brings steady calls without paying per click, though it takes a few months to build."),
+        ],
+    },
+    "blog-choose-digital-marketing-agency": {
+        "title": "How to Choose a Digital Marketing Agency in the USA: 10 Questions to Ask | AiWorx",
+        "h1": "How to choose a digital marketing agency in the USA",
+        "desc": ("What a full-service digital marketing agency does, the questions to ask before you hire one, red flags to avoid "
+                 "and how to compare marketing agencies for small businesses in the USA."),
+        "lead": "Ten questions that separate a good marketing partner from an expensive mistake.",
+        "kicker": "Strategy", "blog_kick": "Strategy", "date": _D, "img": "work-limousine",
+        "related": ["blog-agency-or-in-house", "blog-digital-marketing-cost-usa", "blog-roas-is-not-profit"],
+        "short": ("Choose a digital marketing agency that understands your type of customer, explains exactly what it will do each "
+                  "month, reports leads and revenue rather than vanity numbers, lets you own your accounts and content, and does "
+                  "not lock you into a long contract. Ask for examples from businesses like yours and speak to one of their clients."),
+        "takeaways": [
+            "Match the agency to your customers: local, ecommerce or B2B.",
+            "Ask for a clear monthly scope and the numbers they will report.",
+            "Make sure you own your ad accounts, website and content.",
+            "Avoid guaranteed rankings and long lock-in contracts.",
+        ],
+        "a": [
+            ("p", "A full-service digital marketing agency handles several channels for you: SEO, social media, paid ads, content, "
+                  "web design and branding. The right one becomes your marketing team; the wrong one burns budget for months."),
+            ("h2", "10 questions to ask before you hire"),
+            ("ol", [
+                "Which businesses like mine have you worked with, and can I speak to one?",
+                "What exactly will you do in the first 90 days?",
+                "Which numbers will you report each month?",
+                "Who will work on my account day to day?",
+                "Do I own the ad accounts, analytics, website and content?",
+                "How is ad spend handled: paid to the platform directly or through you?",
+                "What does it cost, and what is not included?",
+                "How long is the contract and the notice period?",
+                "How often will we talk, and how fast do you reply?",
+                "What would make you say we are not a good fit?",
+            ]),
+            ("p", "Here is <a href=\"/services\">what AiWorx does</a> and our <a href=\"/pricing\">published pricing</a>."),
+        ],
+        "b": [
+            ("h2", "Red flags"),
+            ("ul", [
+                "Guaranteed first place on Google.",
+                "Reports with impressions and followers but no leads or sales.",
+                "The agency owns your ad account or website.",
+                "Long contracts with high cancellation fees.",
+                "No clear person responsible for your account.",
+            ]),
+            ("quote", "A good agency is easy to leave, and that is why clients stay."),
+            ("h2", "Local agency or national agency?"),
+            ("p", "Most marketing is done online, so a good agency can serve you from anywhere in the US. What matters more is "
+                  "whether it knows your industry and your type of customer."),
+            ("p", "Want to see how we would approach your business? <a href=\"/contact\">Book a free 30-minute call</a>."),
+        ],
+        "faq": [
+            ("What does a full-service digital marketing agency do?",
+             "It plans and runs several channels together, such as SEO, social media, paid ads, content, web design and branding, "
+             "and reports the results."),
+            ("How much does a digital marketing agency cost?",
+             "It depends on scope. Small businesses often pay a few hundred to a few thousand dollars a month in fees plus ad spend. "
+             "AiWorx plans are $249, $499 and $699 a month."),
+            ("Do I need a local marketing agency?",
+             "Not necessarily. Industry experience and clear reporting matter more than the agency's city."),
+        ],
+    },
+    "blog-small-business-web-design": {
+        "title": "Small Business Web Design: What a Website That Brings Leads Needs | AiWorx",
+        "h1": "Small business web design: what a website that brings leads needs",
+        "desc": ("What a conversion-focused small business website needs: speed, clear service pages, trust signals, calls to "
+                 "action and SEO basics. What website design costs and how to brief a web design company."),
+        "lead": "Speed, clear pages, proof and one obvious next step: the parts that turn visitors into leads.",
+        "kicker": "Web design", "blog_kick": "Web design", "date": _D, "img": "work-window-door",
+        "related": ["blog-landing-pages", "blog-local-seo-2026", "blog-seo-services-small-business"],
+        "short": ("A small business website brings leads when it loads fast on a phone, explains in one sentence who you help and "
+                  "how, has a page for every main service, shows proof (reviews, photos, guarantees), makes the next step obvious "
+                  "with a call button or short form, and is built so Google can read it. AiWorx web design starts from $500."),
+        "takeaways": [
+            "Design for phones first; most visitors arrive on mobile.",
+            "One page per service helps both visitors and Google.",
+            "Proof near every button: reviews, photos, guarantees.",
+            "Measure form fills and calls, not just visits.",
+        ],
+        "a": [
+            ("p", "A website is often the second impression after your Google profile or an ad. It has a few seconds to answer three "
+                  "questions: is this what I need, can I trust them, and what do I do next?"),
+            ("h2", "What a conversion-focused website needs"),
+            ("ol", [
+                "<strong>Speed:</strong> pages that load quickly on a phone. Google's "
+                "<a href=\"https://web.dev/articles/vitals\" rel=\"noopener\" target=\"_blank\">Core Web Vitals</a> are the benchmark.",
+                "<strong>A clear headline:</strong> who you help, with what, and where.",
+                "<strong>Service pages:</strong> one per main service, with prices or ranges and FAQs.",
+                "<strong>Proof:</strong> reviews, real photos, certifications and guarantees.",
+                "<strong>One clear action:</strong> a call button and a short form on every page.",
+                "<strong>SEO basics:</strong> unique titles, headings, fast images and a sitemap.",
+            ]),
+            ("p", "See our <a href=\"/service-web-design\">web design service</a>."),
+        ],
+        "b": [
+            ("h2", "What does small business web design cost?"),
+            ("p", "Simple brochure sites cost less than sites with many service pages, booking systems or online stores. AiWorx web "
+                  "design starts from $500 as a one-off project (<a href=\"/pricing\">see pricing</a>)."),
+            ("quote", "A beautiful website that nobody contacts is an expensive brochure."),
+            ("h2", "How to brief a web design company"),
+            ("ul", [
+                "Your top three services and the areas you serve.",
+                "Who your best customers are and what they ask before buying.",
+                "Three websites you like, and why.",
+                "The one action you want visitors to take.",
+            ]),
+            ("p", "Want feedback on your current site? <a href=\"/contact\">Book a free audit</a>."),
+        ],
+        "faq": [
+            ("How much does a small business website cost?",
+             "It depends on the number of pages and features. AiWorx web design starts from $500 as a one-off project."),
+            ("What makes a website convert visitors into leads?",
+             "Fast loading, a clear headline, service pages, visible proof and one obvious next step such as a call button or "
+             "short form."),
+            ("Does web design affect SEO?",
+             "Yes. Speed, structure, headings, titles and mobile usability all affect how Google reads and ranks your pages."),
+        ],
+    },
+})

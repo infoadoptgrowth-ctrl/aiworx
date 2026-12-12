@@ -1,0 +1,101 @@
+keyword,intent,priority,target_url,role
+aiworx llc,brand,1,/,primary
+aiworx,brand,1,/,secondary
+aiworx digital marketing agency,brand,1,/,secondary
+aiworx llc usa,brand,1,/about,secondary
+digital marketing agency usa,commercial,1,/,primary
+digital marketing company usa,commercial,1,/,secondary
+digital marketing agency for small business,commercial,1,/,secondary
+full service digital marketing agency,commercial,2,/services,primary
+digital marketing services,commercial,1,/services,secondary
+online marketing agency,commercial,2,/services,secondary
+internet marketing agency,commercial,3,/services,secondary
+marketing agency for small businesses,commercial,1,/blog-choose-digital-marketing-agency,secondary
+how to choose a digital marketing agency,informational,2,/blog-choose-digital-marketing-agency,primary
+questions to ask a marketing agency,informational,3,/blog-choose-digital-marketing-agency,secondary
+what does a digital marketing agency do,informational,2,/blog-choose-digital-marketing-agency,secondary
+digital marketing cost for small business,informational,1,/blog-digital-marketing-cost-usa,primary
+how much does digital marketing cost,informational,1,/blog-digital-marketing-cost-usa,secondary
+digital marketing pricing,commercial,2,/pricing,primary
+marketing agency pricing,commercial,2,/pricing,secondary
+monthly marketing retainer,commercial,3,/pricing,secondary
+agency vs in-house marketing,informational,2,/blog-agency-or-in-house,primary
+hire marketing agency or in-house,informational,3,/blog-agency-or-in-house,secondary
+seo agency usa,commercial,1,/service-seo,primary
+seo company usa,commercial,1,/service-seo,secondary
+professional seo services,commercial,2,/service-seo,secondary
+search engine optimization agency,commercial,2,/service-seo,secondary
+organic seo services,commercial,3,/service-seo,secondary
+technical seo services,commercial,3,/service-seo,secondary
+seo services for small business,commercial,1,/blog-seo-services-small-business,primary
+affordable seo services,commercial,2,/blog-seo-services-small-business,secondary
+how much do seo services cost,informational,2,/blog-seo-services-small-business,secondary
+how long does seo take,informational,2,/blog-seo-services-small-business,secondary
+what do seo services include,informational,3,/blog-seo-services-small-business,secondary
+local seo agency,commercial,1,/blog-local-seo-2026,secondary
+local seo services,commercial,1,/service-seo,secondary
+google maps ranking,informational,2,/blog-local-seo-2026,secondary
+how to rank in google map pack,informational,2,/blog-local-seo-2026,primary
+google business profile optimization,commercial,2,/blog-local-seo-2026,secondary
+local seo tips 2026,informational,3,/blog-local-seo-2026,secondary
+b2b seo agency,commercial,2,/performance-b2b-seo,primary
+ai search optimization,commercial,2,/performance-ai-search,primary
+answer engine optimization agency,commercial,3,/performance-ai-search,secondary
+google ai overviews optimization,commercial,3,/performance-ai-search,secondary
+ppc agency usa,commercial,1,/service-paid-ads,primary
+ppc management services,commercial,2,/service-paid-ads,secondary
+paid advertising agency,commercial,2,/service-paid-ads,secondary
+google ads management agency,commercial,1,/performance-google-ads,primary
+google ads agency,commercial,1,/performance-google-ads,secondary
+google ads management,commercial,1,/blog-google-ads-management,primary
+google ads cost for small business,informational,2,/blog-google-ads-management,secondary
+how much does google ads management cost,informational,2,/blog-google-ads-management,secondary
+negative keywords google ads,informational,3,/blog-google-ads-management,secondary
+is google ads better than seo,informational,3,/blog-google-ads-management,secondary
+facebook ads agency,commercial,1,/performance-meta-ads,primary
+meta ads agency,commercial,1,/performance-meta-ads,secondary
+facebook advertising agency,commercial,2,/performance-meta-ads,secondary
+facebook ads for local business,informational,1,/blog-facebook-ads-local-business,primary
+instagram ads for small business,informational,2,/blog-facebook-ads-local-business,secondary
+facebook lead ads for service business,informational,3,/blog-facebook-ads-local-business,secondary
+paid social media advertising,commercial,2,/blog-facebook-ads-local-business,secondary
+white label facebook ads,commercial,1,/performance-white-label,primary
+white label meta ads agency,commercial,1,/performance-white-label,secondary
+white label ppc for agencies,commercial,2,/performance-white-label,secondary
+what is white label ads management,informational,2,/blog-white-label-meta-ads,primary
+linkedin ads agency,commercial,2,/performance-linkedin-ads,primary
+b2b lead generation agency,commercial,2,/performance-marketing,secondary
+performance marketing agency usa,commercial,1,/performance-marketing,primary
+roas vs profit,informational,3,/blog-roas-is-not-profit,primary
+break even roas calculation,informational,3,/blog-roas-is-not-profit,secondary
+social media marketing agency,commercial,1,/service-social-media,primary
+social media agency usa,commercial,1,/service-social-media,secondary
+social media management company,commercial,1,/service-social-media,secondary
+instagram marketing agency,commercial,2,/service-social-media,secondary
+social media management for small business,commercial,1,/blog-social-media-management-small-business,primary
+social media management cost,informational,2,/blog-social-media-management-small-business,secondary
+how often should a business post on social media,informational,3,/blog-social-media-management-small-business,secondary
+instagram reels for business,informational,2,/blog-reels-that-sell,primary
+reels hook ideas,informational,3,/blog-reels-that-sell,secondary
+content marketing agency,commercial,1,/service-content,primary
+content marketing services,commercial,2,/service-content,secondary
+seo content writing services,commercial,2,/service-content,secondary
+blog writing services,commercial,3,/service-content,secondary
+content calendar template,informational,2,/blog-content-calendar,primary
+web design agency usa,commercial,1,/service-web-design,primary
+website design company,commercial,2,/service-web-design,secondary
+conversion focused web design,commercial,2,/service-web-design,secondary
+small business web design,commercial,1,/blog-small-business-web-design,primary
+how much does a small business website cost,informational,2,/blog-small-business-web-design,secondary
+landing page optimization,informational,2,/blog-landing-pages,primary
+landing page best practices,informational,3,/blog-landing-pages,secondary
+branding agency usa,commercial,1,/service-branding,primary
+brand identity design,commercial,2,/service-branding,secondary
+logo design services,commercial,3,/service-branding,secondary
+marketing for contractors,commercial,1,/blog-contractor-marketing,primary
+contractor lead generation,commercial,1,/blog-contractor-marketing,secondary
+home service marketing agency,commercial,1,/blog-contractor-marketing,secondary
+roofing marketing,commercial,2,/work/roofing-marketing,primary
+hvac marketing,commercial,2,/work/hvac-marketing,primary
+plumbing marketing,commercial,2,/work/plumbing-marketing,primary
+landscaping marketing,commercial,2,/work/landscaping-marketing,primary
