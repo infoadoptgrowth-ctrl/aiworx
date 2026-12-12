@@ -22,30 +22,30 @@
 21,seo company usa,SEO,/service-seo,secondary,live
 22,seo agency usa,SEO,/service-seo,primary,live
 23,best seo agency usa,SEO,/service-seo,secondary,live
-24,affordable seo services usa,SEO,/blog-seo-services-small-business,secondary,live
-25,small business seo services,SEO,/blog-seo-services-small-business,primary,live
-26,local seo company usa,SEO,/blog-local-seo-2026,primary,live
+24,affordable seo services usa,SEO,/service-seo,secondary,live
+25,small business seo services,SEO,/service-seo,primary,live
+26,local seo company usa,SEO,/service-seo,primary,live
 27,technical seo services,SEO,/service-seo,secondary,live
 28,on page seo services,SEO,/service-seo,secondary,live
-29,seo consultant for small business,SEO,/blog-seo-services-small-business,secondary,live
+29,seo consultant for small business,SEO,/service-seo,secondary,live
 30,professional seo marketing agency,SEO,/service-seo,secondary,live
 31,google ads agency usa,Google Ads & PPC,/service-paid-ads,primary,live
 32,google ads management services,Google Ads & PPC,/performance-google-ads,primary,live
 33,ppc management company usa,Google Ads & PPC,/service-paid-ads,secondary,live
 34,ppc advertising agency,Google Ads & PPC,/service-paid-ads,secondary,live
-35,google ads management for small business,Google Ads & PPC,/blog-google-ads-management,primary,live
+35,google ads management for small business,Google Ads & PPC,/performance-google-ads,primary,live
 36,pay per click marketing agency,Google Ads & PPC,/service-paid-ads,secondary,live
 37,google advertising company,Google Ads & PPC,/performance-google-ads,secondary,live
 38,lead generation agency usa,Google Ads & PPC,/performance-marketing,primary,live
 39,meta ads agency usa,Meta Ads & Social,/performance-meta-ads,primary,live
 40,facebook ads agency usa,Meta Ads & Social,/performance-meta-ads,secondary,live
 41,facebook advertising company,Meta Ads & Social,/performance-meta-ads,secondary,live
-42,instagram ads management,Meta Ads & Social,/blog-facebook-ads-local-business,primary,live
+42,instagram ads management,Meta Ads & Social,/performance-meta-ads,primary,live
 43,social media marketing agency usa,Meta Ads & Social,/service-social-media,primary,live
 44,social media management services,Meta Ads & Social,/service-social-media,secondary,live
 45,social media advertising agency,Meta Ads & Social,/performance-meta-ads,secondary,live
 46,website design agency usa,"Web, content & branding",/service-web-design,primary,live
-47,small business website design,"Web, content & branding",/blog-small-business-web-design,primary,live
+47,small business website design,"Web, content & branding",/service-web-design,primary,live
 48,content marketing agency usa,"Web, content & branding",/service-content,primary,live
 49,branding agency usa,"Web, content & branding",/service-branding,primary,live
 50,website development company usa,"Web, content & branding",/service-web-design,secondary,live

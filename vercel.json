@@ -31,6 +31,86 @@
       "source": "/work/private-school-marketing",
       "destination": "/work/towing-service-marketing",
       "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/blog-agency-or-in-house",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/blog-choose-digital-marketing-agency",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/blog-content-calendar",
+      "destination": "/service-content",
+      "permanent": true
+    },
+    {
+      "source": "/blog-contractor-marketing",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/blog-digital-marketing-cost-usa",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/blog-facebook-ads-local-business",
+      "destination": "/performance-meta-ads",
+      "permanent": true
+    },
+    {
+      "source": "/blog-google-ads-management",
+      "destination": "/performance-google-ads",
+      "permanent": true
+    },
+    {
+      "source": "/blog-landing-pages",
+      "destination": "/performance-landing-pages",
+      "permanent": true
+    },
+    {
+      "source": "/blog-local-seo-2026",
+      "destination": "/service-seo",
+      "permanent": true
+    },
+    {
+      "source": "/blog-reels-that-sell",
+      "destination": "/service-social-media",
+      "permanent": true
+    },
+    {
+      "source": "/blog-roas-is-not-profit",
+      "destination": "/service-paid-ads",
+      "permanent": true
+    },
+    {
+      "source": "/blog-seo-services-small-business",
+      "destination": "/service-seo",
+      "permanent": true
+    },
+    {
+      "source": "/blog-small-business-web-design",
+      "destination": "/service-web-design",
+      "permanent": true
+    },
+    {
+      "source": "/blog-social-media-management-small-business",
+      "destination": "/service-social-media",
+      "permanent": true
+    },
+    {
+      "source": "/blog-white-label-meta-ads",
+      "destination": "/performance-white-label",
+      "permanent": true
     }
   ],
   "headers": [
