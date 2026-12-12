@@ -76,6 +76,8 @@ if (!RM) {
   litRows();
   const near = nearViewport(sec, '30% 0px 30% 0px');
   let tops = [], vh = 1, top = 0, stuck = false;
+  const hdr = document.querySelector('.rwhd-top');
+  let curSt = STICKY_TOP;
   onTick(
     () => {
       if (!near.on) return;
@@ -86,7 +88,13 @@ if (!RM) {
         lit = n;
         litRows();
       }
-      const s = top < STICKY_TOP - 2;
+      /* follow the site header: when it slides away, stick the plan header to the very top */
+      const st = hdr && hdr.classList.contains('is-hid') ? 0 : STICKY_TOP;
+      if (st !== curSt) {
+        curSt = st;
+        wrap.style.setProperty('--st', `${st}px`);
+      }
+      const s = top < curSt - 2;
       if (s !== stuck) {
         stuck = s;
         wrap.classList.toggle('is-stuck', s);

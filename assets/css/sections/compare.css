@@ -568,3 +568,27 @@ td.is-f .rwcm-tx {
     animation: none;
   }
 }
+
+/* plan header follows the site header and fades the rows that slide under it */
+.rwcm-t thead th,
+.rwcm-tabs {
+  transition: top 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rwcm-t thead th::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 28px;
+  background: linear-gradient(var(--rw-night), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.rwcm-tw.is-stuck .rwcm-t thead th::after {
+  opacity: 1;
+}
+.rwcm-t thead th.is-f::after {
+  background: linear-gradient(color-mix(in srgb, var(--rw-brass) 9%, var(--rw-night)), transparent);
+}
