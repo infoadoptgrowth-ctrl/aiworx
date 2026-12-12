@@ -1284,3 +1284,61 @@ a:hover .pm-more i {
 @media (prefers-reduced-motion: reduce) {
   .pm-fun figcaption i { animation: none; }
 }
+
+/* state pages: seasons, sample-plan images, other-states links */
+.st-c4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.st-c4 .pm-card .pm-tag {
+  margin-bottom: 14px;
+}
+.st-w img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 0 0 18px;
+}
+.st-other {
+  max-width: 880px;
+  margin: 48px auto 0;
+  text-align: center;
+}
+.st-other p {
+  margin: 0 0 14px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pm-mute);
+}
+.st-other ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.st-other a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pm-line);
+  font-size: 13px;
+  color: var(--rw-ink);
+  text-decoration: none;
+  transition: border-color 0.3s, background 0.3s;
+}
+.st-other a:hover {
+  border-color: var(--rw-ink);
+  background: var(--rw-brass);
+}
+.rw.is-tab .st-c4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rw.is-ph .st-c4 {
+  grid-template-columns: minmax(0, 1fr);
+}
