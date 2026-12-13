@@ -26,9 +26,7 @@ def card(i, trade, name, quote):
         f'<span class="cv-who"><b>{e(name)}</b><small>{e(trade)} client</small></span>'
         f'<span class="cv-trade" aria-hidden="true">{e(trade)}</span></figcaption>'
         f'{STARS}'
-        f'<blockquote><p>{e(quote)}</p></blockquote>'
-        f'<button class="cv-more" type="button" aria-expanded="false">See more</button>'
-        f'<a class="cv-cta" href="/contact">Get a free audit</a>'
+        f'<blockquote><p>\u201c{e(quote)}\u201d</p></blockquote>'
         f'</figure></li>'
     )
 

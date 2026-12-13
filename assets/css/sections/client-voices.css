@@ -296,3 +296,114 @@ figure > .cv-more {
 .cv-cta:hover {
   background: var(--rw-brass);
 }
+
+/* compact: 4 equal cards, smaller type, friendlier feel */
+.cv-view {
+  --per: 4;
+  --gap: 16px;
+}
+.cv-top {
+  margin-bottom: 20px;
+}
+.cv-h2 {
+  font-size: clamp(22px, 1.8vw, 27px);
+  margin-bottom: 6px;
+}
+.cv-rate {
+  font-size: 14px;
+}
+.cv-rate .cv-stars svg {
+  width: 17px;
+  height: 17px;
+}
+.cv-top-btn {
+  padding: 11px 18px;
+  font-size: 14px;
+}
+.cv-card figure {
+  padding: 18px 18px 20px;
+  border-radius: 16px;
+  background: #fcfcfa;
+  border-color: #ebebe6;
+}
+.cv-card figure:hover {
+  transform: translateY(-3px);
+}
+.cv-card figure {
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.cv-card figcaption {
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cv-av {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cv-who b {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.cv-who small {
+  font-size: 12px;
+  margin-top: 1px;
+}
+.cv-trade {
+  display: none;
+}
+.cv-stars {
+  gap: 2px;
+  margin-bottom: 10px;
+}
+.cv-stars svg {
+  width: 15px;
+  height: 15px;
+}
+.cv-card blockquote p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #3a3b3f;
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+.cv-dots {
+  margin-top: 20px;
+}
+@media (max-width: 1099px) {
+  .cv-view {
+    --per: 3;
+  }
+}
+@media (max-width: 819px) {
+  .cv-view {
+    --per: 2;
+  }
+}
+@media (max-width: 559px) {
+  .cv-view {
+    --per: 1;
+  }
+}
+/* arrows sit in the page margin, clear of the cards */
+.cv-prev {
+  left: -50px;
+}
+.cv-next {
+  right: -50px;
+}
+@media (max-width: 1099px) {
+  .cv-btn {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .cv-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
