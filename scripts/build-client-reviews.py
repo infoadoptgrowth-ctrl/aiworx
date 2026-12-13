@@ -38,7 +38,7 @@ section = (
     '<div class="rw-wrap">'
     '<div class="cv-top"><div>'
     '<h2 id="cv-h" class="cv-h2">What our clients say</h2>'
-    '<p class="cv-rate">' + STARS + '<span>5.0 rating of ' + str(len(REVIEWS)) + ' client reviews</span></p>'
+    '<p class="cv-rate">' + STARS + '<span>5.0 rating of 100+ client reviews</span></p>'
     '</div><a class="cv-top-btn" href="/contact">Get a free audit</a></div>'
     '<div class="cv-row">'
     f'<button class="cv-btn cv-prev" type="button" aria-label="Previous reviews">{ARROW}</button>'
