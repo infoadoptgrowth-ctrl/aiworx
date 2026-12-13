@@ -35,7 +35,7 @@ if (sec) {
     if (!b) return;
     const li = b.closest('.cv-card');
     const open = li.classList.toggle('is-open');
-    b.textContent = open ? 'Show less' : 'Read more';
+    b.textContent = open ? 'See less' : 'See more';
     b.setAttribute('aria-expanded', String(open));
     paused = open;
   });

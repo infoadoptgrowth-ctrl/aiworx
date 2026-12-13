@@ -15,13 +15,20 @@ def initials(name):
 COLORS = ["#3f8f9a", "#6f9a3f", "#8a6a5e", "#2f4a6b", "#9a5a3f", "#5b5f9a", "#3f9a6e", "#9a3f6a", "#7a7f3f", "#3f6f9a"]
 
 
+STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg>'
+STARS = '<span class="cv-stars" role="img" aria-label="5 out of 5 stars">' + STAR * 5 + '</span>'
+
+
 def card(i, trade, name, quote):
     return (
         f'<li class="cv-card" data-i="{i}"><figure>'
         f'<figcaption><span class="cv-av" style="--av: {COLORS[i % len(COLORS)]}" aria-hidden="true">{e(name[0])}</span>'
-        f'<span><b>{e(name)}</b><small>{e(trade)} · client review</small></span></figcaption>'
+        f'<span class="cv-who"><b>{e(name)}</b><small>{e(trade)} client</small></span>'
+        f'<span class="cv-trade" aria-hidden="true">{e(trade)}</span></figcaption>'
+        f'{STARS}'
         f'<blockquote><p>{e(quote)}</p></blockquote>'
-        f'<button class="cv-more" type="button" aria-expanded="false">Read more</button>'
+        f'<button class="cv-more" type="button" aria-expanded="false">See more</button>'
+        f'<a class="cv-cta" href="/contact">Get a free audit</a>'
         f'</figure></li>'
     )
 
@@ -31,12 +38,10 @@ section = (
     '      <!-- ===== Client voices (carousel) ===== -->\n'
     '      <section id="client-voices" class="cv f-b" aria-labelledby="cv-h">'
     '<div class="rw-wrap">'
+    '<div class="cv-top"><div>'
     '<h2 id="cv-h" class="cv-h2">What our clients say</h2>'
-    '<div class="cv-panel">'
-    '<div class="cv-tabs" role="presentation"><span class="cv-tab is-on">All reviews <b>' + str(len(REVIEWS)) + '</b></span></div>'
-    '<div class="cv-sum"><p class="cv-sum-t">Client reviews</p>'
-    '<p class="cv-sum-s">' + str(len(REVIEWS)) + ' reviews from US home-service businesses we work with</p></div>'
-    '</div>'
+    '<p class="cv-rate">' + STARS + '<span>5.0 rating of ' + str(len(REVIEWS)) + ' client reviews</span></p>'
+    '</div><a class="cv-top-btn" href="/contact">Get a free audit</a></div>'
     '<div class="cv-row">'
     f'<button class="cv-btn cv-prev" type="button" aria-label="Previous reviews">{ARROW}</button>'
     '<div class="cv-view" aria-roledescription="carousel" aria-label="Client reviews">'
