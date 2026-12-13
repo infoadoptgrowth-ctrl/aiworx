@@ -12,14 +12,16 @@ def initials(name):
     return (w[0][0] + (w[1][0] if len(w) > 1 else "")).upper()
 
 
+COLORS = ["#3f8f9a", "#6f9a3f", "#8a6a5e", "#2f4a6b", "#9a5a3f", "#5b5f9a", "#3f9a6e", "#9a3f6a", "#7a7f3f", "#3f6f9a"]
+
+
 def card(i, trade, name, quote):
     return (
         f'<li class="cv-card" data-i="{i}"><figure>'
-        f'<span class="cv-tag f-m">{e(trade)}</span>'
-        f'<svg class="cv-q" aria-hidden="true" viewBox="0 0 32 24"><path d="M0 24V13.6C0 5.9 4.4 1.3 12 0l1.4 3.4C9 4.6 6.9 7.4 6.6 11H12v13H0Zm19 0V13.6C19 5.9 23.4 1.3 31 0l1.4 3.4C28 4.6 25.9 7.4 25.6 11H31v13H19Z"/></svg>'
+        f'<figcaption><span class="cv-av" style="--av: {COLORS[i % len(COLORS)]}" aria-hidden="true">{e(name[0])}</span>'
+        f'<span><b>{e(name)}</b><small>{e(trade)} · client review</small></span></figcaption>'
         f'<blockquote><p>{e(quote)}</p></blockquote>'
-        f'<figcaption><span class="cv-av f-d" aria-hidden="true">{initials(name)}</span>'
-        f'<span><b class="f-d">{e(name)}</b><small class="f-m">{e(trade)} client</small></span></figcaption>'
+        f'<button class="cv-more" type="button" aria-expanded="false">Read more</button>'
         f'</figure></li>'
     )
 
@@ -29,15 +31,18 @@ section = (
     '      <!-- ===== Client voices (carousel) ===== -->\n'
     '      <section id="client-voices" class="cv f-b" aria-labelledby="cv-h">'
     '<div class="rw-wrap">'
-    '<div class="cv-head">'
-    '<div><p class="cv-eb f-m"><i aria-hidden="true"></i>Client reviews</p>'
-    '<h2 id="cv-h" class="cv-h2 f-d">What our clients <span class="cv-acc">say about AiWorx</span></h2></div>'
-    '<div class="cv-nav">'
+    '<h2 id="cv-h" class="cv-h2">What our clients say</h2>'
+    '<div class="cv-panel">'
+    '<div class="cv-tabs" role="presentation"><span class="cv-tab is-on">All reviews <b>' + str(len(REVIEWS)) + '</b></span></div>'
+    '<div class="cv-sum"><p class="cv-sum-t">Client reviews</p>'
+    '<p class="cv-sum-s">' + str(len(REVIEWS)) + ' reviews from US home-service businesses we work with</p></div>'
+    '</div>'
+    '<div class="cv-row">'
     f'<button class="cv-btn cv-prev" type="button" aria-label="Previous reviews">{ARROW}</button>'
-    f'<button class="cv-btn cv-next" type="button" aria-label="Next reviews">{ARROW}</button>'
-    '</div></div>'
     '<div class="cv-view" aria-roledescription="carousel" aria-label="Client reviews">'
     '<ul class="cv-track">' + "".join(card(i, *r) for i, r in enumerate(REVIEWS)) + '</ul></div>'
+    f'<button class="cv-btn cv-next" type="button" aria-label="Next reviews">{ARROW}</button>'
+    '</div>'
     '<div class="cv-dots" aria-hidden="true"></div>'
     '</div></section>\n'
 )

@@ -22,6 +22,23 @@ if (sec) {
       b.setAttribute('aria-hidden', 'true');
       track.insertBefore(b, track.firstChild);
     });
+  // Read more: only on cards whose text is clamped; works on clones too
+  const syncMore = () =>
+    Array.from(track.children).forEach((li) => {
+      const p = li.querySelector('blockquote p');
+      const b = li.querySelector('.cv-more');
+      if (li.classList.contains('is-open')) return;
+      b.hidden = p.scrollHeight <= p.clientHeight + 2;
+    });
+  track.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.cv-more');
+    if (!b) return;
+    const li = b.closest('.cv-card');
+    const open = li.classList.toggle('is-open');
+    b.textContent = open ? 'Show less' : 'Read more';
+    b.setAttribute('aria-expanded', String(open));
+    paused = open;
+  });
   const dots = orig.map(() => dotsEl.appendChild(document.createElement('i')));
   let idx = N; // first real card
   let step = 0;
@@ -72,8 +89,9 @@ if (sec) {
     if (Math.abs(dx) > 40) (go(dx < 0 ? 1 : -1), tick());
   });
   new IntersectionObserver(([en]) => (visible = en.isIntersecting), { threshold: 0.2 }).observe(sec);
-  new ResizeObserver(() => (measure(), place(false))).observe(view);
+  new ResizeObserver(() => (measure(), place(false), syncMore())).observe(view);
   measure();
   place(false);
+  syncMore();
   if (!RM) tick();
 }
